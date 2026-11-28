@@ -21,8 +21,9 @@ export type Variante = {
   /** Titre : début de phrase, avant « ChatGPT en 1 mois ». */
   h1: string;
   lead: string;
-  /** Question posée à l'IA, réponses, place vide : les mots de la version pour le film du haut de page (à reprendre dans ses
-   *  props pour un rendu par version) ; la place vide, sans « ? », nomme aussi l'entreprise dans le haut de page. */
+  /** Question posée à l'IA, réponses, place vide : les mots de la version. Le film (un rendu par version depuis le
+   *  28/11/2026) a les siens dans props.ts du moteur Keyframes : mêmes questions et places vides, concurrents moins bien
+   *  notés que vous. La place vide, sans « ? », nomme aussi l'entreprise dans le haut de page. */
   chat: { q: string; rows: { name: string; desc: string }[]; cites: string; slot: string; intro?: string };
   /** Formules : sous-titre, « N questions de … suivies », « pour qui » de chaque formule (sinon geo.ts). */
   formulesSub: string;

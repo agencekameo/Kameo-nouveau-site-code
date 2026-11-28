@@ -510,11 +510,12 @@ export default function Body({ v }: { v: Variante }) {
                 </a>
               </div>
             </div>
-            {/* Film du haut de page (28/11/2026, demande de Louison) : 51 s muettes en boucle, sur toute la largeur, sous les
-                logos clients et juste avant les avis (déplacé le 28/11/2026). Google hier, l'IA aujourd'hui, le client qui part
-                chez un concurrent cité, puis Kameo. Boutons pause et plein écran. */}
+            {/* Film du haut de page (28/11/2026, demande de Louison) : sur toute la largeur, sous les logos clients et juste
+                avant les avis. Version 3 (28/11/2026) : 37 s muettes jouées une fois, la douleur d'abord (ChatGPT recommande
+                vos concurrents, pas vous), puis Kameo ; il finit sur l'offre de test et le bouton « Réserver mon diagnostic
+                gratuit ». Un film par version de la page (plombier, auto-école, école). Boutons pause et plein écran. */}
             <div className="vi-wrap vi-film">
-              <HeroFilm />
+              <HeroFilm version={v.metier ?? 'general'} />
             </div>
           </section>
 

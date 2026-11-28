@@ -297,7 +297,7 @@ body:has(.vi) { background: #FFFFFF; }
   .vi-hero__cta { margin-top: 32px; }
 }
 
-/* ━━ Film (HeroFilm.tsx), sous les logos clients : 4:5 sur téléphone et tablette (largeur limitée), 2:1 sur ordinateur ;
+/* ━━ Film (HeroFilm.tsx, version 3 : joué une fois, un par version de la page), sous les logos clients : 4:5 sur téléphone et tablette (largeur limitée), 2:1 sur ordinateur ;
    en plein écran, le film de l'orientation. L'image est mise à l'échelle, jamais recadrée (contain). Boutons lecture et
    plein écran en bas à gauche, là où le film ne dessine rien (à gauche du téléphone, ou sous lui en 4:5). ━━ */
 .vi-film { margin-top: 40px; }
@@ -312,8 +312,28 @@ body:has(.vi) { background: #FFFFFF; }
 .vi-film__btn svg { width: 14px; height: 14px; fill: currentColor; }
 .vi .vi-film__btn:focus-visible { border-radius: 50%; }
 @media (hover: hover) { .vi-film__btn:hover { background: var(--vi-ink); } }
-.vi-film__box:fullscreen { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; }
+.vi-film__box:fullscreen { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; container-type: size; }
 .vi-film__box:fullscreen .vi-film__ctrl { left: 24px; bottom: 24px; }
+/* Bouton de réservation de la fiche de fin (version 3) : un calque aux proportions de l'image du film (en plein écran,
+   l'image est centrée : le calque aussi), le bouton centré sur la bande que la dernière image laisse vide (END_BUTTON de
+   EndCard.tsx : 4:5 x 540 y 1100 sur 1080 x 1350 ; 2:1 x 1310 y 690 sur 1920 x 960). Il arrive quand la fiche est en
+   place et y reste. */
+.vi-film__layer { position: absolute; inset: 0; margin: auto; z-index: 1; pointer-events: none; }
+.vi-film__box:fullscreen[data-kind="mobile"] .vi-film__layer { width: min(100cqw, 80cqh); height: min(100cqh, 125cqw); }
+.vi-film__box:fullscreen[data-kind="ordinateur"] .vi-film__layer { width: min(100cqw, 200cqh); height: min(100cqh, 50cqw); }
+.vi-film__end { position: absolute; left: 50%; top: 81.48%; transform: translate(-50%, -50%); opacity: 0; visibility: hidden; transition: opacity 320ms var(--vi-ease-out), visibility 0s linear 320ms; }
+.vi-film__end.is-shown { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 320ms var(--vi-ease-out); }
+.vi-film__end .vi-btn { display: inline-flex; width: auto; min-height: 0; padding: 4px 4px 4px 16px; gap: 10px; font-size: 14px; white-space: nowrap; }
+.vi-film__end .vi-btn__arrow { width: 32px; height: 32px; }
+.vi-film__end .vi-btn__arrow .vi-ico { width: 15px; height: 15px; }
+.vi-film__box[data-kind="ordinateur"] .vi-film__end { left: 68.23%; top: 71.875%; }
+.vi-film__box[data-kind="ordinateur"] .vi-film__end .vi-btn { padding: 6px 6px 6px 24px; gap: 14px; font-size: 17px; }
+.vi-film__box[data-kind="ordinateur"] .vi-film__end .vi-btn__arrow { width: 44px; height: 44px; }
+.vi-film__box[data-kind="ordinateur"] .vi-film__end .vi-btn__arrow .vi-ico { width: 18px; height: 18px; }
+@media (min-width: 480px) {
+  .vi-film__end .vi-btn { padding-left: 20px; font-size: 15px; }
+  .vi-film__end .vi-btn__arrow { width: 36px; height: 36px; }
+}
 @media (min-width: 768px) {
   .vi-film { margin-top: 48px; }
   .vi-film__ctrl { left: 14px; bottom: 14px; gap: 10px; }
