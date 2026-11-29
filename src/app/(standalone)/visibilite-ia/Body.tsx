@@ -21,6 +21,7 @@ import HeroFilm from '@/components/landing-geo/HeroFilm';
 import LogosClients from '@/components/landing-geo/LogosClients';
 import LogosIA from '@/components/landing-geo/LogosIA';
 import Countdown from '@/components/landing-geo/Countdown';
+import PopupBlackFriday from '@/components/landing-geo/PopupBlackFriday';
 import { AVIS_TRUSTPILOT, type AvisClient } from '@/content/avis';
 import {
   PROMO_LANDING,
@@ -469,16 +470,16 @@ export default function Body({ v }: { v: Variante }) {
                   </Cta>
                 </div>
               </div>
-              {/* Photo des dirigeants à la place du téléphone (28/11/2026, format Pennylane) ; le téléphone ChatGPT a sa propre
-                  section juste après. Image prioritaire (premier écran), deux tailles. */}
+              {/* Photo des dirigeants (format Pennylane, 28/11/2026). Nouvelle photo le 29/11/2026 (demande de Benjamin), à la
+                  place de celle du podcast. Image prioritaire (premier écran), deux tailles. */}
               <figure className="vi-hero__photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/benjamin-louison-podcast.webp"
-                  srcSet="/images/benjamin-louison-podcast-800.webp 800w, /images/benjamin-louison-podcast.webp 1600w"
+                  src="/images/benjamin-louison-kameo.webp"
+                  srcSet="/images/benjamin-louison-kameo-800.webp 800w, /images/benjamin-louison-kameo.webp 1376w"
                   sizes="(min-width: 1024px) 640px, (min-width: 768px) 640px, 100vw"
-                  width={1600}
-                  height={1067}
+                  width={1376}
+                  height={768}
                   alt="Benjamin Dayan et Louison Boutet, les dirigeants de Kameo"
                   fetchPriority="high"
                   decoding="async"
@@ -519,35 +520,40 @@ export default function Body({ v }: { v: Variante }) {
             </div>
           </section>
 
-          {/* ━━ 2 · « Nos clients nous recommandent », juste après le haut de page (28/11/2026) : note Trustpilot, cas clients cités par les IA, puis tous les avis, avec le lien de chacun, sur deux rangées qui défilent en sens inverse
-              (demande du 28/11/2026). Défilement en pause au survol et au clavier, sans bouton pause (choix du 28/11/2026) ;
-              avec « réduire les animations », les rangées deviennent de simples bandes à faire glisser. Avis sur nos
-              projets web et SEO (src/content/avis.ts), jamais présentés comme des résultats GEO. ━━ */}
-          <section className="vi-sec" id="avis" aria-labelledby="avis-t">
+          {/* ━━ 2 · Avis Trustpilot, juste après le haut de page : la note, puis tous les avis, avec le lien de chacun, sur deux
+              rangées qui défilent en sens inverse (28/11/2026). Placés au-dessus des cas clients le 29/11/2026 (demande de
+              Benjamin). Défilement en pause au survol et au clavier, sans bouton pause (choix du 28/11/2026) ; avec « réduire
+              les animations », les rangées deviennent de simples bandes à faire glisser. Avis sur nos projets web et SEO
+              (src/content/avis.ts), jamais présentés comme des résultats GEO. ━━ */}
+          <section className="vi-sec vi-sec--avis" id="avis" aria-label="Avis de nos clients sur Trustpilot">
             <div className="vi-wrap">
-              <Head id="avis-t">
-                Nos clients <span className="vi-gt">nous recommandent</span>
-              </Head>
               <div className="vi-avis__note" data-vi-reveal="">
                 <TrustBadge />
               </div>
-              {/* Cas clients (Défikart, CDP69, OmegaCloud) entre la note Trustpilot et les avis : l'ancienne section « Nos
-                  clients, cités par les IA » est fondue dans celle-ci (28/11/2026). */}
-              <div className="vi-cases vi-avis__cases">
-                {cas.map((c, i) => (
-                  <Cas key={c.id} c={c} i={i} />
-                ))}
-              </div>
             </div>
-            {/* Pas de bouton pause (demande du 28/11/2026) : le défilement s'arrête seulement le temps du survol d'une carte
-                ou du passage au clavier, pour pouvoir lire et cliquer. */}
             <div className="vi-avis">
               <AvisRow avis={AVIS_TRUSTPILOT.filter((_, i) => i % 2 === 0)} />
               <AvisRow avis={AVIS_TRUSTPILOT.filter((_, i) => i % 2 === 1)} reverse />
             </div>
           </section>
 
-          {/* ━━ 3 · Formules (ordre des sections revu le 28/11/2026 ; la section « 3 étapes pour être dans la réponse », juste avant,
+          {/* ━━ 3 · Cas clients cités par les IA (Défikart, CDP69, OmegaCloud), sous les avis. Titre « Des premiers résultats
+              en 2 semaines » le 29/11/2026 (demande de Benjamin, à la place de « Nos clients nous recommandent ») : il reprend
+              le chiffre de la bande de preuves du haut de page. ━━ */}
+          <section className="vi-sec" id="resultats" aria-labelledby="resultats-t">
+            <div className="vi-wrap">
+              <Head id="resultats-t">
+                Des premiers résultats <span className="vi-gt">en 2&nbsp;semaines</span>
+              </Head>
+              <div className="vi-cases">
+                {cas.map((c, i) => (
+                  <Cas key={c.id} c={c} i={i} />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ━━ 4 · Formules (ordre des sections revu le 28/11/2026 ; la section « 3 étapes pour être dans la réponse », juste avant,
               est retirée le 28/11/2026 : le film du haut de page la raconte) ━━ */}
           <section className="vi-sec" id="formules" aria-labelledby="formules-t">
             <div className="vi-wrap">
@@ -691,7 +697,7 @@ export default function Body({ v }: { v: Variante }) {
             </div>
           </section>
 
-          {/* ━━ 4 · Réservation (section « 33 millions » retirée le 28/11/2026 : son chiffre est dans le film du haut de page), dernière section de la page (équipe retirée le 28/11/2026) : Calendly intégré à la page (demande de Benjamin du 28/11/2026, à la place du dernier appel à
+          {/* ━━ 5 · Réservation (section « 33 millions » retirée le 28/11/2026 : son chiffre est dans le film du haut de page), dernière section de la page (équipe retirée le 28/11/2026) : Calendly intégré à la page (demande de Benjamin du 28/11/2026, à la place du dernier appel à
               l'action) ; la FAQ a été retirée le 27/11/2026 à sa demande ━━ */}
           <section className="vi-sec vi-final" id="diagnostic" aria-labelledby="diagnostic-t">
             <div className="vi-wrap vi-final__in">
@@ -738,6 +744,16 @@ export default function Body({ v }: { v: Variante }) {
             </span>
           </a>
         </div>
+
+        {/* ━━ Fenêtre Black Friday à l'arrivée (29/11/2026, demande de Benjamin) : −30 %, prix de départ et compte à rebours,
+            seulement pendant l'offre (PopupBlackFriday.tsx). À retirer avec le reste du Black Friday. ━━ */}
+        <PopupBlackFriday
+          fin={PROMO_LANDING.fin}
+          remise={Math.round(PROMO_LANDING.remise * 100)}
+          prix={eur(prixLanding(plans[0]))}
+          prixNormal={eur(plans[0].price)}
+          finTexte={PROMO_LANDING.finTexte}
+        />
       </div>
     </>
   );

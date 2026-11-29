@@ -253,15 +253,16 @@ body:has(.vi) { background: #FFFFFF; }
 
 /* Étiquette posée sur la photo */
 /* Une grande pastille avec les prénoms (28/11/2026) : une ligne ; sous 480 px, les prénoms puis le rôle sur deux lignes. */
-.vi-hero__chip { position: absolute; top: 12px; left: 12px; max-width: calc(100% - 24px); padding: 9px 14px; border-radius: 16px; background: rgba(15,17,21,.8); color: #fff; font: 500 14px/1.3 var(--vi-ff-body); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Étiquette en bas à gauche depuis la photo du 29/11/2026 : en haut, elle cachait un visage sur téléphone. */
+.vi-hero__chip { position: absolute; bottom: 12px; left: 12px; max-width: calc(100% - 24px); padding: 9px 14px; border-radius: 16px; background: rgba(15,17,21,.8); color: #fff; font: 500 14px/1.3 var(--vi-ff-body); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .vi-hero__chip strong { font-weight: 700; color: inherit; }
 @media (max-width: 479.98px) {
   .vi-hero__chip-sep { display: none; }
   .vi-hero__chip-role { display: block; }
   .vi-hero__chip-role::first-letter { text-transform: uppercase; }
 }
-@media (min-width: 480px) { .vi-hero__chip { top: 14px; left: auto; right: 14px; padding: 9px 16px; border-radius: 999px; white-space: nowrap; } }
-@media (min-width: 1024px) { .vi-hero__chip { top: 18px; right: 18px; padding: 11px 20px; font-size: 15.5px; } }
+@media (min-width: 480px) { .vi-hero__chip { bottom: 14px; left: 14px; padding: 9px 16px; border-radius: 999px; white-space: nowrap; } }
+@media (min-width: 1024px) { .vi-hero__chip { bottom: 18px; left: 18px; padding: 11px 20px; font-size: 15.5px; } }
 /* Bande de preuves façon Pennylane (28/11/2026) : logos clients qui défilent (styles .logos__* de main.css), coupés à
    droite par les chiffres et le lien vers les avis. Téléphone : logos puis texte, l'un sous l'autre. */
 .vi-proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 36px; }
@@ -455,8 +456,9 @@ body:has(.vi) { background: #FFFFFF; }
 /* ━━ Avis Trustpilot : deux rangées qui défilent en sens inverse, sur toute la largeur ━━ */
 .vi-avis__note { display: flex; justify-content: center; margin: calc(16px - var(--vi-head-gap)) 0 28px; }
 /* Cas clients entre la note Trustpilot et les avis (28/11/2026) */
-.vi-avis__cases { margin-bottom: 36px; }
-@media (min-width: 1024px) { .vi-avis__cases { margin-bottom: 56px; } }
+/* Avis au-dessus des cas clients (29/11/2026) : la note ouvre la section, sans titre au-dessus ; les cas suivent dans leur propre section. */
+.vi-sec--avis { padding-bottom: 0; }
+.vi-sec--avis .vi-avis__note { margin-top: 0; }
 .vi-avis__note .vi-badge { display: inline-flex; }
 .vi-avis { position: relative; display: grid; gap: 14px; }
 .vi-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
@@ -590,6 +592,46 @@ body:has(.vi) { background: #FFFFFF; }
 .vi-fab:focus-visible { outline: 2px solid var(--vi-ink); outline-offset: 3px; }
 .vi.is-fab-off .vi-fab { opacity: 0; visibility: hidden; transform: translateY(12px); transition: transform 200ms var(--vi-ease-std), opacity 200ms var(--vi-ease-std), visibility 0s linear 200ms; }
 
+/* ━━ Fenêtre Black Friday à l'arrivée (29/11/2026, PopupBlackFriday.tsx) : sous le bandeau cookies (z-index 10000), au-dessus
+   du reste. Page figée pendant l'ouverture. ━━ */
+html.vi-noscroll { overflow: hidden; }
+.vi-pop { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 16px; background: rgba(15,17,21,.56); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.vi-pop__box { position: relative; width: min(440px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto; padding: 30px 20px 14px; border-radius: 24px; background: #fff; box-shadow: 0 24px 64px rgba(15,17,21,.35); text-align: center; }
+.vi-pop__box::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--vi-grad-h); }
+.vi-pop__box:focus { outline: none; }
+.vi-pop__close { position: absolute; top: 14px; right: 12px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--vi-bg-soft); color: var(--vi-ink); cursor: pointer; }
+.vi-pop__close .vi-ico { width: 16px; height: 16px; stroke-width: 2; }
+@media (hover: hover) { .vi-pop__close:hover { background: var(--vi-bg-sunk); } }
+.vi-pop .vi-chip-promo { background: var(--vi-grad); color: var(--vi-ink); }
+.vi-pop__t { margin-top: 12px; font: 800 19px/1.25 var(--vi-ff-head); letter-spacing: -0.02em; color: var(--vi-ink); }
+.vi-pop__pct { display: block; padding-bottom: 4px; font-size: clamp(64px, 19vw, 88px); line-height: 1; letter-spacing: -0.045em; }
+.vi-pop__sur { display: block; margin-top: 2px; }
+.vi-pop__d { max-width: 32em; margin: 10px auto 0; font-size: 15px; line-height: 1.5; color: var(--vi-text); }
+.vi-pop__d strong { font-weight: 700; color: var(--vi-ink); white-space: nowrap; }
+.vi-pop__count { margin-top: 18px; }
+.vi-pop__lbl { display: block; font: 400 11.5px/1.3 var(--vi-ff-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--vi-muted); }
+.vi-pop__cells { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.vi-pop__cells > span { display: grid; justify-items: center; min-width: 70px; padding: 10px 8px 9px; border-radius: 14px; background: var(--vi-ink); color: #fff; }
+.vi-pop__cells b { font: 800 28px/1 var(--vi-ff-head); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #fff; }
+.vi-pop__cells i { margin-top: 5px; font: 400 10.5px/1 var(--vi-ff-mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+.vi-pop__cta { width: 100%; margin-top: 20px; }
+.vi-pop__no { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; padding: 0 12px; border: 0; background: none; font: 500 14px/1 var(--vi-ff-body); color: var(--vi-muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (hover: hover) { .vi-pop__no:hover { color: var(--vi-ink); } }
+@media (min-width: 640px) {
+  .vi-pop__box { padding: 38px 36px 18px; }
+  .vi-pop__t { font-size: 21px; }
+  .vi-pop__cells { gap: 10px; }
+  .vi-pop__cells > span { min-width: 80px; }
+  .vi-pop__cells b { font-size: 32px; }
+  .vi-pop__cta { display: flex; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vi-pop { animation: vi-pop-bg 240ms var(--vi-ease-out); }
+  .vi-pop__box { animation: vi-pop-in 360ms var(--vi-ease-out); }
+}
+@keyframes vi-pop-bg { from { opacity: 0; } }
+@keyframes vi-pop-in { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.97); } }
+
 /* ━━ Révélations au défilement (état de départ seulement sous .vi-io, posé par ViEffects) ━━ */
 @media (prefers-reduced-motion: no-preference) {
   .vi.vi-io [data-vi-reveal] { transition: opacity 560ms var(--vi-ease-out), transform 560ms var(--vi-ease-out); transition-delay: calc(var(--vi-i, 0) * 80ms); }
@@ -597,7 +639,7 @@ body:has(.vi) { background: #FFFFFF; }
 }
 @media print {
   .vi [data-vi-reveal] { opacity: 1 !important; transform: none !important; }
-  .vi-sticky, .vi-fab, .vi-offre { display: none !important; }
+  .vi-sticky, .vi-fab, .vi-offre, .vi-pop { display: none !important; }
 }
 `;
 
