@@ -52,6 +52,8 @@ export const GENERAL: Variante = {
   },
   formulesSub: 'Prix hors taxes, par mois, affichés avant tout rendez-vous.',
   qui: 'vos clients',
+  /* OmegaCloud à la place de CDP69, et CDP69 en dernier (demande de Benjamin du 29/11/2026). */
+  ordreCas: ['defikart', 'omega', 'cdp69'],
   final: { slot: 'Votre entreprise, cette fois ?', point: '5 questions posées en direct aux 4 IA' },
 };
 
