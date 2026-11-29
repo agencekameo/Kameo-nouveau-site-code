@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { LOGOS_IA } from './LogosIA';
 
 /*
  * Titre de la landing /visibilite-ia/ : le nom de l'IA change tout seul, ChatGPT, Gemini, Claude puis Perplexity
@@ -12,9 +13,12 @@ import { useEffect, useRef, useState } from 'react';
  *   (ChatGPT affiché, rendu serveur, à sa largeur).
  * - Lecteurs d'écran : la liste complète, lue une seule fois ; les noms qui défilent sont masqués.
  * - En noir comme le reste du titre depuis le 29/11/2026 (demande de Benjamin), plus en dégradé.
+ * - Logo de chaque IA devant son nom (29/11/2026, demande de Benjamin) : tracés de LogosIA.tsx, compris dans la largeur
+ *   mesurée du mot, donc « en 1 mois » reste collé.
  * Styles : .vi-rot* dans src/app/(standalone)/visibilite-ia/styles.ts.
  */
 const NOMS = ['ChatGPT', 'Gemini', 'Claude', 'Perplexity'] as const;
+const LOGO = Object.fromEntries(LOGOS_IA.map((l) => [l.nom, l]));
 const PAS_MS = 2200;
 const TOURS = 3;
 
@@ -60,6 +64,11 @@ export default function AiRotator() {
             }}
             className={'vi-rot__w' + (k === on ? ' is-on' : k === out ? ' is-out' : '')}
           >
+            {LOGO[nom] && (
+              <svg className="vi-rot__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill={LOGO[nom].couleur} d={LOGO[nom].d} />
+              </svg>
+            )}
             {nom}
           </span>
         ))}
