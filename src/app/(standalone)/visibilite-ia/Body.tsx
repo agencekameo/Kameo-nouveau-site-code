@@ -550,7 +550,24 @@ export default function Body({ v }: { v: Variante }) {
             </div>
           </section>
 
-          {/* ━━ 2 · Avis Trustpilot, juste après le haut de page : la note, puis tous les avis, avec le lien de chacun, sur deux
+          {/* ━━ 2 · Cas clients cités par les IA (Défikart, OmegaCloud, CDP69), juste après le haut de page et au-dessus des avis
+              depuis le 29/11/2026 (demande de Benjamin ; avant : après les formules). Titre « Des premiers résultats
+              en 2 semaines » le 29/11/2026 (demande de Benjamin, à la place de « Nos clients nous recommandent ») : il reprend
+              le chiffre de la bande de preuves du haut de page. ━━ */}
+          <section className="vi-sec" id="resultats" aria-labelledby="resultats-t">
+            <div className="vi-wrap">
+              <Head id="resultats-t">
+                Résultats des <span className="vi-gt">3&nbsp;dernières entreprises</span> accompagnées
+              </Head>
+              <div className="vi-cases">
+                {cas.map((c, i) => (
+                  <Cas key={c.id} c={c} i={i} />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ━━ 3 · Avis Trustpilot, juste après les cas clients (29/11/2026) : la note, puis tous les avis, avec le lien de chacun, sur deux
               rangées qui défilent en sens inverse (28/11/2026). Placés au-dessus des cas clients le 29/11/2026 (demande de
               Benjamin). Défilement en pause au survol et au clavier, sans bouton pause (choix du 28/11/2026) ; avec « réduire
               les animations », les rangées deviennent de simples bandes à faire glisser. Avis sur nos projets web et SEO
@@ -568,7 +585,7 @@ export default function Body({ v }: { v: Variante }) {
             </div>
           </section>
 
-          {/* ━━ 3 · Formules, juste après les avis depuis le 29/11/2026 (avant les cas clients, demande de Benjamin) (ordre des sections revu le 28/11/2026 ; la section « 3 étapes pour être dans la réponse », juste avant,
+          {/* ━━ 4 · Formules, juste après les avis depuis le 29/11/2026 (avant les cas clients, demande de Benjamin) (ordre des sections revu le 28/11/2026 ; la section « 3 étapes pour être dans la réponse », juste avant,
               est retirée le 28/11/2026 : le film la raconte) ━━ */}
           <section className="vi-sec" id="formules" aria-labelledby="formules-t">
             <div className="vi-wrap">
@@ -708,23 +725,6 @@ export default function Body({ v }: { v: Variante }) {
                 </ul>
               </fieldset>
               {/* Pastilles sous les formules (audit offert, 12 mois pour 11, formule choisie ensemble) retirées le 28/11/2026. */}
-            </div>
-          </section>
-
-          {/* ━━ 4 · Cas clients cités par les IA (Défikart, OmegaCloud, CDP69), après les formules depuis le 29/11/2026 (demande de
-              Benjamin : sections résultats et offres interverties). Titre « Des premiers résultats
-              en 2 semaines » le 29/11/2026 (demande de Benjamin, à la place de « Nos clients nous recommandent ») : il reprend
-              le chiffre de la bande de preuves du haut de page. ━━ */}
-          <section className="vi-sec" id="resultats" aria-labelledby="resultats-t">
-            <div className="vi-wrap">
-              <Head id="resultats-t">
-                Résultats des <span className="vi-gt">3&nbsp;dernières entreprises</span> accompagnées
-              </Head>
-              <div className="vi-cases">
-                {cas.map((c, i) => (
-                  <Cas key={c.id} c={c} i={i} />
-                ))}
-              </div>
             </div>
           </section>
 
