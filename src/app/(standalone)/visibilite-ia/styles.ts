@@ -237,32 +237,23 @@ body:has(.vi) { background: #FFFFFF; }
 @supports (font-size: 1cqi) { .vi-h1 { font-size: min(clamp(2rem, 1.45rem + 2.8vw, 4rem), 11cqi); } }
 .vi-lead { margin-top: 14px; max-width: 32em; font-size: 17px; line-height: 1.5; color: var(--vi-text); }
 .vi-hero__cta { margin-top: 24px; }
-/* Photo des dirigeants à droite du titre, à la place du téléphone (28/11/2026, format Pennylane) */
-.vi-hero__photo { position: relative; margin: 0; aspect-ratio: 3 / 2; border-radius: 20px; background: var(--vi-bg-sunk); box-shadow: var(--vi-sh-2); }
-.vi-hero__photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-
-/* Problème, solution, résultat sous le titre (proposition 3 retenue le 28/11/2026, à la place de la phrase d'accroche) */
-.vi-psr { display: grid; gap: 10px; margin-top: 18px; max-width: 34em; }
-.vi-psr li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 12px; font: 500 16px/1.4 var(--vi-ff-body); color: var(--vi-ink-2); }
-.vi-psr__ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--vi-bg-sunk); }
-.vi-psr__ico .vi-i { width: 16px; height: 16px; fill: var(--vi-muted); }
-.vi-psr li:not(.is-pb) .vi-psr__ico { background: var(--vi-tint); box-shadow: inset 0 0 0 1px rgba(237,110,99,.22); }
-.vi-psr li:not(.is-pb) .vi-psr__ico .vi-i { fill: url(#vi-grad-stroke); }
-.vi-psr li.is-win { font-weight: 700; color: var(--vi-ink); }
-@media (min-width: 1024px) { .vi-psr { margin-top: 22px; gap: 12px; } .vi-psr li { font-size: 17px; } }
-
-/* Étiquette posée sur la photo */
-/* Une grande pastille avec les prénoms (28/11/2026) : une ligne ; sous 480 px, les prénoms puis le rôle sur deux lignes. */
-/* Étiquette en bas à gauche depuis la photo du 29/11/2026 : en haut, elle cachait un visage sur téléphone. */
-.vi-hero__chip { position: absolute; bottom: 12px; left: 12px; max-width: calc(100% - 24px); padding: 9px 14px; border-radius: 16px; background: rgba(15,17,21,.8); color: #fff; font: 500 14px/1.3 var(--vi-ff-body); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.vi-hero__chip strong { font-weight: 700; color: inherit; }
-@media (max-width: 479.98px) {
-  .vi-hero__chip-sep { display: none; }
-  .vi-hero__chip-role { display: block; }
-  .vi-hero__chip-role::first-letter { text-transform: uppercase; }
+/* Fiches des dirigeants à droite du titre (29/11/2026), à la place de la photo : comme « L'équipe » de /notre-agence/ (carte
+   blanche bordée, photo carrée, nom puis rôle), photos en couleur, sans description. Deux colonnes dès le téléphone. */
+.vi-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.vi-duo__card { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 10px 10px 16px; border-radius: 20px; background: #fff; border: 1px solid var(--vi-line); box-shadow: var(--vi-sh-2); text-align: center; }
+.vi-duo__photo { display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 14px; background: var(--vi-bg-sunk); }
+.vi-duo__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vi-duo__name { margin-top: 12px; font: 700 16px/1.25 var(--vi-ff-head); letter-spacing: -0.01em; color: var(--vi-ink); }
+.vi-duo__role { margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--vi-muted); }
+@media (min-width: 640px) {
+  .vi-duo { gap: 16px; }
+  .vi-duo__card { padding: 14px 14px 20px; border-radius: 24px; }
+  .vi-duo__photo { border-radius: 18px; }
+  .vi-duo__name { margin-top: 14px; font-size: 18px; }
+  .vi-duo__role { font-size: 15px; }
 }
-@media (min-width: 480px) { .vi-hero__chip { bottom: 14px; left: 14px; padding: 9px 16px; border-radius: 999px; white-space: nowrap; } }
-@media (min-width: 1024px) { .vi-hero__chip { bottom: 18px; left: 18px; padding: 11px 20px; font-size: 15.5px; } }
+
+
 /* Bande de preuves façon Pennylane (28/11/2026) : logos clients qui défilent (styles .logos__* de main.css), coupés à
    droite par les chiffres et le lien vers les avis. Téléphone : logos puis texte, l'un sous l'autre. */
 .vi-proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 36px; }
@@ -278,7 +269,7 @@ body:has(.vi) { background: #FFFFFF; }
 @media (hover: hover) { .vi-proof__link:hover .vi-ico { transform: translateX(3px); } }
 @media (min-width: 768px) {
   .vi-hero { padding: 32px 0 88px; }
-  .vi-hero__text, .vi-hero__photo { max-width: 640px; }
+  .vi-hero__text, .vi-duo { max-width: 640px; }
   .vi-lead { font-size: 19px; }
   .vi-proof { margin-top: 48px; }
 }
@@ -287,8 +278,9 @@ body:has(.vi) { background: #FFFFFF; }
   /* Photo plus grande (28/11/2026) : colonne de droite plus large que le texte, format un peu plus haut (7:5). Écart entre
      le texte et la photo élargi le même jour (64 à 104 px), le titre s'ajustant à sa colonne (11cqi). */
   .vi-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: clamp(64px, 6.5vw, 104px); align-items: center; }
-  .vi-hero__text, .vi-hero__photo { max-width: none; }
-  .vi-hero__photo { aspect-ratio: 7 / 5; border-radius: 24px; }
+  .vi-hero__text, .vi-duo { max-width: none; }
+  .vi-duo { gap: 20px; }
+  .vi-duo__name { margin-top: 16px; font-size: 19px; }
   /* Logos à gauche, coupés net par un fondu court à droite ; chiffres et lien à droite */
   .vi-proof { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); column-gap: 48px; align-items: center; margin-top: 64px; }
   .vi-logos .logos__viewport { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 72px), transparent); }

@@ -201,6 +201,12 @@ const points = (express: GeoOffer, complet: GeoOffer): Record<string, { lead?: s
   },
 });
 
+/** Dirigeants du haut de page : mêmes photos, noms et rôles que la section « L'équipe » de /notre-agence/ (29/11/2026). */
+const DIRIGEANTS = [
+  { nom: 'Benjamin Dayan', role: 'Président', photo: '/images/benjamin.webp' },
+  { nom: 'Louison B.', role: 'Directeur Général', photo: '/images/Louison.webp' },
+];
+
 /*
  * Résultats clients : relevés de l'outil de suivi Kameo (captures du 23/11/2026), logos dans
  * public/images/logo clients/. Sous chaque cas : depuis quand le client est suivi (demande de Benjamin, 27/11/2026).
@@ -359,9 +365,7 @@ export default function Body({ v }: { v: Variante }) {
   );
   /* Sur téléphone, Essentiel s'ouvre par défaut (demande de Benjamin, 27/11/2026) ; « Recommandé » reste sur la formule mise en avant. */
   const defaut = plans.find((p) => p.id === 'essentiel') ?? plans[0];
-  /* Haut de page (proposition 3) : textes tirés de la version. « Vos clients », « Vos futurs élèves »… ; « Votre
-     entreprise », « Votre auto-école »… (v.chat.slot sans le point d'interrogation). */
-  const quiMaj = v.qui.charAt(0).toUpperCase() + v.qui.slice(1);
+  /* Haut de page : « votre entreprise », « votre auto-école »… (v.chat.slot sans le point d'interrogation). */
   const nomSlot = v.chat.slot.replace(/\s*\?\s*$/, '');
   const nomCite = nomSlot.charAt(0).toLowerCase() + nomSlot.slice(1);
 
@@ -435,34 +439,12 @@ export default function Body({ v }: { v: Variante }) {
                     <AiRotator /> <span className="vi-gt">{`en${nb}1${nb}mois`}</span>
                   </span>
                 </h1>
-                {/* Problème, solution, résultat (proposition 3 retenue le 28/11/2026, à la place de la phrase d'accroche) : on
-                    comprend d'un coup d'œil ce que Kameo résout. Textes tirés de la version (vos clients, vos futurs élèves…). */}
-                <ol className="vi-psr">
-                  <li className="is-pb">
-                    <span className="vi-psr__ico">
-                      <Icon id="solid-magnifying-glass" />
-                    </span>
-                    <span>
-                      <Nw>{`${quiMaj} ne passent plus par Google : ils demandent à ChatGPT.`}</Nw>
-                    </span>
-                  </li>
-                  <li>
-                    <span className="vi-psr__ico">
-                      <Icon id="solid-wand-magic-sparkles" />
-                    </span>
-                    <span>
-                      <Nw>{`Kameo fait citer et recommander ${nomCite} par les IA.`}</Nw>
-                    </span>
-                  </li>
-                  <li className="is-win">
-                    <span className="vi-psr__ico">
-                      <Icon id="solid-arrow-trend-up" />
-                    </span>
-                    <span>
-                      <Nw>{'En moins d’un mois, vous êtes parmi leurs premières recommandations.'}</Nw>
-                    </span>
-                  </li>
-                </ol>
+                {/* Description de l'agence et de l'équipe (29/11/2026, demande de Benjamin : « une agence performante, avec une équipe
+                    jeune et dynamique »), à la place de la liste problème, solution, résultat. Nom tiré de la version (votre
+                    entreprise, votre auto-école…). */}
+                <p className="vi-lead">
+                  <Nw>{`Kameo, c’est une agence performante et une équipe jeune et dynamique, spécialiste du référencement IA (GEO). On fait citer et recommander ${nomCite} par ChatGPT et les autres IA.`}</Nw>
+                </p>
                 {/* Demandes de Benjamin du 28/11/2026 : le bouton mène aux formules, en texte blanc, sans précision dessous. */}
                 <div className="vi-hero__cta">
                   <Cta cta="hero-formules" size="lg" white href="#formules">
@@ -470,29 +452,21 @@ export default function Body({ v }: { v: Variante }) {
                   </Cta>
                 </div>
               </div>
-              {/* Photo des dirigeants (format Pennylane, 28/11/2026). Nouvelle photo le 29/11/2026 (demande de Benjamin), à la
-                  place de celle du podcast. Image prioritaire (premier écran), deux tailles. */}
-              <figure className="vi-hero__photo">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/benjamin-louison-kameo.webp"
-                  srcSet="/images/benjamin-louison-kameo-800.webp 800w, /images/benjamin-louison-kameo.webp 1376w"
-                  sizes="(min-width: 1024px) 640px, (min-width: 768px) 640px, 100vw"
-                  width={1376}
-                  height={768}
-                  alt="Benjamin Dayan et Louison Boutet, les dirigeants de Kameo"
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                {/* Étiquette posée sur la photo (proposition 3, 28/11/2026), avec les prénoms depuis le 28/11/2026 (demande de
-                    Louison : une seule grande pastille). Sur une ligne ; sous 480 px, le rôle passe sous les prénoms. La petite
-                    réponse ChatGPT qui l'accompagnait est retirée le 28/11/2026 : le film plus bas raconte toute l'histoire. */}
-                <span className="vi-hero__chip">
-                  <strong>Benjamin et Louison</strong>
-                  <span className="vi-hero__chip-sep">, </span>
-                  <span className="vi-hero__chip-role">experts du référencement IA</span>
-                </span>
-              </figure>
+              {/* Fiches de Benjamin et Louison à droite du titre (29/11/2026, demande de Benjamin), à la place de la photo : comme la
+                  section « L'équipe » de /notre-agence/, sans la phrase de description ni le bouton LinkedIn, et avec les photos en
+                  couleur d'emblée (le site les affiche en gris). Images prioritaires : premier écran. */}
+              <ul className="vi-duo" aria-label="Les dirigeants de Kameo">
+                {DIRIGEANTS.map((d) => (
+                  <li key={d.nom} className="vi-duo__card">
+                    <span className="vi-duo__photo">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={d.photo} width={400} height={400} alt="" fetchPriority="high" decoding="async" />
+                    </span>
+                    <span className="vi-duo__name">{d.nom}</span>
+                    <span className="vi-duo__role">{d.role}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
             {/* Bande de preuves façon Pennylane (28/11/2026) : logos clients qui défilent, coupés à droite par les chiffres et
                 le lien vers les avis. Chiffres de Benjamin du 28/11/2026 ; « +50 » : PROOF.projetsTotal (src/lib/site.ts). */}
