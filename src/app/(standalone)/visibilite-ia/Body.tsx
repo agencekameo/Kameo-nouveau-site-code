@@ -367,6 +367,8 @@ export default function Body({ v }: { v: Variante }) {
   /* Sur téléphone, Essentiel s'ouvre par défaut (demande de Benjamin, 27/11/2026) ; « Recommandé » reste sur la formule mise en avant. */
   const defaut = plans.find((p) => p.id === 'essentiel') ?? plans[0];
   /* Haut de page : « votre entreprise », « votre auto-école »… (v.chat.slot sans le point d'interrogation). */
+  /* Titre : « Devenez 1er sur » coupé autour du rang (« 1er », ou « 1re » pour les versions), mis en couleur. */
+  const [h1Avant, h1Rang = '', h1Apres = ''] = v.h1.split(/(1(?:er|re))/);
   const nomSlot = v.chat.slot.replace(/\s*\?\s*$/, '');
   const nomCite = nomSlot.charAt(0).toLowerCase() + nomSlot.slice(1);
 
@@ -432,12 +434,16 @@ export default function Body({ v }: { v: Variante }) {
               <div className="vi-hero__text">
                 <TrustBadge />
                 {/* Titre sur 2 lignes (demande de Benjamin du 27/11/2026) : la 2e ligne, insécable, commence par le nom de l'IA qui
-                    change tout seul (AiRotator), suivi de « en 1 mois » ; « Perplexity en 1 mois » tient sur une ligne jusqu'à 360 px. */}
+                    change tout seul (AiRotator), suivi de « en 1 mois » ; « Perplexity en 1 mois » tient sur une ligne jusqu'à 360 px.
+                    Couleurs (29/11/2026, demande de Benjamin) : seul « 1er » (« 1re » pour les auto-écoles et les écoles) est aux
+                    couleurs de Kameo, la 2e ligne est en noir. */}
                 <h1 className="vi-h1" id="vi-h1">
-                  <Nw>{v.h1}</Nw>
+                  <Nw>{h1Avant}</Nw>
+                  {h1Rang && <span className="vi-gt">{h1Rang}</span>}
+                  {h1Apres && <Nw>{h1Apres}</Nw>}
                   <br />
                   <span className="vi-h1__l2">
-                    <AiRotator /> <span className="vi-gt">{`en${nb}1${nb}mois`}</span>
+                    <AiRotator /> {`en${nb}1${nb}mois`}
                   </span>
                 </h1>
                 {/* Description de l'agence et de l'équipe (29/11/2026, texte de Benjamin ; demande : « une agence performante, avec une équipe

@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
  * - 3 tours, puis arrêt sur ChatGPT. Rien ne bouge si le visiteur refuse les animations, ni sans JavaScript
  *   (ChatGPT affiché, rendu serveur, à sa largeur).
  * - Lecteurs d'écran : la liste complète, lue une seule fois ; les noms qui défilent sont masqués.
+ * - En noir comme le reste du titre depuis le 29/11/2026 (demande de Benjamin), plus en dégradé.
  * Styles : .vi-rot* dans src/app/(standalone)/visibilite-ia/styles.ts.
  */
 const NOMS = ['ChatGPT', 'Gemini', 'Claude', 'Perplexity'] as const;
@@ -57,7 +58,7 @@ export default function AiRotator() {
             ref={(m) => {
               mots.current[k] = m;
             }}
-            className={'vi-rot__w vi-gt' + (k === on ? ' is-on' : k === out ? ' is-out' : '')}
+            className={'vi-rot__w' + (k === on ? ' is-on' : k === out ? ' is-out' : '')}
           >
             {nom}
           </span>
