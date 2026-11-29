@@ -84,7 +84,9 @@ body:has(.vi) { background: #FFFFFF; }
    Marge intérieure à droite (et en bas pour les jambages) : la zone peinte et la case s'agrandissent ; la marge négative de
    la case garde « en 1 mois » à la même place, avec ou sans JavaScript. */
 .vi-rot__box { display: inline-block; position: relative; white-space: nowrap; overflow-x: clip; margin-right: -.14em; }
-.vi-rot__w { display: inline-block; padding: 0 .14em .1em 0; margin-bottom: -.1em; }
+/* width: max-content (29/11/2026) : depuis le logo, le mot en attente (position absolue) se rétrécissait à la largeur de la
+   case et sa mesure était trop courte : le « y » de Perplexity était coupé. */
+.vi-rot__w { display: inline-block; width: max-content; padding: 0 .14em .1em 0; margin-bottom: -.1em; }
 .vi-rot__w:not(.is-on) { position: absolute; left: 0; top: 0; visibility: hidden; }
 /* Logo de chaque IA devant son nom (29/11/2026) */
 .vi-rot__logo { display: inline-block; width: .8em; height: .8em; margin-right: .2em; vertical-align: -.05em; }
@@ -227,10 +229,10 @@ body:has(.vi) { background: #FFFFFF; }
 .vi-hero__text { min-width: 0; container-type: inline-size; }
 .vi-hero .vi-badge { display: inline-flex; }
 .vi-h1 { margin-top: 16px; font: 900 clamp(2rem, 1.45rem + 2.8vw, 4rem)/1.03 var(--vi-ff-head); letter-spacing: -0.035em; }
-/* La 2e ligne du titre est insécable et le nom de l'IA change ; la plus longue, « Perplexity en 1 mois », mesure 9,48 em avec
-   le logo de l'IA (29/11/2026 ; 8,83 em sans). Le titre ne dépasse jamais 10,4 % de la largeur de sa colonne (10.4cqi) : cette ligne tient toujours dans la colonne, sans
+/* La 2e ligne du titre est insécable et le nom de l'IA change ; la plus longue, « Perplexity en 1 mois », mesure 9,83 em avec
+   le logo de l'IA (29/11/2026 ; 8,83 em sans). Le titre ne dépasse jamais 10 % de la largeur de sa colonne (10cqi) : cette ligne tient toujours dans la colonne, sans
    mordre sur l'espace qui la sépare de la photo (28/11/2026). */
-@supports (font-size: 1cqi) { .vi-h1 { font-size: min(clamp(2rem, 1.45rem + 2.8vw, 4rem), 10.4cqi); } }
+@supports (font-size: 1cqi) { .vi-h1 { font-size: min(clamp(2rem, 1.45rem + 2.8vw, 4rem), 10cqi); } }
 .vi-lead { margin-top: 14px; max-width: 32em; font-size: 17px; line-height: 1.5; color: var(--vi-text); }
 .vi-hero__cta { margin-top: 24px; }
 /* Prix de départ sous la description (29/11/2026) */
@@ -275,7 +277,7 @@ body:has(.vi) { background: #FFFFFF; }
 @media (min-width: 1024px) {
   .vi-hero { padding: 40px 0 112px; }
   /* Photo plus grande (28/11/2026) : colonne de droite plus large que le texte, format un peu plus haut (7:5). Écart entre
-     le texte et la photo élargi le même jour (64 à 104 px), le titre s'ajustant à sa colonne (10.4cqi depuis le 29/11/2026). */
+     le texte et la photo élargi le même jour (64 à 104 px), le titre s'ajustant à sa colonne (10cqi depuis le 29/11/2026). */
   .vi-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: clamp(64px, 6.5vw, 104px); align-items: center; }
   .vi-hero__text, .vi-duo { max-width: none; }
   .vi-duo { gap: 20px; }

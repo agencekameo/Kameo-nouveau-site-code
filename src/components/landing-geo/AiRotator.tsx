@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { LOGOS_IA } from './LogosIA';
+import { LOGOS_IA, TraceIA } from './LogosIA';
 
 /*
  * Titre de la landing /visibilite-ia/ : le nom de l'IA change tout seul, ChatGPT, Gemini, Claude puis Perplexity
@@ -66,7 +66,7 @@ export default function AiRotator() {
           >
             {LOGO[nom] && (
               <svg className="vi-rot__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path fill={LOGO[nom].couleur} d={LOGO[nom].d} />
+                <TraceIA l={LOGO[nom]} />
               </svg>
             )}
             {nom}

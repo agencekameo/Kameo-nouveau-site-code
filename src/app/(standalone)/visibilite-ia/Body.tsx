@@ -19,7 +19,7 @@ import AiRotator from '@/components/landing-geo/AiRotator';
 import CalendlyInline from '@/components/landing-geo/CalendlyInline';
 import HeroFilm from '@/components/landing-geo/HeroFilm';
 import LogosClients from '@/components/landing-geo/LogosClients';
-import LogosIA from '@/components/landing-geo/LogosIA';
+import LogosIA, { GeminiDefs } from '@/components/landing-geo/LogosIA';
 import Countdown from '@/components/landing-geo/Countdown';
 import PopupBlackFriday from '@/components/landing-geo/PopupBlackFriday';
 import { AVIS_TRUSTPILOT, type AvisClient } from '@/content/avis';
@@ -424,6 +424,8 @@ export default function Body({ v }: { v: Variante }) {
               <stop offset="5%" stopColor="#E14B89" />
               <stop offset="85%" stopColor="#F8903C" />
             </linearGradient>
+            {/* Logo Gemini en couleurs (titre et cartes des formules) */}
+            <GeminiDefs />
           </defs>
         </svg>
 
