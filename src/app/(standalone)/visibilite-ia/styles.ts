@@ -295,7 +295,8 @@ body:has(.vi) { background: #FFFFFF; }
    plein écran en bas à gauche, là où le film ne dessine rien (à gauche du téléphone, ou sous lui en 4:5). ━━ */
 .vi-film { margin-top: 40px; }
 /* Film dans sa propre section, juste au-dessus de la réservation (29/11/2026) */
-.vi-sec--film { padding-bottom: 0; }
+/* Un peu plus d'espace sous le film (29/11/2026, demande de Benjamin) : la moitié d'un écart de section, en plus de celui de la réservation */
+.vi-sec--film { padding-bottom: calc(var(--vi-section) / 2); }
 .vi-sec--film .vi-film { margin-top: 0 !important; }
 .vi-film__box { position: relative; aspect-ratio: 4 / 5; max-width: 520px; margin-inline: auto; overflow: hidden; border-radius: 20px; background: #F4F5F8; border: 1px solid var(--vi-line); box-shadow: var(--vi-sh-2); }
 .vi-film__box img, .vi-film__video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
