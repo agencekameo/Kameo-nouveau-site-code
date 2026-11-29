@@ -439,11 +439,11 @@ export default function Body({ v }: { v: Variante }) {
                     <AiRotator /> <span className="vi-gt">{`en${nb}1${nb}mois`}</span>
                   </span>
                 </h1>
-                {/* Description de l'agence et de l'équipe (29/11/2026, demande de Benjamin : « une agence performante, avec une équipe
+                {/* Description de l'agence et de l'équipe (29/11/2026, texte de Benjamin ; demande : « une agence performante, avec une équipe
                     jeune et dynamique »), à la place de la liste problème, solution, résultat. Nom tiré de la version (votre
                     entreprise, votre auto-école…). */}
                 <p className="vi-lead">
-                  <Nw>{`Kameo, c’est une agence performante et une équipe jeune et dynamique, spécialiste du référencement IA (GEO). On fait citer et recommander ${nomCite} par ChatGPT et les autres IA.`}</Nw>
+                  <Nw>{`Une agence performante et une équipe jeune et dynamique. Spécialiste du référencement IA (GEO), on fait citer et recommander ${nomCite} par ChatGPT et les autres IA.`}</Nw>
                 </p>
                 {/* Demandes de Benjamin du 28/11/2026 : le bouton mène aux formules, en texte blanc, sans précision dessous. */}
                 <div className="vi-hero__cta">
