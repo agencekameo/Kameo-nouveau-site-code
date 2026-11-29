@@ -171,7 +171,7 @@ export default function PopupBlackFriday({ fin, remise, prix, prixNormal, finTex
         <p className="vi-pop__d" id="vi-pop-d">
           Dès <strong>{`${prix}${nb}HT/mois`}</strong> au lieu de {prixNormal}, pour tout diagnostic réservé d’ici{' '}
           {finTexte.replace(/(\d) /g, `$1${nb}`)}. Ce prix
-          reste le vôtre pendant tout l’engagement.
+          vous reste acquis.
         </p>
         <div className="vi-pop__count" role="timer" aria-label={label}>
           <span className="vi-pop__lbl" aria-hidden="true">

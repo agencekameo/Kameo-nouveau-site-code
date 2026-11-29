@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { CONTACT } from '@/lib/site';
 
 /*
- * Landing /visibilite-ia/ : le film (demande de Louison du 28/11/2026), sous les logos clients et juste avant les avis.
+ * Landing /visibilite-ia/ : le film (demande de Louison du 28/11/2026), juste au-dessus de la réservation depuis le 29/11/2026
+ * (demande de Benjamin ; avant : sous les logos clients du haut de page).
  * Version 3 du 28/11/2026 (après relecture marketing) : 37 s muettes, jouées UNE fois, la douleur d'abord.
  *   1. « ChatGPT recommande vos concurrents. Pas vous. » : la question, la réponse sans vous, le téléphone d'un concurrent
  *      moins bien noté qui sonne, le vôtre reste noir.
@@ -13,7 +14,7 @@ import { CONTACT } from '@/lib/site';
  *   4. « Avec Kameo, l'IA vous recommande » : site corrigé, sources reliées, le tableau passe au vert, vous passez 1er.
  *   5. « Résultat : c'est vous qu'on appelle », puis la fiche de fin : « Devenez 1er sur ChatGPT », « On teste votre
  *      entreprise sur les 4 IA, gratuitement. » et, posé par cette page sur la bande laissée vide, le vrai bouton
- *      « Réserver mon diagnostic gratuit » (lien Calendly comme les autres boutons, data-cta « film-fin »).
+ *      « Prendre rendez-vous » depuis le 29/11/2026 (lien Calendly comme les autres boutons, data-cta « film-fin »).
  * Un film par version de la page (plombier, auto-école, école) : mêmes images, les mots de la cible.
  * Animation codée avec le moteur Keyframes (Remotion), hors de ce dépôt : Documents/Keyframes/full-visual-v2-0.2.2/
  * engine/full-visual/src/kameo (BRIEF.md ; version 2 gardée dans full-visual-v2-0.2.2/kameo-v2-backup). Deux rendus de
@@ -223,7 +224,7 @@ export default function HeroFilm({ version = 'general' }: { version?: FilmVersio
             tabIndex={endShown ? undefined : -1}
           >
             <span className="vi-btn__txt">
-              <span className="vi-btn__main">Réserver mon diagnostic gratuit</span>
+              <span className="vi-btn__main">Prendre rendez-vous</span>
             </span>
             <span className="vi-btn__arrow" aria-hidden="true">
               <svg className="vi-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false">

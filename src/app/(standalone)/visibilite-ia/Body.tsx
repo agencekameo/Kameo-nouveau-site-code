@@ -4,7 +4,7 @@
  * de texte par carte, un seul appel à l'action : le diagnostic gratuit (Calendly).
  * Composant serveur, rien n'exige JavaScript : sur mobile, le choix de formule est un groupe de boutons radio.
  * Faits et chiffres : src/content/geo.ts et src/lib/site.ts (prix, offre, formules, engagements, FAQ) ; relevés
- * clients repris de /agence-geo/ (le chiffre Arcom est dans le film du haut de page, HeroFilm.tsx). L'offre Black Friday (PROMO_LANDING de geo.ts, propre à cette landing) est une couche : chaque élément d'offre
+ * clients repris de /agence-geo/ (le chiffre Arcom est dans le film, HeroFilm.tsx). L'offre Black Friday (PROMO_LANDING de geo.ts, propre à cette landing) est une couche : chaque élément d'offre
  * ([data-vi-promo]) a son équivalent permanent ([data-vi-nopromo], rendu masqué), Countdown bascule à l'échéance.
  * Icônes : sprite du site (/icons.svg). L'histoire (Google hier, l'IA aujourd'hui, Kameo) est racontée par le film du
  * haut de page (HeroFilm.tsx), qui remplace les illustrations et la section « 3 étapes » (retirée le 28/11/2026).
@@ -27,7 +27,6 @@ import {
   PROMO_LANDING,
   auditsGeo,
   euros,
-  noteEngagementGeo,
   plansGeo,
   prixApresLanding,
   prixLanding,
@@ -410,9 +409,9 @@ export default function Body({ v }: { v: Variante }) {
               <span className="vi-logo__word">Kameo</span>
             </span>
             <div className="vi-top__right">
-              {/* Ordinateur : visible dès l'arrivée, texte explicite (demande de Benjamin du 27/11/2026) */}
+              {/* Ordinateur : visible dès l'arrivée (demande de Benjamin du 27/11/2026) ; « Prendre rendez-vous » depuis le 29/11/2026 */}
               <a className="vi-btn vi-btn--white vi-top__cta" href={CONTACT.calendly} data-cta="top">
-                Réserver mon diagnostic gratuit
+                Prendre rendez-vous
               </a>
             </div>
           </div>
@@ -501,13 +500,6 @@ export default function Body({ v }: { v: Variante }) {
                 </a>
               </div>
             </div>
-            {/* Film du haut de page (28/11/2026, demande de Louison) : sur toute la largeur, sous les logos clients et juste
-                avant les avis. Version 3 (28/11/2026) : 37 s muettes jouées une fois, la douleur d'abord (ChatGPT recommande
-                vos concurrents, pas vous), puis Kameo ; il finit sur l'offre de test et le bouton « Réserver mon diagnostic
-                gratuit ». Un film par version de la page (plombier, auto-école, école). Boutons pause et plein écran. */}
-            <div className="vi-wrap vi-film">
-              <HeroFilm version={v.metier ?? 'general'} />
-            </div>
           </section>
 
           {/* ━━ 2 · Avis Trustpilot, juste après le haut de page : la note, puis tous les avis, avec le lien de chacun, sur deux
@@ -528,7 +520,7 @@ export default function Body({ v }: { v: Variante }) {
           </section>
 
           {/* ━━ 3 · Formules, juste après les avis depuis le 29/11/2026 (avant les cas clients, demande de Benjamin) (ordre des sections revu le 28/11/2026 ; la section « 3 étapes pour être dans la réponse », juste avant,
-              est retirée le 28/11/2026 : le film du haut de page la raconte) ━━ */}
+              est retirée le 28/11/2026 : le film la raconte) ━━ */}
           <section className="vi-sec" id="formules" aria-labelledby="formules-t">
             <div className="vi-wrap">
               <Head id="formules-t">
@@ -541,7 +533,7 @@ export default function Body({ v }: { v: Variante }) {
                 <div className="vi-promo" data-vi-promo="" data-vi-reveal="">
                   <span className="vi-chip-promo">{PROMO_LANDING.nom}</span>
                   <p className="vi-promo__txt">
-                    Réservez votre diagnostic avant la fin&nbsp;: ces prix restent les vôtres pendant tout l’engagement.
+                    Réservez votre diagnostic avant la fin&nbsp;: ces prix vous restent acquis.
                   </p>
                   <Countdown end={PROMO_LANDING.fin} />
                 </div>
@@ -622,7 +614,6 @@ export default function Body({ v }: { v: Variante }) {
                                 à partir du {REPRISE}
                               </p>
                             )}
-                            <p className="vi-plan__engage">{noteEngagementGeo()}</p>
                           </div>
                           {pts && (
                             <div className="vi-plan__pts">
@@ -658,8 +649,8 @@ export default function Body({ v }: { v: Variante }) {
                               ))}
                             </ul>
                           </details>
-                          <Cta cta={`formule-${p.id}`} white label={`Réserver mon diagnostic gratuit (formule ${p.name})`}>
-                            Réserver mon diagnostic
+                          <Cta cta={`formule-${p.id}`} white label={`Prendre rendez-vous (formule ${p.name})`}>
+                            Prendre rendez-vous
                           </Cta>
                         </article>
                       </li>
@@ -688,12 +679,23 @@ export default function Body({ v }: { v: Variante }) {
             </div>
           </section>
 
-          {/* ━━ 5 · Réservation (section « 33 millions » retirée le 28/11/2026 : son chiffre est dans le film du haut de page), dernière section de la page (équipe retirée le 28/11/2026) : Calendly intégré à la page (demande de Benjamin du 28/11/2026, à la place du dernier appel à
+          {/* ━━ Film (28/11/2026, demande de Louison), juste au-dessus de la réservation depuis le 29/11/2026 (demande de Benjamin ;
+              avant : dans le haut de page, sous les logos clients). Version 3 : 37 s muettes jouées une fois, la douleur d'abord
+              (ChatGPT recommande vos concurrents, pas vous), puis Kameo ; il finit sur l'offre de test et le bouton « Prendre
+              rendez-vous ». Un film par version de la page (plombier, auto-école, école). Boutons pause et plein écran. ━━ */}
+          <section className="vi-sec vi-sec--film" aria-label="Kameo en vidéo">
+            <div className="vi-wrap vi-film">
+              <HeroFilm version={v.metier ?? 'general'} />
+            </div>
+          </section>
+
+          {/* ━━ 5 · Réservation (section « 33 millions » retirée le 28/11/2026 : son chiffre est dans le film), dernière section de la page (équipe retirée le 28/11/2026) : Calendly intégré à la page (demande de Benjamin du 28/11/2026, à la place du dernier appel à
               l'action) ; la FAQ a été retirée le 27/11/2026 à sa demande ━━ */}
           <section className="vi-sec vi-final" id="diagnostic" aria-labelledby="diagnostic-t">
             <div className="vi-wrap vi-final__in">
+              {/* Titre axé sur l'accompagnement et la prise de rendez-vous, plus sur la gratuité (29/11/2026, demande de Benjamin) */}
               <Head id="diagnostic-t">
-                Réservez votre <span className="vi-gt">diagnostic gratuit</span>
+                Prenez rendez-vous, <span className="vi-gt">on vous accompagne</span>
               </Head>
               <CalendlyInline preloadAfter="#avis" utm={{ utm_source: 'landing', utm_campaign: 'geo', ...(v.metier && { utm_content: v.metier }) }} />
             </div>
