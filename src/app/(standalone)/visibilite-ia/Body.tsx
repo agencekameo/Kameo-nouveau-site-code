@@ -511,23 +511,7 @@ export default function Body({ v }: { v: Variante }) {
             </div>
           </section>
 
-          {/* ━━ 3 · Cas clients cités par les IA (Défikart, CDP69, OmegaCloud), sous les avis. Titre « Des premiers résultats
-              en 2 semaines » le 29/11/2026 (demande de Benjamin, à la place de « Nos clients nous recommandent ») : il reprend
-              le chiffre de la bande de preuves du haut de page. ━━ */}
-          <section className="vi-sec" id="resultats" aria-labelledby="resultats-t">
-            <div className="vi-wrap">
-              <Head id="resultats-t">
-                Des premiers résultats <span className="vi-gt">en 2&nbsp;semaines</span>
-              </Head>
-              <div className="vi-cases">
-                {cas.map((c, i) => (
-                  <Cas key={c.id} c={c} i={i} />
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* ━━ 4 · Formules (ordre des sections revu le 28/11/2026 ; la section « 3 étapes pour être dans la réponse », juste avant,
+          {/* ━━ 3 · Formules, juste après les avis depuis le 29/11/2026 (avant les cas clients, demande de Benjamin) (ordre des sections revu le 28/11/2026 ; la section « 3 étapes pour être dans la réponse », juste avant,
               est retirée le 28/11/2026 : le film du haut de page la raconte) ━━ */}
           <section className="vi-sec" id="formules" aria-labelledby="formules-t">
             <div className="vi-wrap">
@@ -668,6 +652,23 @@ export default function Body({ v }: { v: Variante }) {
                 </ul>
               </fieldset>
               {/* Pastilles sous les formules (audit offert, 12 mois pour 11, formule choisie ensemble) retirées le 28/11/2026. */}
+            </div>
+          </section>
+
+          {/* ━━ 4 · Cas clients cités par les IA (Défikart, OmegaCloud, CDP69), après les formules depuis le 29/11/2026 (demande de
+              Benjamin : sections résultats et offres interverties). Titre « Des premiers résultats
+              en 2 semaines » le 29/11/2026 (demande de Benjamin, à la place de « Nos clients nous recommandent ») : il reprend
+              le chiffre de la bande de preuves du haut de page. ━━ */}
+          <section className="vi-sec" id="resultats" aria-labelledby="resultats-t">
+            <div className="vi-wrap">
+              <Head id="resultats-t">
+                Des premiers résultats <span className="vi-gt">en 2&nbsp;semaines</span>
+              </Head>
+              <div className="vi-cases">
+                {cas.map((c, i) => (
+                  <Cas key={c.id} c={c} i={i} />
+                ))}
+              </div>
             </div>
           </section>
 
