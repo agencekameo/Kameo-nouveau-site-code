@@ -213,7 +213,24 @@ const DIRIGEANTS = [
  * Défikart est un client web (site publié en juillet 2026) : jamais présenté comme un travail GEO. OmegaCloud
  * appartient au même groupe que Kameo : la mention a été retirée de cette page à la demande de Benjamin (27/11/2026).
  */
-type CasClient = { id: string; logo: { src: string; w: number; h: number }; nom: string; activite: string; ia: string; big: ReactNode; txt: ReactNode; depuis: string };
+type CasClient = {
+  id: string;
+  logo: { src: string; w: number; h: number };
+  nom: string;
+  activite: string;
+  /** IA concernées, en pastille (« ChatGPT », « 4 IA »). */
+  ia: string;
+  /** Rang obtenu sur la recherche suivie, et l'état d'avant s'il y en avait un (« Absent »). */
+  rang: ReactNode;
+  avant?: string;
+  /** Délai pour y arriver. */
+  delai?: string;
+  recherche: string;
+  /** Évolution chiffrée (part des réponses des IA qui citent le client). */
+  evolution?: { de: string; a: string; delai: string; quoi: string };
+  plus?: string;
+  depuis: string;
+};
 const CAS: CasClient[] = [
   {
     id: 'defikart',
@@ -221,16 +238,13 @@ const CAS: CasClient[] = [
     nom: 'Défikart',
     activite: 'karting, Toulouse',
     ia: 'ChatGPT',
-    big: (
+    rang: (
       <>
         1<sup>er</sup>
       </>
     ),
-    txt: (
-      <>
-        nommé par ChatGPT sur <span className="vi-nowrap">«&nbsp;karting toulouse&nbsp;»</span>
-      </>
-    ),
+    recherche: 'karting toulouse',
+    plus: 'Nommé en premier par ChatGPT.',
     depuis: 'Client depuis juillet 2026',
   },
   {
@@ -239,16 +253,15 @@ const CAS: CasClient[] = [
     nom: 'CDP69',
     activite: 'autocars, Lyon',
     ia: '4 IA',
-    big: (
+    avant: 'Absent',
+    rang: (
       <>
         3<sup>e</sup>
       </>
     ),
-    txt: (
-      <>
-        en 7&nbsp;jours sur «&nbsp;transport scolaire sortie pédagogique Lyon&nbsp;», où il était absent. Désormais cité par les 4&nbsp;IA.
-      </>
-    ),
+    delai: 'en 7 jours',
+    recherche: 'transport scolaire sortie pédagogique Lyon',
+    plus: 'Désormais cité par les 4 IA.',
     depuis: 'Accompagné depuis le 16/11/2026',
   },
   {
@@ -257,21 +270,22 @@ const CAS: CasClient[] = [
     nom: 'OmegaCloud',
     activite: 'hébergeur, Rennes',
     ia: '4 IA',
-    big: (
+    rang: (
       <>
         1<sup>er</sup>
       </>
     ),
-    txt: (
-      <>
-        sur «&nbsp;meilleurs VPS pour le trading en France&nbsp;». Et 31&nbsp;% des réponses des 4&nbsp;IA le citent, contre 11&nbsp;% neuf jours
-        plus tôt.
-      </>
-    ),
+    recherche: 'meilleurs VPS pour le trading en France',
+    evolution: { de: '11 %', a: '31 %', delai: 'en 9 jours', quoi: 'des réponses des 4 IA le citent' },
     depuis: 'Accompagné depuis le 14/11/2026',
   },
 ];
 
+/**
+ * Carte d'un cas client (revue le 29/11/2026 pour la lisibilité et la valeur perçue) : logo et IA concernées, étoiles, nom
+ * et activité, puis un encadré « résultat » (avant → rang, délai, recherche suivie, évolution chiffrée), une phrase courte
+ * et la date de suivi. Mêmes faits qu'avant, mieux hiérarchisés.
+ */
 function Cas({ c, i }: { c: CasClient; i: number }) {
   return (
     <article className="vi-case" data-vi-reveal="" style={{ '--vi-i': i } as CSSProperties} aria-labelledby={`case-${c.id}`}>
@@ -285,18 +299,52 @@ function Cas({ c, i }: { c: CasClient; i: number }) {
       {/* 5 étoiles aux couleurs de Kameo entre le logo et le nom (demande de Benjamin du 28/11/2026) */}
       <Stars />
       <h3 className="vi-case__name" id={`case-${c.id}`}>
-        {c.nom} <span>· {c.activite}</span>
+        {c.nom}
+        <span className="sr-only">, </span>
+        <span className="vi-case__act">{c.activite}</span>
       </h3>
-      <p className="vi-case__big">
-        <span className="vi-gt">{c.big}</span>
-      </p>
-      <p className="vi-case__txt">{c.txt}</p>
+      <div className="vi-case__res">
+        <p className="vi-case__rang">
+          {c.avant && (
+            <>
+              <span className="vi-case__avant">{c.avant}</span>
+              <span className="vi-case__fl" aria-hidden="true">
+                →
+              </span>
+              <span className="sr-only">, puis </span>
+            </>
+          )}
+          <span className="vi-gt">{c.rang}</span>
+          {c.delai && <span className="vi-case__delai">{c.delai}</span>}
+        </p>
+        <p className="vi-case__q">
+          <span className="vi-case__lbl">Recherche</span>
+          {`«${nb}${c.recherche}${nb}»`}
+        </p>
+        {c.evolution && (
+          <p className="vi-case__evo">
+            <span className="vi-case__evo-n">
+              {c.evolution.de.replace(' ', nb)}
+              <span aria-hidden="true"> → </span>
+              <span className="sr-only"> puis </span>
+              <strong>{c.evolution.a.replace(' ', nb)}</strong>
+            </span>
+            <span className="vi-case__delai">{c.evolution.delai}</span>
+            <span className="vi-case__evo-t">{c.evolution.quoi}</span>
+          </p>
+        )}
+      </div>
+      {c.plus && <p className="vi-case__txt">{c.plus}</p>}
       <p className="vi-case__src">{c.depuis}</p>
     </article>
   );
 }
 
 /* ───────────────────────── Avis Trustpilot ───────────────────────── */
+
+/** TEST du 29/11/2026 (demande de Benjamin) : cartes d'avis sur fond noir, texte blanc. Pour revenir aux cartes claires :
+ *  passer à false (les styles .vi-avis--sombre de styles.ts peuvent alors être retirés). */
+const AVIS_SOMBRES = true;
 
 /**
  * Carte d'avis : toute la carte mène à l'avis sur Trustpilot (lien étiré). Les cartes en double (dup), qui ne servent
@@ -513,9 +561,10 @@ export default function Body({ v }: { v: Variante }) {
                 <TrustBadge />
               </div>
             </div>
-            <div className="vi-avis">
-              <AvisRow avis={AVIS_TRUSTPILOT.filter((_, i) => i % 2 === 0)} />
-              <AvisRow avis={AVIS_TRUSTPILOT.filter((_, i) => i % 2 === 1)} reverse />
+            {/* Une seule rangée depuis le 29/11/2026 (demande de Benjamin). Fond noir et texte blanc : test du 29/11/2026, réversible
+                (AVIS_SOMBRES plus haut). */}
+            <div className={'vi-avis' + (AVIS_SOMBRES ? ' vi-avis--sombre' : '')}>
+              <AvisRow avis={AVIS_TRUSTPILOT} />
             </div>
           </section>
 
@@ -669,7 +718,7 @@ export default function Body({ v }: { v: Variante }) {
           <section className="vi-sec" id="resultats" aria-labelledby="resultats-t">
             <div className="vi-wrap">
               <Head id="resultats-t">
-                Des premiers résultats <span className="vi-gt">en 2&nbsp;semaines</span>
+                Résultats des <span className="vi-gt">3&nbsp;dernières entreprises</span> accompagnées
               </Head>
               <div className="vi-cases">
                 {cas.map((c, i) => (

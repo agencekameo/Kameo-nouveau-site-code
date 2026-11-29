@@ -345,7 +345,7 @@ body:has(.vi) { background: #FFFFFF; }
 
 /* ━━ 3 · Résultats ━━ */
 .vi-cases { display: grid; gap: 16px; }
-.vi-case { display: flex; flex-direction: column; padding: 22px 22px 20px; border-radius: 24px; background: var(--vi-block); border: 1px solid var(--vi-line); box-shadow: var(--vi-sh-2); }
+.vi-case { display: flex; flex-direction: column; padding: 22px 22px 20px; border-radius: 24px; background: #fff; border: 1px solid var(--vi-line); box-shadow: var(--vi-sh-2); }
 .vi-case__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .vi-case__logo { display: flex; align-items: center; height: 64px; }
 .vi-case__logo img { display: block; width: auto; height: 64px; max-width: 160px; object-fit: contain; object-position: left center; }
@@ -356,15 +356,28 @@ body:has(.vi) { background: #FFFFFF; }
 .vi-case > .vi-stars .vi-star { width: 16px; height: 16px; }
 .vi-case > .vi-stars + .vi-case__name { margin-top: 8px; }
 .vi-case__name { margin-top: 16px; font: 800 20px/1.25 var(--vi-ff-head); letter-spacing: -0.02em; }
-.vi-case__name span { font: 500 14px/1 var(--vi-ff-body); letter-spacing: 0; color: var(--vi-muted); }
-.vi-case__big { margin-top: 16px; font: 900 40px/1.02 var(--vi-ff-head); letter-spacing: -0.035em; color: var(--vi-ink); }
-.vi-case__txt { margin-top: 8px; margin-bottom: 18px; font-size: 15.5px; color: var(--vi-text); }
+.vi-case__name .vi-case__act { display: block; margin-top: 4px; font: 500 14px/1.3 var(--vi-ff-body); letter-spacing: 0; color: var(--vi-muted); }
+/* Encadré « résultat » des cas clients (29/11/2026) : rang (et état d'avant), délai, recherche suivie, évolution chiffrée */
+.vi-case__res { margin-top: 16px; padding: 16px 16px 15px; border-radius: 18px; background: var(--vi-tint); border: 1px solid rgba(237,110,99,.18); }
+.vi-case__rang { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 900 44px/1 var(--vi-ff-head); letter-spacing: -0.035em; color: var(--vi-ink); }
+.vi-case__avant { font: 700 21px/1 var(--vi-ff-head); letter-spacing: -0.01em; color: var(--vi-muted); }
+.vi-case__fl { font: 600 22px/1 var(--vi-ff-body); color: var(--vi-muted); }
+.vi-case__delai { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--vi-ink); color: #fff; font: 600 13px/1 var(--vi-ff-body); letter-spacing: 0; white-space: nowrap; }
+.vi-case__q { margin-top: 14px; font: 600 16px/1.4 var(--vi-ff-body); color: var(--vi-ink); }
+.vi-case__lbl { display: block; margin-bottom: 4px; font: 400 11px/1.3 var(--vi-ff-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--vi-muted); }
+.vi-case__evo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(15,17,21,.08); }
+.vi-case__evo-n { font: 800 24px/1.1 var(--vi-ff-head); letter-spacing: -0.02em; color: var(--vi-muted); white-space: nowrap; }
+.vi-case__evo-n strong { font-weight: 900; color: var(--vi-ink); }
+.vi-case__evo-t { flex-basis: 100%; font-size: 14.5px; line-height: 1.4; color: var(--vi-text); }
+.vi-case__txt { margin: 14px 0 18px; font: 600 15.5px/1.45 var(--vi-ff-body); color: var(--vi-ink-2); }
+.vi-case__res:last-of-type:not(:has(+ .vi-case__txt)) { margin-bottom: 18px; }
 .vi-case__src { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--vi-line-2); font: 400 11.5px/1.5 var(--vi-ff-mono); color: var(--vi-muted); }
 @media (min-width: 768px) {
   .vi-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 980px; margin-inline: auto; }
   .vi-case:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .vi-case { padding: 28px 30px 24px; }
-  .vi-case__big { font-size: 48px; }
+  .vi-case__rang { font-size: 52px; }
+  .vi-case__res { padding: 18px 20px 17px; }
 }
 @media (min-width: 1024px) {
   .vi-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1120px; }
@@ -482,6 +495,20 @@ body:has(.vi) { background: #FFFFFF; }
 /* Lien étiré : toute la carte ouvre l'avis sur Trustpilot */
 .vi-rev__link::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
 .vi-rev:focus-within { border-color: var(--vi-ink); }
+/* TEST du 29/11/2026, réversible (AVIS_SOMBRES dans Body.tsx) : avis sur fond noir, texte blanc. Contrastes sur #0F1115 :
+   titres et noms en blanc (19:1), texte à 82 % (13:1), mentions à 66 % (8:1). */
+.vi-avis--sombre .vi-rev { background: var(--vi-ink); border-color: rgba(255,255,255,.08); }
+.vi-avis--sombre .vi-rev__t, .vi-avis--sombre .vi-rev__who strong { color: #fff; }
+.vi-avis--sombre .vi-rev__txt { color: rgba(255,255,255,.82); }
+.vi-avis--sombre .vi-rev__src, .vi-avis--sombre .vi-rev__who span { color: rgba(255,255,255,.66); }
+.vi-avis--sombre .vi-rev__foot { border-top-color: rgba(255,255,255,.14); }
+.vi-avis--sombre .vi-rev__link { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
+.vi-avis--sombre .vi-rev:focus-within { border-color: #fff; }
+.vi-avis--sombre .vi-rev__link:focus-visible { outline-color: #fff; }
+@media (hover: hover) {
+  .vi-avis--sombre .vi-rev:hover { border-color: rgba(255,255,255,.3); }
+  .vi-avis--sombre .vi-rev:hover .vi-rev__link { background: #fff; color: var(--vi-ink); }
+}
 @media (hover: hover) { .vi-rev:hover { border-color: var(--vi-line-2); } .vi-rev:hover .vi-rev__link { background: var(--vi-ink); color: #fff; } }
 @media (min-width: 768px) {
   .vi-avis { gap: 18px; }
