@@ -201,10 +201,11 @@ const points = (express: GeoOffer, complet: GeoOffer): Record<string, { lead?: s
   },
 });
 
-/** Dirigeants du haut de page : mêmes photos, noms et rôles que la section « L'équipe » de /notre-agence/ (29/11/2026). */
+/** Dirigeants du haut de page : mêmes photos et rôles que la section « L'équipe » de /notre-agence/ (29/11/2026), prénoms seuls
+    (demande de Benjamin du 29/11/2026 : sans « Dayan » ni « B. »). */
 const DIRIGEANTS = [
-  { nom: 'Benjamin Dayan', role: 'Président', photo: '/images/benjamin.webp' },
-  { nom: 'Louison B.', role: 'Directeur Général', photo: '/images/Louison.webp' },
+  { nom: 'Benjamin', role: 'Président', photo: '/images/benjamin.webp' },
+  { nom: 'Louison', role: 'Directeur Général', photo: '/images/Louison.webp' },
 ];
 
 /*
