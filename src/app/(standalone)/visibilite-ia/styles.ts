@@ -498,20 +498,6 @@ body:has(.vi) { background: #FFFFFF; }
 /* Lien étiré : toute la carte ouvre l'avis sur Trustpilot */
 .vi-rev__link::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
 .vi-rev:focus-within { border-color: var(--vi-ink); }
-/* TEST du 29/11/2026, réversible (AVIS_SOMBRES dans Body.tsx) : avis sur fond noir, texte blanc. Contrastes sur #0F1115 :
-   titres et noms en blanc (19:1), texte à 82 % (13:1), mentions à 66 % (8:1). */
-.vi-avis--sombre .vi-rev { background: var(--vi-ink); border-color: rgba(255,255,255,.08); }
-.vi-avis--sombre .vi-rev__t, .vi-avis--sombre .vi-rev__who strong { color: #fff; }
-.vi-avis--sombre .vi-rev__txt { color: rgba(255,255,255,.82); }
-.vi-avis--sombre .vi-rev__src, .vi-avis--sombre .vi-rev__who span { color: rgba(255,255,255,.66); }
-.vi-avis--sombre .vi-rev__foot { border-top-color: rgba(255,255,255,.14); }
-.vi-avis--sombre .vi-rev__link { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
-.vi-avis--sombre .vi-rev:focus-within { border-color: #fff; }
-.vi-avis--sombre .vi-rev__link:focus-visible { outline-color: #fff; }
-@media (hover: hover) {
-  .vi-avis--sombre .vi-rev:hover { border-color: rgba(255,255,255,.3); }
-  .vi-avis--sombre .vi-rev:hover .vi-rev__link { background: #fff; color: var(--vi-ink); }
-}
 @media (hover: hover) { .vi-rev:hover { border-color: var(--vi-line-2); } .vi-rev:hover .vi-rev__link { background: var(--vi-ink); color: #fff; } }
 @media (min-width: 768px) {
   .vi-avis { gap: 18px; }

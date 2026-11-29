@@ -342,10 +342,6 @@ function Cas({ c, i }: { c: CasClient; i: number }) {
 
 /* ───────────────────────── Avis Trustpilot ───────────────────────── */
 
-/** TEST du 29/11/2026 (demande de Benjamin) : cartes d'avis sur fond noir, texte blanc. Pour revenir aux cartes claires :
- *  passer à false (les styles .vi-avis--sombre de styles.ts peuvent alors être retirés). */
-const AVIS_SOMBRES = true;
-
 /**
  * Carte d'avis : toute la carte mène à l'avis sur Trustpilot (lien étiré). Les cartes en double (dup), qui ne servent
  * qu'à la boucle du défilement, sont cachées aux lecteurs d'écran et sorties de l'ordre de tabulation.
@@ -580,10 +576,11 @@ export default function Body({ v }: { v: Variante }) {
                 <TrustBadge />
               </div>
             </div>
-            {/* Une seule rangée depuis le 29/11/2026 (demande de Benjamin). Fond noir et texte blanc : test du 29/11/2026, réversible
-                (AVIS_SOMBRES plus haut). */}
-            <div className={'vi-avis' + (AVIS_SOMBRES ? ' vi-avis--sombre' : '')}>
-              <AvisRow avis={AVIS_TRUSTPILOT} />
+            {/* Deux rangées qui défilent en sens opposés, cartes claires : rétablies le 29/11/2026 (demande de Louison), après le
+                test d'une seule rangée sur fond noir du même jour. */}
+            <div className="vi-avis">
+              <AvisRow avis={AVIS_TRUSTPILOT.filter((_, i) => i % 2 === 0)} />
+              <AvisRow avis={AVIS_TRUSTPILOT.filter((_, i) => i % 2 === 1)} reverse />
             </div>
           </section>
 
