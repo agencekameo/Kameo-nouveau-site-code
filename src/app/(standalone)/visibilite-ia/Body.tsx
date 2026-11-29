@@ -452,6 +452,22 @@ export default function Body({ v }: { v: Variante }) {
                 <p className="vi-lead">
                   <Nw>{`Une agence performante et une équipe jeune et dynamique. Spécialiste du référencement IA (GEO), on fait citer et recommander ${nomCite} par ChatGPT et les autres IA.`}</Nw>
                 </p>
+                {/* Prix de départ sous la description (29/11/2026, demande de Benjamin). Pendant l'offre : « À partir de 420 € HT/mois
+                    au lieu de 600 € », puis seul le prix normal (bascule de Countdown à l'échéance, page régénérée ensuite). */}
+                {promo ? (
+                  <>
+                    <p className="vi-hero__prix" data-vi-promo="">
+                      À partir de <strong>{eur(prixLanding(plans[0]))}{nb}HT/mois</strong> au lieu de {eur(plans[0].price)}
+                    </p>
+                    <p className="vi-hero__prix" data-vi-nopromo="" hidden>
+                      À partir de <strong>{eur(plans[0].price)}{nb}HT/mois</strong>
+                    </p>
+                  </>
+                ) : (
+                  <p className="vi-hero__prix">
+                    À partir de <strong>{eur(plans[0].price)}{nb}HT/mois</strong>
+                  </p>
+                )}
                 {/* Demandes de Benjamin du 28/11/2026 : le bouton mène aux formules, en texte blanc, sans précision dessous. */}
                 <div className="vi-hero__cta">
                   <Cta cta="hero-formules" size="lg" white href="#formules">

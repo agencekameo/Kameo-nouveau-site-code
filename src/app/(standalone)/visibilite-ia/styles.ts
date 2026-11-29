@@ -237,6 +237,9 @@ body:has(.vi) { background: #FFFFFF; }
 @supports (font-size: 1cqi) { .vi-h1 { font-size: min(clamp(2rem, 1.45rem + 2.8vw, 4rem), 11cqi); } }
 .vi-lead { margin-top: 14px; max-width: 32em; font-size: 17px; line-height: 1.5; color: var(--vi-text); }
 .vi-hero__cta { margin-top: 24px; }
+/* Prix de départ sous la description (29/11/2026) */
+.vi-hero__prix { margin-top: 14px; font: 500 16px/1.4 var(--vi-ff-body); color: var(--vi-text); }
+.vi-hero__prix strong { font-weight: 800; color: var(--vi-ink); }
 /* Fiches des dirigeants à droite du titre (29/11/2026), à la place de la photo : comme « L'équipe » de /notre-agence/ (carte
    blanche bordée, photo carrée, nom puis rôle), photos en couleur, sans description. Deux colonnes dès le téléphone. */
 .vi-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -288,6 +291,7 @@ body:has(.vi) { background: #FFFFFF; }
   .vi-h1 { margin-top: 24px; }
   .vi-lead { margin-top: 20px; }
   .vi-hero__cta { margin-top: 32px; }
+  .vi-hero__prix { margin-top: 18px; font-size: 18px; }
 }
 
 /* ━━ Film (HeroFilm.tsx, version 3 : joué une fois, un par version de la page), sous les logos clients : 4:5 sur téléphone et tablette (largeur limitée), 2:1 sur ordinateur ;
