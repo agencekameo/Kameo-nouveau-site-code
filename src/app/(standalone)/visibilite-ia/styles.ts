@@ -171,18 +171,12 @@ body:has(.vi) { background: #FFFFFF; }
 @media (hover: hover) { .vi-offre:hover { background: var(--vi-ink-2); } }
 .vi-offre .vi-chip-promo { background: var(--vi-grad); color: var(--vi-ink); }
 .vi-offre .vi-count { color: rgba(255,255,255,.78); }
-.vi-offre__txt { min-width: 0; font-weight: 600; white-space: nowrap; }
-/* Compte à rebours visible aussi sur téléphone (seule indication de fin depuis le 28/11/2026) : sous 640 px, il passe
-   sur une 2e ligne, centrée, avec la flèche. */
+/* Compte à rebours visible aussi sur téléphone (seule indication de fin depuis le 28/11/2026). Depuis le retrait du prix
+   (29/11/2026), tout tient sur une ligne, flèche comprise. */
 .vi-offre { flex-wrap: wrap; row-gap: 2px; }
 .vi-offre__count { display: inline-flex; align-items: center; }
 .vi-offre .vi-count { font-size: 12.5px; color: #fff; }
 .vi-offre__go .vi-ico { width: 16px; height: 16px; stroke-width: 2; }
-@media (max-width: 639.98px) {
-  .vi-offre { padding-top: 7px; padding-bottom: 8px; }
-  .vi-offre__count { flex-basis: 100%; justify-content: center; }
-  .vi-offre__go { display: none; }
-}
 @media (min-width: 640px) {
   .vi-offre { flex-wrap: nowrap; gap: 16px; font-size: 14px; }
   .vi-offre .vi-count { font-size: 13px; }

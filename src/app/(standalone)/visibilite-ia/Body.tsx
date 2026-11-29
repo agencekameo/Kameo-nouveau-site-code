@@ -357,13 +357,6 @@ export default function Body({ v }: { v: Variante }) {
   const plans = plansGeo();
   const [EXPRESS, COMPLET] = auditsGeo();
   const POINTS = points(EXPRESS, COMPLET);
-  /* Pendant l'offre : son prix de départ, jamais un pourcentage ni un prix barré (choix de Benjamin du 28/11/2026 : les prix normaux ne sont affichés que depuis le 27/11/2026). */
-  const desPrix = (
-    <>
-      Dès {eur(prixLanding(plans[0]))}
-      {nb}HT/mois
-    </>
-  );
   /* Sur téléphone, Essentiel s'ouvre par défaut (demande de Benjamin, 27/11/2026) ; « Recommandé » reste sur la formule mise en avant. */
   const defaut = plans.find((p) => p.id === 'essentiel') ?? plans[0];
   /* Haut de page : « votre entreprise », « votre auto-école »… (v.chat.slot sans le point d'interrogation). */
@@ -391,12 +384,12 @@ export default function Body({ v }: { v: Variante }) {
             défilement. Téléphone et tablette : le bandeau seul est collant (.vi-stick sans boîte) ; ordinateur : le bandeau
             et la barre du haut, ensemble. À la fin de l'offre, le bandeau disparaît (Countdown) et seule la barre reste. */}
         <div className="vi-stick">
-        {/* ━━ Bandeau d'offre (seulement pendant l'offre) : le prix, puis le compte à rebours à la minute, qui dit seul
+        {/* ━━ Bandeau d'offre (seulement pendant l'offre) : « Black Friday » et le compte à rebours à la minute, en heures (prix
+            retiré le 29/11/2026, demande de Benjamin), qui dit seul
             jusqu'à quand l'offre vaut (« jusqu'à lundi soir (30 novembre) » retiré le 28/11/2026, à la demande). ━━ */}
         {promo && (
           <a className="vi-offre" href="#formules" data-vi-promo="" data-cta="bandeau-offre">
             <span className="vi-chip-promo">{PROMO_LANDING.nom}</span>
-            <span className="vi-offre__txt">{desPrix}</span>
             <span className="vi-offre__count">
               <Countdown end={PROMO_LANDING.fin} />
             </span>

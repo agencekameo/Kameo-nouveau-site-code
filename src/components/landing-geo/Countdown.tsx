@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 /*
  * Landing /visibilite-ia/ : compte à rebours honnête jusqu'à la fin d'une offre (PROMO_LANDING.fin de geo.ts).
  * - Cible fixe, jamais remise à zéro.
- * - À la minute (secondes essayées puis retirées le 28/11/2026) : « Fin dans 2 j 07 h 12 min », puis
- *   « Dernier jour · 07 h 12 min ». Chiffres à largeur fixe (tabular-nums dans styles.ts).
+ * - À la minute (secondes essayées puis retirées le 28/11/2026), en heures et jamais en jours (29/11/2026, demande de
+ *   Benjamin) : « Fin dans 33 h 12 min », puis « Fin dans 45 min ». Chiffres à largeur fixe (tabular-nums dans styles.ts).
  * - Mis à jour à chaque minute pleine, sans annonce aux lecteurs d'écran (pas d'aria-live).
  * - Rendu serveur et sans JavaScript : rien.
  * - À l'échéance : il disparaît avec son conteneur ; tous les éléments d'offre ([data-vi-promo]) sont masqués et
@@ -16,25 +16,23 @@ import { useEffect, useRef, useState } from 'react';
 const SEC = 1000;
 const MIN = 60 * SEC;
 const HOUR = 60 * MIN;
-const DAY = 24 * HOUR;
 const nb = ' ';
 const pl = (n: number, mot: string) => `${n}${nb}${mot}${n > 1 ? 's' : ''}`;
 const d2 = (n: number) => String(n).padStart(2, '0');
 
 function format(ms: number): { text: string; label: string } {
-  const j = Math.floor(ms / DAY);
-  const h = Math.floor((ms % DAY) / HOUR);
+  const h = Math.floor(ms / HOUR);
   const m = Math.floor((ms % HOUR) / MIN);
-  const hm = `${d2(h)}${nb}h ${d2(m)}${nb}min`;
-  if (ms >= DAY) {
+  if (h > 0) {
     return {
-      text: `Fin dans ${j}${nb}j ${hm}`,
-      label: `Fin de l’offre dans ${pl(j, 'jour')}, ${pl(h, 'heure')} et ${pl(m, 'minute')}`,
+      text: `Fin dans ${d2(h)}${nb}h ${d2(m)}${nb}min`,
+      label: `Fin de l’offre dans ${pl(h, 'heure')} et ${pl(m, 'minute')}`,
     };
   }
+  const mn = Math.max(m, 1);
   return {
-    text: `Dernier jour · ${hm}`,
-    label: `Dernier jour${nb}: fin de l’offre dans ${pl(h, 'heure')} et ${pl(Math.max(m, 1), 'minute')}`,
+    text: `Fin dans ${d2(mn)}${nb}min`,
+    label: `Fin de l’offre dans ${pl(mn, 'minute')}`,
   };
 }
 

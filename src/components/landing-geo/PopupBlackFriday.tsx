@@ -12,14 +12,14 @@ import { onConsent, readConsent } from '@/lib/consent';
  * - Une fois par onglet (sessionStorage, protégé : sans stockage, elle s'ouvre quand même) : fermée par la croix,
  *   « Non merci », Échap, un clic à côté, ou le bouton qui mène aux formules (data-cta : événement Clarity).
  * - Accessible : rôle dialog, focus gardé dedans puis rendu à la fermeture, page figée dessous (html.vi-noscroll).
- * - Compte à rebours à la minute, comme le bandeau du haut (secondes retirées le 28/11/2026), vers une cible fixe.
+ * - Compte à rebours à la minute, comme le bandeau du haut (secondes retirées le 28/11/2026), vers une cible fixe, en heures
+ *   et jamais en jours (29/11/2026, demande de Benjamin) : « 33 h 12 min ».
  * À retirer avec le reste du Black Friday après le 30/11/2026.
  */
 const KEY = 'vi-bf-popup';
 const DELAY_MS = 1200;
 const MIN = 60_000;
 const HOUR = 60 * MIN;
-const DAY = 24 * HOUR;
 const nb = ' ';
 const d2 = (n: number) => String(n).padStart(2, '0');
 const pl = (n: number, mot: string) => `${n}${nb}${mot}${n > 1 ? 's' : ''}`;
@@ -144,12 +144,11 @@ export default function PopupBlackFriday({ fin, remise, prix, prixNormal, finTex
 
   if (!open) return null;
   const left = Math.max(0, end - now);
-  const j = Math.floor(left / DAY);
-  const h = Math.floor((left % DAY) / HOUR);
+  const h = Math.floor(left / HOUR);
   const m = Math.floor((left % HOUR) / MIN);
   // Dernière heure : jamais « 0 minute » annoncé
-  const mn = j || h ? m : Math.max(m, 1);
-  const label = `Fin de l’offre dans ${j ? `${pl(j, 'jour')}, ` : ''}${pl(h, 'heure')} et ${pl(mn, 'minute')}`;
+  const mn = h ? m : Math.max(m, 1);
+  const label = `Fin de l’offre dans ${h ? `${pl(h, 'heure')} et ` : ''}${pl(mn, 'minute')}`;
 
   return (
     <div
@@ -179,12 +178,6 @@ export default function PopupBlackFriday({ fin, remise, prix, prixNormal, finTex
             Fin de l’offre dans
           </span>
           <span className="vi-pop__cells" aria-hidden="true">
-            {j > 0 && (
-              <span>
-                <b>{j}</b>
-                <i>{j > 1 ? 'jours' : 'jour'}</i>
-              </span>
-            )}
             <span>
               <b>{d2(h)}</b>
               <i>h</i>
