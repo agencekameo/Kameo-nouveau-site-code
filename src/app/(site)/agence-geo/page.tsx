@@ -498,7 +498,7 @@ export default function AgenceGeoPage() {
                   <div>
                     <h4 className="geo-case__h">Ce que Kameo a fait</h4>
                     <ul className="geo-result__list">
-                      <li>Identité visuelle et refonte du site, codé sur mesure.</li>
+                      <li>Identité visuelle et refonte du site WordPress, sur un thème codé sur mesure.</li>
                       <li>
                         21&nbsp;articles publiés sur son blog au 30&nbsp;novembre, dont un sur le transport scolaire et les
                         sorties pédagogiques à Lyon, le 20&nbsp;novembre.
