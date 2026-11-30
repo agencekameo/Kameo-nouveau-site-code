@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 import { websiteGraph } from '@/lib/schema';
 import { pageSchemas } from './schema';
 import css from './styles';
-import { PROOF } from '@/lib/site';
+import { PROOF, TARIFS_WP_AU } from '@/lib/site';
 
 const PATH = '/creation-site-wordpress/';
 const TITLE = 'Création site WordPress Paris : 3 formats dès 1 299 € | Kameo';
@@ -181,6 +181,7 @@ export default function CreationSiteWordpressPage() {
               <p className="pricing__intro">
                 Landing page dès <strong>1&nbsp;299 € HT</strong>, site vitrine dès <strong>1&nbsp;999 € HT</strong>,
                 e-commerce dès <strong>2&nbsp;999,99 € HT</strong>. Échelonnement 3× sans frais au-delà de 3&nbsp;000 € HT.
+                Tarifs en vigueur au {TARIFS_WP_AU}.
               </p>
             </header>
             <div className="pricing__wrap">

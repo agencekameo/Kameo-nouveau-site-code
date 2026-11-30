@@ -6143,6 +6143,7 @@ em { font-style: italic; color: var(--c-accent); font-family: var(--ff-mono); fo
 .home-geo__label::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #E14B89, #F8903C); }
 .home-geo__title { margin: 0 0 6px; font-family: var(--ff-heading, 'Satoshi', sans-serif); font-size: clamp(20px, 2.3vw, 26px); font-weight: 900; letter-spacing: -.02em; line-height: 1.2; color: #0F1115; }
 .home-geo__text { margin: 0; max-width: 56ch; font-size: 15px; line-height: 1.55; color: rgba(15,17,21,.68); }
+.home-geo__note { margin: 10px 0 0; max-width: 60ch; font-size: 13px; line-height: 1.5; color: rgba(15,17,21,.55); }
 .home-geo__links { display: flex; flex-direction: column; gap: 8px; flex: 0 0 auto; margin: 0; padding: 0; list-style: none; }
 .home-geo__links a {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;

@@ -1,5 +1,5 @@
-import { auditsGeo, euros, plansGeo, prixDuJour } from '@/content/geo';
-import { PROOF } from '@/lib/site';
+import { GEO_PRIX_DEPUIS, auditsGeo, euros, plansGeo, prixDuJour } from '@/content/geo';
+import { HEAD_OFFICE_LINE, PROOF } from '@/lib/site';
 
 /* Données structurées propres à la page (émises dans le corps par le gabarit WordPress).
    Fonction et non constante : le prix GEO suit l'offre en cours (GEO_PROMO), calculé à l'affichage. */
@@ -23,7 +23,7 @@ export const pageSchemas = (): object[] => [
         name: "Où est basée l'agence Kameo ?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "Kameo a son adresse au 9 rue des Colonnes, Paris 2e. Les rendez-vous se font en visio, sans déplacement, avec des clients à Paris et dans toute la France.",
+          text: `Kameo a son adresse au 9 rue des Colonnes, Paris 2e. Son siège social est au ${HEAD_OFFICE_LINE}. Les rendez-vous se font en visio, sans déplacement, avec des clients à Paris et dans toute la France.`,
         },
       },
       {
@@ -47,7 +47,7 @@ export const pageSchemas = (): object[] => [
         name: 'Kameo peut-elle rendre mon entreprise visible dans ChatGPT et les IA ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Oui, c'est désormais notre priorité : le GEO (Generative Engine Optimization), aussi appelé référencement IA. Nous mesurons ce que ChatGPT, Gemini, Perplexity et Claude disent de votre entreprise, nous corrigeons votre site et nous renforçons votre présence sur les sites qu'ils utilisent comme sources. Audit GEO dès ${euros(auditsGeo()[0].price)} HT, accompagnement dès ${euros(prixDuJour(plansGeo()[0]))} HT par mois. Aucune agence ne peut garantir une citation : nous nous engageons sur le travail et sur une mesure transparente, chaque mois.`,
+          text: `Oui, c'est désormais notre priorité : le GEO (Generative Engine Optimization), aussi appelé référencement IA. Nous mesurons ce que ChatGPT, Gemini, Perplexity et Claude disent de votre entreprise, nous corrigeons votre site et nous renforçons votre présence sur les sites qu'ils utilisent comme sources. Audit GEO dès ${euros(auditsGeo()[0].price)} HT, accompagnement dès ${euros(prixDuJour(plansGeo()[0]))} HT par mois, avec 6 mois d'engagement, puis sans engagement (prix en vigueur depuis le ${GEO_PRIX_DEPUIS}). Aucune agence ne peut garantir une citation : nous nous engageons sur le travail et sur une mesure transparente, chaque mois.`,
         },
       },
       {

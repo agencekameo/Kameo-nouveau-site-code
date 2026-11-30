@@ -37,7 +37,7 @@ export default function ExpertisesMotionPage() {
               <span className="page-hero__title-muted">création de vidéos animées sur-mesure</span>
             </h1>
             <p className="page-hero__text">
-              Notre agence motion design parisienne, basée dans le 2<sup>e</sup> arrondissement, crée des vidéos animées
+              Notre agence motion design, avec une adresse à Paris 2<sup>e</sup>, crée des vidéos animées
               et trailers qui captent l’attention en quelques secondes. Du teaser percutant au brand film soigné, chaque
               image est pensée pour engager, convaincre et convertir vos prospects en clients.
             </p>

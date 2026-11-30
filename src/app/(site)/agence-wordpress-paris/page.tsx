@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 import { websiteGraph } from '@/lib/schema';
 import { pageSchemas } from './schema';
 import css from './styles';
-import { PROOF } from '@/lib/site';
+import { CHIFFRES_AU, PROOF, TARIFS_WP_AU } from '@/lib/site';
 import { pageInfo } from '@/content/pages';
 import { NB_WOOCOMMERCE, REALISATIONS_WORDPRESS } from '@/content/realisations';
 
@@ -46,8 +46,8 @@ export default function AgenceWordpressParisPage() {
               Kameo est une agence WordPress fondée en 2023, avec une adresse à Paris 2<sup>e</sup>. Nous créons,
               refondons et maintenons des sites WordPress sur-mesure pour PME, startups et marques exigeantes, à prix
               publics : landing page 1 299 € HT, site vitrine 1 999 € HT, e-commerce WooCommerce 2 999,99 € HT. Site
-              vitrine livré en 14 jours, devis sous 24 h. Plus de {PROOF.projetsTotal} sites livrés depuis 2023, dont
-              environ trois quarts sous WordPress.
+              vitrine livré en 14 jours, devis sous 24 h. Au {CHIFFRES_AU}, plus de {PROOF.projetsTotal} sites livrés
+              depuis 2023, dont environ trois quarts sous WordPress.
             </p>
             <div className="expertise-trust" role="group" aria-label="Indicateurs de confiance">
               <span className="expertise-trust__item">
@@ -428,6 +428,10 @@ export default function AgenceWordpressParisPage() {
                 </div>
               </div>
             </div>
+            <p className="wp-stats__date">
+              Chiffres au {CHIFFRES_AU} : entreprises accompagnées depuis 2023, note et nombre d'avis relevés sur
+              Trustpilot.
+            </p>
           </div>
         </section>
         {/* ============ CAS CLIENTS CHIFFRÉS ============ */}
@@ -665,7 +669,8 @@ export default function AgenceWordpressParisPage() {
               </span>
             </div>
             <p style={{ fontSize: '14px', color: 'rgba(15,17,21,.6)', margin: '-14px auto 28px', maxWidth: '60ch' }}>
-              Prix HT, hors hébergement, nom de domaine et contenus photo ou vidéo. Devis détaillé sous 24 h.
+              Tarifs HT en vigueur au {TARIFS_WP_AU}, hors hébergement, nom de domaine et contenus photo ou vidéo.
+              Devis détaillé sous 24 h.
             </p>
             <Link
               href="/creation-site-wordpress/"
@@ -1107,7 +1112,7 @@ export default function AgenceWordpressParisPage() {
               <span className="wp-team__eyebrow">L'équipe Kameo</span>
               <h2 className="wp-team__title">Vous parlez directement aux dirigeants, sans intermédiaire ni sous-traitance</h2>
               <p className="wp-team__intro">
-                Stratégie, design, développement WordPress, SEO : Kameo compte 6&nbsp;personnes. Les chefs de projet sont
+                Stratégie, design, développement WordPress, SEO : au {CHIFFRES_AU}, Kameo compte 6&nbsp;personnes. Les chefs de projet sont
                 les deux dirigeants, Benjamin Dayan et Louison Boutet : vous échangez avec eux dès le brief, pendant
                 tout le projet, et ils restent vos interlocuteurs en maintenance.
               </p>
@@ -1497,7 +1502,7 @@ export default function AgenceWordpressParisPage() {
                 </summary>
                 <div className="expertise-faq__a">
                   <p>
-                    Kameo est noté {PROOF.avisNote}/5 sur Trustpilot, sur {PROOF.avisNombre} avis. Vous pouvez tous les
+                    Au {CHIFFRES_AU}, Kameo est noté {PROOF.avisNote}/5 sur Trustpilot, sur {PROOF.avisNombre} avis. Vous pouvez tous les
                     lire sur{' '}
                     <a href="https://fr.trustpilot.com/review/agence-kameo.fr" target="_blank" rel="noopener">
                       notre page Trustpilot

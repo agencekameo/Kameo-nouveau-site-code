@@ -48,7 +48,7 @@ export const pageSchemas: object[] = [
         name: 'Sur quelle technologie est développé mon site ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Par défaut : WordPress avec un thème codé sur-mesure (pas un thème acheté), pour la rapidité d’édition côté admin et la robustesse SEO. Pour un e-commerce, on intègre WooCommerce. Pour des cas particuliers, on maîtrise l’ensemble des technologies et CMS du marché (Next.js, React, Shopify, Webflow, Framer, Astro, headless…). On choisit la stack adaptée à votre besoin, pas l’inverse.',
+          text: 'Par défaut : WordPress avec Elementor Pro, sur une maquette créée pour vous (pas un thème acheté), pour la rapidité d’édition côté admin et la robustesse SEO. Pour un e-commerce, on intègre WooCommerce. Pour des cas particuliers, on développe un site entièrement codé, sans page builder : on maîtrise l’ensemble des technologies et CMS du marché (Next.js, React, Shopify, Webflow, Framer, Astro, headless…). On choisit la stack adaptée à votre besoin, pas l’inverse.',
         },
       },
     ],

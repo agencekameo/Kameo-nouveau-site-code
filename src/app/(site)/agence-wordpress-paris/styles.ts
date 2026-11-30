@@ -36,6 +36,7 @@ const css = `
   .wp-stat:not(:last-child) { border-right: 1px solid rgba(15,17,21,.06); }
   .wp-stat__icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(237,110,99,.1); color: #ED6E63; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 22px; }
   .wp-stat__num { font-family: 'Satoshi', sans-serif; font-weight: 900; font-size: clamp(38px, 4.8vw, 56px); letter-spacing: -.04em; line-height: 1; color: #0f1115; margin-bottom: 12px; display: block; }
+  .wp-stats__date { max-width: 1100px; margin: 20px auto 0; text-align: center; font-size: 13px; line-height: 1.5; color: rgba(15,17,21,.55); }
   .wp-stat__lbl { font-size: 13px; color: rgba(15,17,21,.55); line-height: 1.5; max-width: 24ch; margin: 0 auto; }
   @media (max-width: 900px) {
     .wp-stats__grid { grid-template-columns: repeat(2, 1fr); }

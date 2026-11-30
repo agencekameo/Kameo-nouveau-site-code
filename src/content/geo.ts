@@ -301,6 +301,13 @@ export const GEO_PROMO = {
   repriseTexte: '1er décembre 2026',
 } as const;
 
+/**
+ * Date d'entrée en vigueur des prix GEO affichés : audits 650 et 990 € HT, accompagnements 600, 900 et 1 450 € HT par
+ * mois, fixés par Benjamin le 27/11/2026. Affichée avec les conditions sur l'accueil et la page Agence GEO (plan d'action
+ * GEO de Kameo, tâche 5 : « conditions et dates de validité des offres »). À avancer quand un prix change.
+ */
+export const GEO_PRIX_DEPUIS = '27 novembre 2026';
+
 export type GeoTerm = { icon: string; html: string };
 
 /** Conditions des accompagnements de la grille en vigueur. */
@@ -319,6 +326,10 @@ export const termsGeo = (): GeoTerm[] =>
       ];
 
 /** Engagement sous le prix d'une formule d'accompagnement. */
+/** Date et conditions des offres GEO, en une phrase (accueil). */
+export const conditionsGeo = () =>
+  `Prix HT en vigueur depuis le ${GEO_PRIX_DEPUIS} : audits en paiement unique, accompagnements avec 6 mois d’engagement, puis sans engagement, résiliables avec 30 jours de préavis.`;
+
 export const noteEngagementGeo = () =>
   grilleDecembreActive() ? '6 mois d’engagement, puis sans engagement' : `Engagement de ${GEO_MIN_MONTHS} mois minimum`;
 
@@ -545,7 +556,7 @@ export const faqAgence = (): FaqItem[] => {
     {
       q: 'Combien coûte une agence GEO ?',
       a: dec
-        ? `Chez Kameo, les prix sont publics. Audits ponctuels : ${prixAudits()}, en paiement unique. Accompagnements mensuels : ${prixPlans()}, avec 6 mois d'engagement, puis sans engagement, et l'audit offert au démarrage.${suitePromo()}`
+        ? `Chez Kameo, les prix sont publics. Audits ponctuels : ${prixAudits()}, en paiement unique. Accompagnements mensuels : ${prixPlans()}, avec 6 mois d'engagement, puis sans engagement, et l'audit offert au démarrage. Prix en vigueur depuis le ${GEO_PRIX_DEPUIS}.${suitePromo()}`
         : `Chez Kameo, les prix sont publics. Audits ponctuels : ${prixAudits()}, en paiement unique. Accompagnements mensuels : ${prixPlans()}, avec un engagement de ${GEO_MIN_MONTHS} mois minimum et l'Audit GEO Express offert au démarrage.${suitePromo()}`,
     },
     {

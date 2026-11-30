@@ -37,7 +37,7 @@ export default function ExpertisesBrandingPage() {
               <span className="page-hero__title-muted">création d’identité visuelle &amp; logo sur-mesure</span>
             </h1>
             <p className="page-hero__text">
-              Notre agence branding parisienne, basée dans le 2<sup>e</sup> arrondissement, façonne des identités
+              Notre agence branding, avec une adresse à Paris 2<sup>e</sup>, façonne des identités
               visuelles fortes pour PME, startups et marques. Logo, charte graphique, direction artistique&nbsp;: chaque
               élément est pensé pour renforcer votre présence à Paris, en France et à l’international.
             </p>

@@ -1,6 +1,6 @@
 /* Données structurées propres à la page (émises dans le corps par le gabarit WordPress). */
 import { identityGraphNodes } from '@/lib/schema';
-import { PROOF } from '@/lib/site';
+import { CHIFFRES_AU, PROOF } from '@/lib/site';
 import { NB_WOOCOMMERCE, REALISATIONS_WORDPRESS } from '@/content/realisations';
 
 export const pageSchemas: object[] = [
@@ -119,7 +119,7 @@ export const pageSchemas: object[] = [
             name: "Quels sont les avis clients sur l'agence Kameo ?",
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `Kameo est noté ${PROOF.avisNote}/5 sur Trustpilot, sur ${PROOF.avisNombre} avis. Vous pouvez tous les lire sur notre page Trustpilot ; quelques-uns sont reproduits plus haut sur cette page.`,
+              text: `Au ${CHIFFRES_AU}, Kameo est noté ${PROOF.avisNote}/5 sur Trustpilot, sur ${PROOF.avisNombre} avis. Vous pouvez tous les lire sur notre page Trustpilot ; quelques-uns sont reproduits plus haut sur cette page.`,
             },
           },
           {

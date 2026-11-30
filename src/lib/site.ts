@@ -102,6 +102,19 @@ export const PROOF = {
 } as const;
 export const avisNoteSchema = () => PROOF.avisNote.replace(',', '.');
 
+/**
+ * Date du dernier relevé des chiffres publics : note et nombre d'avis Trustpilot et sites livrés (PROOF), équipe de
+ * 6 personnes. Affichée sur /agence-wordpress-paris/ (plan d'action GEO de Kameo, tâche 10 : « indiquer la date de
+ * relevé de chaque chiffre »). À avancer à chaque nouveau relevé.
+ */
+export const CHIFFRES_AU = '30 novembre 2026';
+/**
+ * Date des tarifs WordPress affichés (landing 1 299, vitrine 1 999, e-commerce 2 999,99 € HT), sur
+ * /agence-wordpress-paris/ et /creation-site-wordpress/ (plan d'action GEO, tâche 3 : « dater les tarifs »).
+ * À avancer quand un prix change.
+ */
+export const TARIFS_WP_AU = '30 novembre 2026';
+
 /* Coordonnées de l'établissement, source unique (kameo_geo). */
 export const GEO = { lat: '48.8688998', lng: '2.3398863' } as const;
 

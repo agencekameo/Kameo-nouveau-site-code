@@ -1864,11 +1864,11 @@ const Body = () => (
                 </summary>
                 <div className="lp2-faq__a">
                   <p>
-                    Par défaut : <strong>WordPress avec un thème codé sur-mesure</strong> (pas un thème acheté), pour la
-                    rapidité d’édition côté admin et la robustesse SEO. Pour un e-commerce, on intègre WooCommerce.{' '}
-                    <strong>Pour des cas particuliers, on maîtrise l’ensemble des technologies et CMS du marché</strong>{' '}
-                    (Next.js, React, Shopify, Webflow, Framer, Astro, headless…). On choisit la stack adaptée à votre
-                    besoin, pas l’inverse.
+                    Par défaut : <strong>WordPress avec Elementor Pro</strong>, sur une maquette créée pour vous (pas un
+                    thème acheté), pour la rapidité d’édition côté admin et la robustesse SEO. Pour un e-commerce, on
+                    intègre WooCommerce. <strong>Pour des cas particuliers, on développe un site entièrement codé, sans
+                    page builder</strong>&nbsp;: on maîtrise l’ensemble des technologies et CMS du marché (Next.js, React,
+                    Shopify, Webflow, Framer, Astro, headless…). On choisit la stack adaptée à votre besoin, pas l’inverse.
                   </p>
                 </div>
               </details>

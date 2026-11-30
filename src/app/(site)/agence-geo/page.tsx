@@ -5,6 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import { GeoCta, GeoEngines, GeoFaq, GeoHeroActions, GeoMaj, GeoMidCta, GeoPromoBanner, GeoTerms, faqSchema } from '@/components/geo/GeoBlocks';
 import {
   GEO_ENGINES,
+  GEO_PRIX_DEPUIS,
   GEO_PROMO,
   GEO_QUESTIONS,
   GEO_RESOURCES,
@@ -18,6 +19,7 @@ import {
   prixDuJour,
   promoGeoActive,
 } from '@/content/geo';
+import { HEAD_OFFICE_LINE } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
 import { PROOF } from '@/lib/site';
@@ -518,7 +520,7 @@ export default function AgenceGeoPage() {
                 Un audit pour faire le point, un accompagnement pour progresser
               </h2>
               <p className="geo-head__intro">
-                Des prix publics, hors taxes, sans surprise. Commencez par un audit, ou démarrez directement un
+                Des prix publics, hors taxes, en vigueur depuis le {GEO_PRIX_DEPUIS}. Commencez par un audit, ou démarrez directement un
                 accompagnement&nbsp;: l’Audit GEO Express y est offert.
               </p>
             </header>
@@ -776,8 +778,8 @@ export default function AgenceGeoPage() {
             </header>
             <div className="geo-prose">
               <p>
-                Kameo a son adresse au 9 rue des Colonnes, à Paris 2e. Audits, restitutions et points mensuels se font
-                en visio&nbsp;: pas de déplacement, des rendez-vous qui s’adaptent à votre agenda, que vous soyez à Paris, à
+                Kameo a son adresse au 9 rue des Colonnes, à Paris 2e, et son siège social au {HEAD_OFFICE_LINE}.
+                Audits, restitutions et points mensuels se font en visio&nbsp;: pas de déplacement, des rendez-vous qui s’adaptent à votre agenda, que vous soyez à Paris, à
                 Lyon, à Bordeaux ou ailleurs en France.
               </p>
               <p>

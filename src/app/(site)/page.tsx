@@ -3,9 +3,9 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import CalendlyPopup from '@/components/CalendlyPopup';
 import { pageMetadata } from '@/lib/seo';
-import { GOOGLE_SITE_VERIFICATION, PROOF } from '@/lib/site';
+import { GOOGLE_SITE_VERIFICATION, HEAD_OFFICE_LINE, PROOF } from '@/lib/site';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
-import { GEO_PROMO, auditsGeo, euros, plansGeo, prixDuJour, promoGeoActive } from '@/content/geo';
+import { GEO_PRIX_DEPUIS, GEO_PROMO, auditsGeo, conditionsGeo, euros, plansGeo, prixDuJour, promoGeoActive } from '@/content/geo';
 import { pageSchemas } from './schema';
 
 const PATH = '/';
@@ -160,6 +160,7 @@ export default function HomePage() {
                   Nous mesurons ce que ChatGPT, Gemini et les autres IA disent de votre entreprise, corrigeons votre site
                   et renforçons votre présence sur les sources qu’elles citent.
                 </p>
+                <p className="home-geo__note">{conditionsGeo()}</p>
               </div>
               <ul className="home-geo__links">
                 <li>
@@ -1191,8 +1192,8 @@ export default function HomePage() {
                 </summary>
                 <div className="expertise-faq__a">
                   <p>
-                    Kameo a son adresse au 9 rue des Colonnes, Paris 2e. Les rendez-vous se font en visio, sans
-                    déplacement, avec des clients à Paris et dans toute la France.
+                    Kameo a son adresse au 9 rue des Colonnes, Paris 2e. Son siège social est au {HEAD_OFFICE_LINE}.
+                    Les rendez-vous se font en visio, sans déplacement, avec des clients à Paris et dans toute la France.
                   </p>
                 </div>
               </details>
@@ -1276,7 +1277,8 @@ export default function HomePage() {
                     Claude disent de votre entreprise, nous corrigeons votre site et nous renforçons votre présence sur les
                     sites qu'ils utilisent comme sources. <Link href="/audit-geo/">Audit GEO</Link> dès{' '}
                     {euros(auditsGeo()[0].price)} HT, <Link href="/accompagnement-geo/">accompagnement</Link> dès{' '}
-                    {euros(prixDuJour(plansGeo()[0]))} HT par mois. Aucune agence ne peut garantir une citation : nous nous
+                    {euros(prixDuJour(plansGeo()[0]))} HT par mois, avec 6 mois d'engagement, puis sans engagement (prix
+                    en vigueur depuis le {GEO_PRIX_DEPUIS}). Aucune agence ne peut garantir une citation : nous nous
                     engageons sur le travail et sur une mesure transparente, chaque mois.
                   </p>
                 </div>
