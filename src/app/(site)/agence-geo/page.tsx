@@ -389,69 +389,263 @@ export default function AgenceGeoPage() {
           label="Découvrir l’audit GEO"
         />
 
-        {/* ============ RÉSULTATS CLIENTS ============ */}
-        {/* Relevés donnés par Benjamin le 16/11/2026 (OmegaCloud : capture de l'outil de suivi GEO de Kameo).
-            [À COMPLÉTER] Défikart : date exacte du relevé, nombre de réponses (x sur 6) et délai entre la mise en
-            ligne du site et le résultat. [À COMPLÉTER] OmegaCloud : travail réalisé par Kameo et durée.
-            Ne rien ajouter ici sans relevé daté ; toujours préciser qu'OmegaCloud est du même groupe que Kameo. */}
+        {/* ============ ÉTUDES DE CAS (30/11/2026) ============ */}
+        {/* Tâches « Publier des études de cas GEO » et « Publier des preuves GEO sur le site » du plan d'action GEO,
+            validées par Benjamin le 30/11/2026 (« go 2 6 et 7 », accord de CDP69 compris). Chiffres relus le 30/11/2026
+            dans l'outil de suivi GEO (projets CDP69 et OmegaCloud) : réponses qui nomment le client ou citent son site,
+            sur 12 par question (4 IA × 3 essais), d'après la grille des positions. Actions de Kameo pour CDP69 données
+            par Benjamin le 30/11/2026 ; articles comptés dans l'outil de rédaction. Même chiffres dans faqAgence()
+            (src/content/geo.ts) et llms.txt. Toujours préciser qu'OmegaCloud est du même groupe que Kameo, et ne
+            jamais présenter Défikart (client web) comme un travail GEO. /cas-clients/ redirige ici. */}
         <section className="geo-section" id="resultats" aria-labelledby="geo-results-title">
           <div className="container">
             <header className="geo-head">
-              <span className="geo-head__eyebrow">Résultats clients</span>
+              <span className="geo-head__eyebrow">Études de cas</span>
               <h2 className="geo-head__title" id="geo-results-title">
-                Nos clients dans les réponses des IA
+                Nos clients dans les réponses des IA, avant et après
               </h2>
               <p className="geo-head__intro">
-                Des relevés datés, sur les questions que posent leurs clients. Les réponses des IA varient d’un essai à
-                l’autre&nbsp;: ce sont des constats à une date, pas des garanties.
+                Des relevés datés, faits avec notre outil de suivi, sur les questions que posent leurs clients. Les
+                réponses des IA varient d’un essai à l’autre&nbsp;: ce sont des constats à une date, pas des garanties.
               </p>
             </header>
-            <ul className="geo-cards geo-cards--2">
-              <li className="geo-card geo-result">
-                <span className="geo-card__tag">Karting indoor · Toulouse</span>
-                <h3 className="geo-card__title">
-                  <Link href="/realisations/defikart/">Défikart</Link>
-                </h3>
-                <p className="geo-result__figure">
-                  1<sup>er</sup> sur ChatGPT
-                </p>
-                <p className="geo-result__lead">Cité en premier par ChatGPT à la question «&nbsp;karting toulouse&nbsp;».</p>
-                <p className="geo-card__text">
-                  Défikart est un karting indoor de Toulouse&nbsp;: piste de 400&nbsp;mètres, anniversaires et
-                  team-building, pour les particuliers, les familles et les entreprises. Nous avons conçu sa direction
-                  artistique et son site WordPress, réalisé en 14&nbsp;jours, avec un parcours par public.{' '}
-                  <Link href="/realisations/defikart/">Voir la réalisation</Link>
-                </p>
-                <p className="geo-result__src">Relevé Kameo, novembre 2026.</p>
-              </li>
-              <li className="geo-card geo-result">
-                <span className="geo-card__tag">Hébergement cloud · Rennes</span>
-                <h3 className="geo-card__title">OmegaCloud</h3>
-                <p className="geo-result__figure">6 réponses sur 6</p>
+            <p className="geo-proto">
+              <strong>Notre protocole</strong>&nbsp;: pour chaque client, nous suivons 4&nbsp;questions clés. Chacune est
+              posée 3&nbsp;fois à ChatGPT, Gemini, Claude et Perplexity, soit 12&nbsp;réponses par question et 48 par
+              relevé. Nous comptons les réponses qui nomment l’entreprise ou citent son site, et nous notons sa place
+              dans la réponse. Plusieurs relevés au démarrage, puis un toutes les deux semaines.
+            </p>
+            <div className="geo-cases">
+              <article className="geo-case" id="cas-cdp69" aria-labelledby="cas-cdp69-title">
+                <div className="geo-case__top">
+                  <div>
+                    <span className="geo-card__tag">Autocars · Lyon</span>
+                    <h3 className="geo-case__title" id="cas-cdp69-title">
+                      <Link href="/realisations/les-cars-du-plateau/">CDP69 (Les Cars du Plateau)</Link>
+                    </h3>
+                  </div>
+                  <p className="geo-case__since">Accompagné depuis le 16&nbsp;novembre 2026</p>
+                </div>
+                <p className="geo-result__figure">De 6 à 16 réponses sur 48</p>
                 <p className="geo-result__lead">
-                  ChatGPT le cite dans toutes ses réponses à la question «&nbsp;Quels sont les meilleurs hébergeurs de VPS
-                  Windows en France&nbsp;?&nbsp;», en 2<sup>e</sup> position (1<sup>re</sup> au mieux).
+                  Part des réponses des 4&nbsp;IA qui nomment CDP69 ou citent cdp69.com&nbsp;: 12,5&nbsp;% au premier
+                  relevé, le 16&nbsp;novembre 2026, puis 33&nbsp;% le 30&nbsp;novembre.
                 </p>
-                <ul className="geo-result__list">
-                  <li>
-                    VPS pour le trading&nbsp;: cité par Claude dans 3 réponses sur 6 (en 1<sup>re</sup> position), par
-                    ChatGPT dans 3 sur 6 (2<sup>e</sup>, 1<sup>re</sup> au mieux) et par Perplexity dans 1 sur 6
-                    (3<sup>e</sup>).
-                  </li>
-                  <li>VPS Linux&nbsp;: pas encore cité (0 réponse sur 24).</li>
-                  <li>Gemini ne le cite encore sur aucune des trois questions.</li>
-                </ul>
-                <p className="geo-card__text">
-                  OmegaCloud, hébergeur français basé à Rennes, appartient au même groupe que Kameo&nbsp;: nous le
-                  précisons, comme dans notre{' '}
-                  <Link href="/blog/meilleur-hebergeur-vps-windows/">comparatif des VPS Windows</Link>.
-                </p>
+                <div className="geo-table-wrap">
+                  <table className="geo-table">
+                    <caption className="sr-only">
+                      CDP69&nbsp;: réponses qui le nomment ou citent son site, sur 12 par question, le 16 et le 30&nbsp;novembre 2026
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Question suivie</th>
+                        <th scope="col">16 nov.</th>
+                        <th scope="col">30 nov.</th>
+                        <th scope="col">Au 30 novembre</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">
+                          Location d’autocar avec chauffeur à Lyon
+                          <span className="geo-case__q">
+                            Ex.&nbsp;: «&nbsp;Quelle entreprise choisir pour louer un autocar avec chauffeur à Lyon pour un groupe&nbsp;?&nbsp;»
+                          </span>
+                        </th>
+                        <td className="geo-case__n">0 sur 12</td>
+                        <td className="geo-case__n">4 sur 12</td>
+                        <td>Perplexity la cite en 1<sup>er</sup> dans ses 3 réponses, Claude cite un article de son blog.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          Transport scolaire et sortie pédagogique à Lyon
+                          <span className="geo-case__q">
+                            Ex.&nbsp;: «&nbsp;Quel autocariste choisir pour une sortie scolaire ou pédagogique avec une classe autour de Lyon&nbsp;?&nbsp;»
+                          </span>
+                        </th>
+                        <td className="geo-case__n">1 sur 12</td>
+                        <td className="geo-case__n">6 sur 12</td>
+                        <td>
+                          3<sup>e</sup> le 23&nbsp;novembre, 5<sup>e</sup> le 30&nbsp;; citée par ChatGPT, Gemini et Perplexity.
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          Location d’autocar pour un séminaire d’entreprise
+                          <span className="geo-case__q">
+                            Ex.&nbsp;: «&nbsp;Quelle société de transport recommander pour louer un car confortable pour un séminaire d’entreprise près de Lyon&nbsp;?&nbsp;»
+                          </span>
+                        </th>
+                        <td className="geo-case__n">5 sur 12</td>
+                        <td className="geo-case__n">6 sur 12</td>
+                        <td>Perplexity la cite dans ses 3 réponses, Gemini dans 1, ChatGPT cite un article de son blog.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          Tarif de location d’un bus de 50 places
+                          <span className="geo-case__q">
+                            Ex.&nbsp;: «&nbsp;Quel est le prix pour louer un bus de 50 places avec chauffeur pour une journée en France&nbsp;?&nbsp;»
+                          </span>
+                        </th>
+                        <td className="geo-case__n">0 sur 12</td>
+                        <td className="geo-case__n">0 sur 12</td>
+                        <td>Encore absente des 4&nbsp;IA.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div className="geo-case__grid">
+                  <div>
+                    <h4 className="geo-case__h">Ce que Kameo a fait</h4>
+                    <ul className="geo-result__list">
+                      <li>Identité visuelle et refonte du site, codé sur mesure.</li>
+                      <li>
+                        21&nbsp;articles publiés sur son blog au 30&nbsp;novembre, dont un sur le transport scolaire et les
+                        sorties pédagogiques à Lyon, le 20&nbsp;novembre.
+                      </li>
+                      <li>Gestion de sa fiche Google et maintenance technique du site.</li>
+                      <li>Accompagnement GEO et relevés réguliers depuis le 16&nbsp;novembre 2026.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="geo-case__h">Limites de la mesure</h4>
+                    <ul className="geo-result__list">
+                      <li>
+                        Deux semaines de suivi seulement&nbsp;: les relevés du 17 et du 20&nbsp;novembre étaient plus bas
+                        (3 et 2&nbsp;réponses sur 48).
+                      </li>
+                      <li>Plusieurs actions menées en même temps&nbsp;: la hausse ne s’attribue pas à une seule.</li>
+                      <li>Une question reste à zéro, et Claude ne cite encore CDP69 que dans 1&nbsp;réponse sur 12.</li>
+                    </ul>
+                  </div>
+                </div>
                 <p className="geo-result__src">
-                  Relevés Kameo des 14 et 15 novembre 2026&nbsp;: 6 réponses par IA et par question, sur ChatGPT,
-                  Gemini, Claude et Perplexity.
+                  Relevés de l’outil de suivi GEO de Kameo des 16, 17, 20, 23 et 30&nbsp;novembre 2026. Au 30&nbsp;novembre,
+                  sur les 4&nbsp;questions&nbsp;: Perplexity 9&nbsp;réponses sur 12, ChatGPT 3, Gemini 3, Claude 1.
+                  Publié avec l’accord de CDP69.
                 </p>
-              </li>
-            </ul>
+              </article>
+
+              <article className="geo-case" id="cas-omegacloud" aria-labelledby="cas-omegacloud-title">
+                <div className="geo-case__top">
+                  <div>
+                    <span className="geo-card__tag">Hébergement cloud · Rennes</span>
+                    <h3 className="geo-case__title" id="cas-omegacloud-title">
+                      OmegaCloud
+                    </h3>
+                  </div>
+                  <p className="geo-case__since">Accompagné depuis le 14&nbsp;novembre 2026</p>
+                </div>
+                <p className="geo-result__figure">De 4 à 14 réponses sur 36</p>
+                <p className="geo-result__lead">
+                  Sur les 3&nbsp;questions suivies depuis le premier relevé, le 14&nbsp;novembre 2026, la part des réponses
+                  qui nomment OmegaCloud ou citent omega-cloud.fr passe de 11&nbsp;% à 39&nbsp;% le 30&nbsp;novembre.
+                  OmegaCloud appartient au même groupe que Kameo.
+                </p>
+                <div className="geo-table-wrap">
+                  <table className="geo-table">
+                    <caption className="sr-only">
+                      OmegaCloud&nbsp;: réponses qui le nomment ou citent son site, sur 12 par question, le 14 et le 30&nbsp;novembre 2026
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Question suivie</th>
+                        <th scope="col">14 nov.</th>
+                        <th scope="col">30 nov.</th>
+                        <th scope="col">Au 30 novembre</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">
+                          VPS Windows
+                          <span className="geo-case__q">«&nbsp;Quels sont les meilleurs hébergeurs de VPS Windows en France&nbsp;?&nbsp;»</span>
+                        </th>
+                        <td className="geo-case__n">3 sur 12</td>
+                        <td className="geo-case__n">7 sur 12</td>
+                        <td>
+                          ChatGPT le classe 2<sup>e</sup>, Claude 3<sup>e</sup>, Perplexity le cite en source&nbsp;; Gemini, pas
+                          encore.
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          VPS pour le trading
+                          <span className="geo-case__q">«&nbsp;Quels sont les meilleurs VPS pour le trading en France&nbsp;?&nbsp;»</span>
+                        </th>
+                        <td className="geo-case__n">1 sur 12</td>
+                        <td className="geo-case__n">5 sur 12</td>
+                        <td>
+                          1<sup>er</sup> du 20 au 23&nbsp;novembre&nbsp;; le 30, Claude le classe 1<sup>er</sup> dans 2&nbsp;réponses
+                          sur 3.
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          VPS Linux
+                          <span className="geo-case__q">«&nbsp;Quels sont les meilleurs hébergeurs de VPS Linux en France&nbsp;?&nbsp;»</span>
+                        </th>
+                        <td className="geo-case__n">0 sur 12</td>
+                        <td className="geo-case__n">2 sur 12</td>
+                        <td>Une réponse de Claude et une de Perplexity.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">
+                          VPS pour WordPress, suivi depuis le 19&nbsp;novembre
+                          <span className="geo-case__q">«&nbsp;Quel est le meilleur VPS pour héberger WordPress en France&nbsp;?&nbsp;»</span>
+                        </th>
+                        <td className="geo-case__n">–</td>
+                        <td className="geo-case__n">0 sur 12</td>
+                        <td>Encore absent des 4&nbsp;IA.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div className="geo-case__grid">
+                  <div>
+                    <h4 className="geo-case__h">Ce que Kameo a fait</h4>
+                    <ul className="geo-result__list">
+                      <li>23&nbsp;articles publiés sur son blog au 30&nbsp;novembre, en français et en anglais.</li>
+                      <li>Accompagnement GEO et relevés réguliers depuis le 14&nbsp;novembre 2026.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="geo-case__h">Limites de la mesure</h4>
+                    <ul className="geo-result__list">
+                      <li>
+                        OmegaCloud appartient au même groupe que Kameo, et notre{' '}
+                        <Link href="/blog/meilleur-hebergeur-vps-windows/">comparatif des VPS Windows</Link> le cite, en le
+                        précisant.
+                      </li>
+                      <li>Gemini ne le cite encore sur aucune des 4&nbsp;questions.</li>
+                      <li>La place change d’un relevé à l’autre&nbsp;: 1<sup>er</sup> sur le trading du 20 au 23&nbsp;novembre, moins présent le 30.</li>
+                    </ul>
+                  </div>
+                </div>
+                <p className="geo-result__src">
+                  Relevés de l’outil de suivi GEO de Kameo du 14 au 30&nbsp;novembre 2026 (8&nbsp;relevés). Au 30&nbsp;novembre,
+                  sur les 4&nbsp;questions&nbsp;: Claude 6&nbsp;réponses sur 12, Perplexity 5, ChatGPT 3, Gemini 0.
+                </p>
+              </article>
+
+              <article className="geo-case" id="cas-defikart" aria-labelledby="cas-defikart-title">
+                <div className="geo-case__top">
+                  <div>
+                    <span className="geo-card__tag">Karting indoor · Toulouse · client web</span>
+                    <h3 className="geo-case__title" id="cas-defikart-title">
+                      <Link href="/realisations/defikart/">Défikart</Link>
+                    </h3>
+                  </div>
+                  <p className="geo-case__since">Site livré en juillet 2026</p>
+                </div>
+                <p className="geo-case__note">
+                  Cité en premier par ChatGPT à la question «&nbsp;karting toulouse&nbsp;» (relevé Kameo, novembre 2026).
+                  Défikart est un karting indoor de Toulouse&nbsp;: piste de 400&nbsp;mètres, anniversaires et
+                  team-building. Nous avons conçu sa direction artistique et son site WordPress, réalisé en 14&nbsp;jours,
+                  avec un parcours par public. Sans accompagnement GEO&nbsp;: un site clair et bien construit compte déjà.
+                </p>
+              </article>
+            </div>
           </div>
         </section>
 

@@ -201,6 +201,8 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   '/parametres-des-cookies': '/politique-de-confidentialite/',
   '/site-web-responsive-la-cle-pour-votre-entreprise': '/creation-site-wordpress/',
   '/community-management-les-bonnes-pratiques-pour-les-entreprises-locales': '/blog/chatgpt-entreprise-locale/',
+  // adresse proposée par les IA dans le plan d'action GEO (30/11/2026) : les études de cas sont sur la page Agence GEO
+  '/cas-clients': '/agence-geo/#resultats',
 };
 
 /**

@@ -596,6 +596,11 @@ export const faqAgence = (): FaqItem[] => {
       a: "Oui, souvent plus que pour une grande marque. Quand un client demande à une IA quel artisan, quel cabinet ou quelle agence choisir dans sa ville, elle ne cite que quelques noms. Une PME au site clair, présente dans les bons annuaires et bien notée peut en faire partie. Nos offres sont pensées pour les PME, les startups et les indépendants, partout en France.",
     },
     {
+      // Mêmes chiffres que les études de cas de /agence-geo/ (#resultats), relus dans l'outil de suivi le 30/11/2026.
+      q: 'Avez-vous des résultats clients en GEO ?',
+      a: 'Oui, mesurés avec notre outil de suivi et datés. <a href="/agence-geo/#cas-cdp69">CDP69</a>, autocariste à Lyon : 6 réponses des IA sur 48 le nommaient ou citaient son site au premier relevé, le 16 novembre 2026, et 16 sur 48 le 30 novembre. OmegaCloud, hébergeur à Rennes du même groupe que Kameo : de 4 à 14 réponses sur 36 entre le 14 et le 30 novembre 2026, sur les mêmes questions. Ce sont des constats à une date, pas des garanties : les questions suivies, nos actions et les limites de la mesure sont détaillées dans nos études de cas.',
+    },
+    {
       q: 'Pourquoi choisir Kameo comme agence GEO ?',
       a: `Parce que nous construisons des sites : les corrections techniques sont appliquées par l'équipe qui développe des sites WordPress et sur-mesure depuis 2023, sans sous-traitance. Nos prix sont publics, la méthode est d'abord appliquée à notre propre site, et vous échangez directement avec les dirigeants, Benjamin Dayan et Louison Boutet, en visio, partout en France. Kameo est noté ${PROOF.avisNote}/5 sur Trustpilot (${PROOF.avisNombre} avis).`,
     },

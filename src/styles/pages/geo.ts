@@ -77,6 +77,25 @@ const css = `
 .geo-result__list li { position: relative; padding-left: 16px; font-size: 14.5px; line-height: 1.55; color: rgba(15,17,21,.72); }
 .geo-result__list li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: #ED6E63; }
 .geo-result__src { font-size: 12px; line-height: 1.45; color: rgba(15,17,21,.5); margin: auto 0 0; padding-top: 16px; }
+/* Études de cas GEO (30/11/2026) : protocole, cas détaillés (tableau avant / après, actions, limites). */
+.geo-proto { max-width: 860px; margin: 0 auto clamp(22px,3vw,30px); font-size: 14.5px; line-height: 1.6; color: rgba(15,17,21,.7); text-align: center; }
+.geo-proto strong { color: #0f1115; }
+.geo-cases { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 1040px; margin: 0 auto; }
+.geo-case { min-width: 0; background: #F9FAFB; border: 1px solid rgba(15,17,21,.07); border-radius: 22px; padding: clamp(22px,3vw,34px); }
+.geo-case__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 20px; }
+.geo-case__title { font-family: 'Satoshi', sans-serif; font-size: clamp(21px,2.3vw,26px); font-weight: 900; letter-spacing: -.02em; line-height: 1.2; color: #0f1115; margin: 0; }
+.geo-case__title a { color: inherit; text-decoration: none; }
+.geo-case__title a:hover { color: #ED6E63; }
+.geo-case__since { font-size: 13px; font-weight: 600; color: rgba(15,17,21,.55); margin: 0; }
+.geo-case .geo-table { font-size: 14px; }
+.geo-case .geo-table thead th { white-space: nowrap; }
+.geo-case .geo-table tbody th { width: 40%; }
+.geo-case .geo-table td.geo-case__n { white-space: nowrap; font-weight: 800; color: #0f1115; }
+.geo-case__q { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 500; line-height: 1.45; color: rgba(15,17,21,.55); }
+.geo-case__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; margin-top: 22px; }
+.geo-case__h { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(15,17,21,.55); margin: 0 0 10px; }
+.geo-case__note { font-size: 14.5px; line-height: 1.6; color: rgba(15,17,21,.72); margin: 14px 0 0; }
+@media (max-width: 760px) { .geo-case__grid { grid-template-columns: 1fr; } }
 
 /* Les 3 étapes de la méthode */
 .geo-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
