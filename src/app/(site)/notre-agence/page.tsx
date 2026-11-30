@@ -4,7 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
-import { HEAD_OFFICE_LINE } from '@/lib/site';
+import { HEAD_OFFICE_LINE, PROFILES, SOCIAL } from '@/lib/site';
 
 const PATH = '/notre-agence/';
 const TITLE = 'Kameo, agence GEO et web : découvrir l’équipe';
@@ -39,15 +39,15 @@ export default function NotreAgencePage() {
           <div className="container page-hero__inner">
             <span className="page-hero__eyebrow">
               <span className="page-hero__bracket page-hero__bracket--tr" aria-hidden="true" />
-              Notre agence <span className="page-hero__bracket page-hero__bracket--bl" aria-hidden="true" />
+              À propos de Kameo <span className="page-hero__bracket page-hero__bracket--bl" aria-hidden="true" />
             </span>
             <h1 className="page-hero__title">
               Faites connaissance avec l’agence <br />
               <span className="page-hero__title-muted">derrière vos succès</span>
             </h1>
             <p className="page-hero__text">
-              Une agence créative à taille humaine où chaque membre apporte son expertise unique pour donner vie à vos
-              ambitions digitales.
+              Kameo est une agence GEO et web à Paris, fondée en 2023&nbsp;: une agence à taille humaine où chaque membre
+              apporte son expertise pour donner vie à vos ambitions digitales.
             </p>
           </div>
         </section>
@@ -83,6 +83,25 @@ export default function NotreAgencePage() {
               <p className="about__text">
                 Le siège social de Kameo est au {HEAD_OFFICE_LINE}, et notre adresse à Paris au 9 rue des Colonnes,
                 75002 Paris. Les rendez-vous se font en visio, sans déplacement, partout en France.
+              </p>
+              <p className="about__text">
+                Retrouvez Kameo sur{' '}
+                <a href={SOCIAL.linkedin} target="_blank" rel="noopener" style={TEXT_LINK}>
+                  LinkedIn
+                </a>
+                ,{' '}
+                <a href={SOCIAL.instagram} target="_blank" rel="noopener" style={TEXT_LINK}>
+                  Instagram
+                </a>
+                ,{' '}
+                <a href={SOCIAL.trustpilot} target="_blank" rel="noopener" style={TEXT_LINK}>
+                  Trustpilot
+                </a>
+                , où vous pouvez lire tous nos avis, et{' '}
+                <a href={PROFILES.laFabriqueDuNet} target="_blank" rel="noopener" style={TEXT_LINK}>
+                  La Fabrique du Net
+                </a>
+                .
               </p>
               <p className="about__text">
                 <strong>Notre ADN&nbsp;?</strong> Proximité, réactivité et dynamisme.

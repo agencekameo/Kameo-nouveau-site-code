@@ -76,7 +76,8 @@ export const HOURS = {
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/agence_kameo/',
   linkedin: 'https://www.linkedin.com/company/agence-kameo/',
-  founderLinkedin: 'https://www.linkedin.com/in/benjamin-dayan/',
+  /** Profil LinkedIn de Benjamin (vérifié le 30/11/2026 ; l'ancienne adresse « benjamin-dayan » renvoyait une 404). */
+  founderLinkedin: 'https://www.linkedin.com/in/benjamindayan/',
   trustpilot: 'https://fr.trustpilot.com/review/agence-kameo.fr',
 } as const;
 

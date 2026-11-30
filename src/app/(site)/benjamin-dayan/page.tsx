@@ -70,7 +70,7 @@ export default function BenjaminDayanPage() {
               </p>
               <div className="bio-hero__links">
                 <a
-                  href="https://www.linkedin.com/in/benjamin-dayan/"
+                  href="https://www.linkedin.com/in/benjamindayan/"
                   target="_blank"
                   rel="noopener"
                   className="bio-hero__link"
@@ -154,7 +154,7 @@ export default function BenjaminDayanPage() {
               <p>
                 Vous pouvez contacter Benjamin directement à{' '}
                 <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>, sur{' '}
-                <a href="https://www.linkedin.com/in/benjamin-dayan/" target="_blank" rel="noopener">
+                <a href="https://www.linkedin.com/in/benjamindayan/" target="_blank" rel="noopener">
                   LinkedIn
                 </a>
                 , ou <Link href="/contact/">réserver un RDV visio 30 min gratuit</Link>. Adresse : 9 rue des Colonnes,

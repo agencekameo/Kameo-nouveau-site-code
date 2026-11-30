@@ -7,8 +7,13 @@ import { websiteGraph } from '@/lib/schema';
 import { pageSchemas } from './schema';
 import css from './styles';
 import { PROOF } from '@/lib/site';
+import { pageInfo } from '@/content/pages';
 
 const PATH = '/maintenance-wordpress/';
+/* Bandeau « Mis à jour le … · Rédigé par … » comme sur /agence-wordpress-paris/ (plan d'action GEO, 30/11/2026) :
+   date de la dernière vraie modification, celle de src/content/pages.ts. */
+const MAJ = pageInfo(PATH)?.modified ?? new Date().toISOString();
+const MAJ_TEXTE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(new Date(MAJ));
 const TITLE = 'Maintenance WordPress Paris : forfaits dès 79 € HT/mois | Kameo';
 const DESCRIPTION =
   'Maintenance WordPress par une agence à Paris : mises à jour, sauvegardes, sécurité 24/7, support. Forfaits sans engagement dès 79 € HT/mois.';
@@ -59,6 +64,15 @@ export default function MaintenanceWordpressPage() {
                 SLA <strong>24 h ouvrées</strong>
               </span>
             </div>
+            <p style={{ margin: '14px 0 0', fontSize: '13px', opacity: 0.6 }}>
+              Mis à jour le <time dateTime={MAJ.slice(0, 10)}>{MAJ_TEXTE}</time>
+              <br />
+              Rédigé par{' '}
+              <Link href="/benjamin-dayan/" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
+                Benjamin Dayan
+              </Link>
+              , fondateur de Kameo
+            </p>
             <div className="page-hero__actions">
               <a
                 href="https://calendly.com/contact-agence-kameo/30min"
