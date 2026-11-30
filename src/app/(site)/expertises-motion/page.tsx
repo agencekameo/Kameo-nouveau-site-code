@@ -37,7 +37,7 @@ export default function ExpertisesMotionPage() {
               <span className="page-hero__title-muted">création de vidéos animées sur-mesure</span>
             </h1>
             <p className="page-hero__text">
-              Notre agence motion design, avec une adresse à Paris 2<sup>e</sup>, crée des vidéos animées
+              Notre agence motion design, avec une adresse à Paris 16<sup>e</sup>, crée des vidéos animées
               et trailers qui captent l’attention en quelques secondes. Du teaser percutant au brand film soigné, chaque
               image est pensée pour engager, convaincre et convertir vos prospects en clients.
             </p>
@@ -56,9 +56,9 @@ export default function ExpertisesMotionPage() {
                 ·
               </span>
               <span className="expertise-trust__item">
-                9 rue des Colonnes,{' '}
+                6 rue des Pâtures,{' '}
                 <strong>
-                  Paris 2<sup>e</sup>
+                  Paris 16<sup>e</sup>
                 </strong>
               </span>
             </div>
@@ -950,7 +950,7 @@ export default function ExpertisesMotionPage() {
                 </summary>
                 <div className="expertise-faq__a">
                   <p>
-                    Kameo a son adresse à Paris, au 9 rue des Colonnes (Paris 2<sup>e</sup>). Le motion design est réalisé en interne par nos designers, sans sous-traitance, et nous accompagnons des clients à Paris, en France et
+                    Kameo a son adresse à Paris, au 6 rue des Pâtures (Paris 16<sup>e</sup>). Le motion design est réalisé en interne par nos designers, sans sous-traitance, et nous accompagnons des clients à Paris, en France et
                     à l’international, <strong>en visio</strong>.
                   </p>
                 </div>

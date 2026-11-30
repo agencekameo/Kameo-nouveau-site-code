@@ -43,7 +43,7 @@ export default function AgenceWordpressParisPage() {
               <span className="page-hero__title-muted">création de sites sur-mesure qui convertissent</span>
             </h1>
             <p className="page-hero__text">
-              Kameo est une agence WordPress fondée en 2023, avec une adresse à Paris 2<sup>e</sup>. Nous créons,
+              Kameo est une agence WordPress fondée en 2023, avec une adresse à Paris 16<sup>e</sup>. Nous créons,
               refondons et maintenons des sites WordPress sur-mesure pour PME, startups et marques exigeantes, à prix
               publics : landing page 1 299 € HT, site vitrine 1 999 € HT, e-commerce WooCommerce 2 999,99 € HT. Site
               vitrine livré en 14 jours, devis sous 24 h. Au {CHIFFRES_AU}, plus de {PROOF.projetsTotal} sites livrés
@@ -63,9 +63,9 @@ export default function AgenceWordpressParisPage() {
                 ·
               </span>
               <span className="expertise-trust__item">
-                9 rue des Colonnes,{' '}
+                6 rue des Pâtures,{' '}
                 <strong>
-                  Paris 2<sup>e</sup>
+                  Paris 16<sup>e</sup>
                 </strong>
               </span>
             </div>
@@ -994,7 +994,7 @@ export default function AgenceWordpressParisPage() {
                   Une agence WordPress pour les entreprises parisiennes, et partout en France
                 </h2>
                 <p className="wp-local__text">
-                  Kameo a son adresse au 9 rue des Colonnes, à Paris 2<sup>e</sup>. Le brief, les ateliers et les
+                  Kameo a son adresse au 6 rue des Pâtures, à Paris 16<sup>e</sup>. Le brief, les ateliers et les
                   présentations de maquettes se font en visio sur Google Meet, sans déplacement, avec un espace de
                   projet partagé sur Notion. Nos clients sont à Paris, en Île-de-France et dans toute la
                   France, et les délais sont les mêmes pour tous.
@@ -1004,7 +1004,7 @@ export default function AgenceWordpressParisPage() {
                     <use href="/icons.svg#i-solid-location-dot" />
                   </svg>
                   <div className="wp-local__address-text">
-                    <strong>Kameo · 9 rue des Colonnes, 75002 Paris</strong>
+                    <strong>Kameo · 6 rue des Pâtures, 75016 Paris</strong>
                     Joignables du lundi au vendredi, 9 h - 17 h, en visio ou par téléphone{' '}
                   </div>
                 </div>

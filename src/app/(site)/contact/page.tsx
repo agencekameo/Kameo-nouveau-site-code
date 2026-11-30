@@ -4,7 +4,6 @@ import JsonLd from '@/components/JsonLd';
 import ContactForm from '@/components/ContactForm';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
-import { HEAD_OFFICE_LINE } from '@/lib/site';
 
 const PATH = '/contact/';
 const TITLE = 'Contact Kameo, agence GEO et web à Paris | Devis sous 24 h';
@@ -99,9 +98,8 @@ export default function ContactPage() {
                     </svg>
                   </span>
                   <div>
-                    <span className="cinfo__label">Adresse postale</span>
-                    <p className="cinfo__value">9 rue des Colonnes, 75002 Paris</p>
-                    <p className="cinfo__note">Siège social&nbsp;: {HEAD_OFFICE_LINE}</p>
+                    <span className="cinfo__label">Siège social</span>
+                    <p className="cinfo__value">6 rue des Pâtures, 75016 Paris</p>
                   </div>
                 </div>
                 <div className="cinfo__item">
@@ -123,14 +121,14 @@ export default function ContactPage() {
         <section className="contact-map" aria-label="Localisation Kameo">
           <div className="container">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.5896938817567!2d2.3398863769043147!3d48.8688998710324!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2d8eb22d57%3A0x40b82c3688c9690!2sRue%20des%20Colonnes%2C%2075002%20Paris!5e0!3m2!1sfr!2sfr!4v1700000000000"
+              src="https://www.google.com/maps?q=6%20rue%20des%20P%C3%A2tures%2C%2075016%20Paris&output=embed"
               width="100%"
               height="380"
               style={{ border: '0', borderRadius: '16px', display: 'block' }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Kameo, 9 rue des Colonnes, 75002 Paris"
+              title="Kameo, 6 rue des Pâtures, 75016 Paris"
             />
           </div>
         </section>

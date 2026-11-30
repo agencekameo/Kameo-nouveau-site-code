@@ -19,7 +19,6 @@ import {
   prixDuJour,
   promoGeoActive,
 } from '@/content/geo';
-import { HEAD_OFFICE_LINE } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
 import { PROOF } from '@/lib/site';
@@ -972,7 +971,7 @@ export default function AgenceGeoPage() {
             </header>
             <div className="geo-prose">
               <p>
-                Kameo a son adresse au 9 rue des Colonnes, à Paris 2e, et son siège social au {HEAD_OFFICE_LINE}.
+                Le siège social de Kameo est au 6 rue des Pâtures, à Paris 16e.
                 Audits, restitutions et points mensuels se font en visio&nbsp;: pas de déplacement, des rendez-vous qui s’adaptent à votre agenda, que vous soyez à Paris, à
                 Lyon, à Bordeaux ou ailleurs en France.
               </p>

@@ -18,7 +18,7 @@
  */
 import { GEO_ENGINES, GEO_PROMO, auditsGeo, euros, fourchetteQuestions, grilleDecembreActive, plansGeo, prixApresOffre, prixDuJour } from '@/content/geo';
 import { pageInfo } from '@/content/pages';
-import { ADDRESS, COMPANY, CONTACT, HEAD_OFFICE, HOURS, PROFILES, SITE_URL, SOCIAL, abs } from './site';
+import { ADDRESS, COMPANY, CONTACT, HOURS, PROFILES, SITE_URL, SOCIAL, abs } from './site';
 
 const HOME = SITE_URL + '/';
 const ORG_ID = HOME + '#organization';
@@ -37,11 +37,8 @@ const areaServed = (): Json[] => [
   { '@type': 'Country', name: 'France' },
 ];
 
-/* Le siège social inscrit au registre (celui du SIRET), en premier, puis l'adresse à Paris. */
-const postalAddresses = (): Json[] => [
-  { '@type': 'PostalAddress', name: 'Siège social', description: 'Transfert à Paris en cours', ...HEAD_OFFICE },
-  { '@type': 'PostalAddress', name: 'Adresse à Paris', ...ADDRESS },
-];
+/* Le siège social, seule adresse de la société (statuts du 27/11/2026). */
+const postalAddresses = (): Json[] => [{ '@type': 'PostalAddress', name: 'Siège social', ...ADDRESS }];
 
 /* Téléphone et e-mail, joignables du lundi au vendredi de 9 h à 17 h, en français. */
 const contactPoint = (): Json => ({
@@ -104,7 +101,6 @@ export const organization = (): Json => ({
   numberOfEmployees: { '@type': 'QuantitativeValue', value: COMPANY.teamSize },
   vatID: COMPANY.vatID,
   identifier: [
-    { '@type': 'PropertyValue', propertyID: 'SIRET', value: COMPANY.siret },
     { '@type': 'PropertyValue', propertyID: 'SIREN', value: COMPANY.siren },
   ],
   address: postalAddresses(),

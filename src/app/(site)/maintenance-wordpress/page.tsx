@@ -257,7 +257,7 @@ export default function MaintenanceWordpressPage() {
                   <h3 className="maint-incl__name">Support technique réactif</h3>
                   <p className="maint-incl__text">
                     SLA contractuel de 24 h ouvrées sur tous les forfaits. Demandes par email ou WhatsApp dédié, suivi
-                    en français, équipe Paris 2<sup>e</sup>. Procédure d'urgence si site indisponible.
+                    en français par l’équipe Kameo. Procédure d'urgence si site indisponible.
                   </p>
                 </div>
               </article>

@@ -1,5 +1,5 @@
 import { GEO_PRIX_DEPUIS, auditsGeo, euros, plansGeo, prixDuJour } from '@/content/geo';
-import { HEAD_OFFICE_LINE, PROOF } from '@/lib/site';
+import { PROOF } from '@/lib/site';
 
 /* Données structurées propres à la page (émises dans le corps par le gabarit WordPress).
    Fonction et non constante : le prix GEO suit l'offre en cours (GEO_PROMO), calculé à l'affichage. */
@@ -23,7 +23,7 @@ export const pageSchemas = (): object[] => [
         name: "Où est basée l'agence Kameo ?",
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Kameo a son adresse au 9 rue des Colonnes, Paris 2e. Son siège social est au ${HEAD_OFFICE_LINE}. Les rendez-vous se font en visio, sans déplacement, avec des clients à Paris et dans toute la France.`,
+          text: 'Le siège social de Kameo est au 6 rue des Pâtures, 75016 Paris. Les rendez-vous se font en visio, sans déplacement, avec des clients à Paris et dans toute la France.',
         },
       },
       {
@@ -71,7 +71,7 @@ export const pageSchemas = (): object[] => [
         name: 'Comment contacter Kameo ?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Par email à contact@agence-kameo.fr, ou en réservant un rendez-vous visio de 30 minutes sans frais depuis la page contact. Nous sommes joignables du lundi au vendredi, de 9 h à 17 h, avec une réponse sous 24 h. Adresse : 9 rue des Colonnes, 75002 Paris ; les rendez-vous se font en visio, sans déplacement.',
+          text: 'Par email à contact@agence-kameo.fr, ou en réservant un rendez-vous visio de 30 minutes sans frais depuis la page contact. Nous sommes joignables du lundi au vendredi, de 9 h à 17 h, avec une réponse sous 24 h. Adresse : 6 rue des Pâtures, 75016 Paris ; les rendez-vous se font en visio, sans déplacement.',
         },
       },
     ],

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import CalendlyPopup from '@/components/CalendlyPopup';
 import { pageMetadata } from '@/lib/seo';
-import { GOOGLE_SITE_VERIFICATION, HEAD_OFFICE_LINE, PROOF } from '@/lib/site';
+import { GOOGLE_SITE_VERIFICATION, PROOF } from '@/lib/site';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
 import { GEO_PRIX_DEPUIS, GEO_PROMO, auditsGeo, conditionsGeo, euros, plansGeo, prixDuJour, promoGeoActive } from '@/content/geo';
 import { pageSchemas } from './schema';
@@ -751,7 +751,7 @@ export default function HomePage() {
               <span className="seo-about__title-muted">depuis 2023</span>
             </h2>
             <p className="seo-about__text">
-              Avec une adresse à Paris 2<sup>e</sup> et des rendez-vous en visio partout en France,{' '}
+              Avec une adresse à Paris 16<sup>e</sup> et des rendez-vous en visio partout en France,{' '}
               <strong>Kameo est une agence GEO et web</strong> : nous travaillons la visibilité de votre entreprise dans
               les réponses des IA et créons des sites internet sur-mesure pour PME, startups et marques premium. Depuis
               2023, plus de 50 entreprises nous ont confié leur présence en ligne : du site vitrine WordPress au
@@ -1192,8 +1192,8 @@ export default function HomePage() {
                 </summary>
                 <div className="expertise-faq__a">
                   <p>
-                    Kameo a son adresse au 9 rue des Colonnes, Paris 2e. Son siège social est au {HEAD_OFFICE_LINE}.
-                    Les rendez-vous se font en visio, sans déplacement, avec des clients à Paris et dans toute la France.
+                    Le siège social de Kameo est au 6 rue des Pâtures, 75016 Paris. Les rendez-vous se font en visio, sans
+                    déplacement, avec des clients à Paris et dans toute la France.
                   </p>
                 </div>
               </details>
@@ -1352,7 +1352,7 @@ export default function HomePage() {
                   <p>
                     Par email à contact@agence-kameo.fr, ou en réservant un rendez-vous visio de 30 minutes sans frais
                     depuis la <Link href="/contact/">page contact</Link>. Nous sommes joignables du lundi au vendredi,
-                    de 9 h à 17 h, avec une réponse sous 24 h. Adresse : 9 rue des Colonnes, 75002 Paris ; les
+                    de 9 h à 17 h, avec une réponse sous 24 h. Adresse : 6 rue des Pâtures, 75016 Paris ; les
                     rendez-vous se font en visio, sans déplacement.
                   </p>
                 </div>

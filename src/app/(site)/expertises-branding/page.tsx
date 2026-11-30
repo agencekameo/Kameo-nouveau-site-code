@@ -37,7 +37,7 @@ export default function ExpertisesBrandingPage() {
               <span className="page-hero__title-muted">création d’identité visuelle &amp; logo sur-mesure</span>
             </h1>
             <p className="page-hero__text">
-              Notre agence branding, avec une adresse à Paris 2<sup>e</sup>, façonne des identités
+              Notre agence branding, avec une adresse à Paris 16<sup>e</sup>, façonne des identités
               visuelles fortes pour PME, startups et marques. Logo, charte graphique, direction artistique&nbsp;: chaque
               élément est pensé pour renforcer votre présence à Paris, en France et à l’international.
             </p>
@@ -56,9 +56,9 @@ export default function ExpertisesBrandingPage() {
                 ·
               </span>
               <span className="expertise-trust__item">
-                9 rue des Colonnes,{' '}
+                6 rue des Pâtures,{' '}
                 <strong>
-                  Paris 2<sup>e</sup>
+                  Paris 16<sup>e</sup>
                 </strong>
               </span>
             </div>
@@ -926,7 +926,7 @@ export default function ExpertisesBrandingPage() {
                 </summary>
                 <div className="expertise-faq__a">
                   <p>
-                    Kameo a son adresse à Paris, au 9 rue des Colonnes (Paris 2<sup>e</sup>), et travaille avec tous ses
+                    Kameo a son adresse à Paris, au 6 rue des Pâtures (Paris 16<sup>e</sup>), et travaille avec tous ses
                     clients <strong>en visio</strong> : ateliers d’immersion et présentations, pour les clients de Paris
                     et d’Île-de-France comme pour ceux en région et à l’international.
                   </p>

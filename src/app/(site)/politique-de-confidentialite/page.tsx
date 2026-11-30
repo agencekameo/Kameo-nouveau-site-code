@@ -137,9 +137,8 @@ export default function PolitiqueDeConfidentialitePage() {
                     <strong>KAMEO</strong>
                     <br />
                     Société par Actions Simplifiée (SAS) <br />
-                    SIRET&nbsp;: 980 573 984 00021 <br />
-                    Siège social&nbsp;: 1862 avenue La Lauragaise, 31670 Labège, France (transfert à Paris en cours) <br />
-                    Adresse de correspondance&nbsp;: 9 rue des Colonnes, 75002 Paris, France <br />
+                    RCS&nbsp;: Paris 980 573 984 <br />
+                    Siège social&nbsp;: 6 rue des Pâtures, 75016 Paris, France <br />
                     Téléphone&nbsp;: <a href="tel:+33662379985">06 62 37 99 85</a>
                     <br />
                     Email&nbsp;: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
@@ -660,7 +659,7 @@ export default function PolitiqueDeConfidentialitePage() {
                     <li>
                       Email&nbsp;: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
                     </li>
-                    <li>Courrier&nbsp;: Kameo, 9 rue des colonnes, 75002 Paris, France</li>
+                    <li>Courrier&nbsp;: Kameo, 6 rue des Pâtures, 75016 Paris, France</li>
                     <li>
                       Téléphone&nbsp;: <a href="tel:+33662379985">06 62 37 99 85</a>
                     </li>
@@ -929,7 +928,7 @@ export default function PolitiqueDeConfidentialitePage() {
                   <p className="legal__p">
                     <strong>Kameo, Responsable&nbsp;: Louison Boutet</strong>
                     <br />
-                    Adresse&nbsp;: 9 rue des Colonnes, 75002 Paris (adresse de correspondance) <br />
+                    Adresse&nbsp;: 6 rue des Pâtures, 75016 Paris <br />
                     Email&nbsp;: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
                     <br />
                     Téléphone&nbsp;: <a href="tel:+33614170624">06 14 17 06 24</a>

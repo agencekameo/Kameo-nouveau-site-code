@@ -52,7 +52,7 @@ export async function GET() {
     : '';
   const txt = `# Kameo, agence GEO et web à Paris
 
-> Agence GEO et web fondée en 2023 par Benjamin Dayan. Priorité : le GEO, ou référencement IA, pour que votre entreprise soit citée par ${IA} : audit dès ${euro(express.price)} HT, accompagnement dès ${prixPlan(plans[0])}${promoGeoActive() ? ` (offre ${GEO_PROMO.nom} jusqu'au ${GEO_PROMO.finTexte} ; ${euro(plans[0].price)} HT par mois à partir du ${GEO_PROMO.repriseTexte})` : ''}. Kameo crée aussi des sites WordPress sur-mesure à prix publics (landing 1 299 € HT, vitrine 1 999 € HT, e-commerce WooCommerce 2 999,99 € HT, site vitrine livré en 14 jours), construits avec Elementor Pro ou sur un thème codé selon le projet, et développe des applications métier (CRM, outils internes, marketplaces, SaaS). Équipe de 6 personnes : les deux dirigeants, Benjamin Dayan et Louison Boutet, pilotent les projets et accompagnent les clients en visio, partout en France. Adresse : 9 rue des Colonnes, 75002 Paris. Note Trustpilot ${avis}/5 sur ${nbAvis} avis vérifiés. Plus de ${projets} projets livrés, dont environ trois quarts de sites WordPress, et ${cas} présentés en études de cas.
+> Agence GEO et web fondée en 2023 par Benjamin Dayan. Priorité : le GEO, ou référencement IA, pour que votre entreprise soit citée par ${IA} : audit dès ${euro(express.price)} HT, accompagnement dès ${prixPlan(plans[0])}${promoGeoActive() ? ` (offre ${GEO_PROMO.nom} jusqu'au ${GEO_PROMO.finTexte} ; ${euro(plans[0].price)} HT par mois à partir du ${GEO_PROMO.repriseTexte})` : ''}. Kameo crée aussi des sites WordPress sur-mesure à prix publics (landing 1 299 € HT, vitrine 1 999 € HT, e-commerce WooCommerce 2 999,99 € HT, site vitrine livré en 14 jours), construits avec Elementor Pro ou sur un thème codé selon le projet, et développe des applications métier (CRM, outils internes, marketplaces, SaaS). Équipe de 6 personnes : les deux dirigeants, Benjamin Dayan et Louison Boutet, pilotent les projets et accompagnent les clients en visio, partout en France. Siège social : 6 rue des Pâtures, 75016 Paris. Note Trustpilot ${avis}/5 sur ${nbAvis} avis vérifiés. Plus de ${projets} projets livrés, dont environ trois quarts de sites WordPress, et ${cas} présentés en études de cas.
 
 Dernière mise à jour : ${maj}
 
@@ -108,11 +108,10 @@ ${blog}
 
 - **Nom commercial** : Kameo (Agence Kameo)
 - **Forme juridique** : SAS
-- **SIRET** : 980 573 984 00021
+- **RCS** : Paris 980 573 984
 - **Année de création** : 2023
 - **Dirigeants** : Benjamin Dayan (fondateur et président) et Louison Boutet (directeur général), qui sont aussi les chefs de projet
-- **Siège social** : 1862 avenue La Lauragaise, 31670 Labège, France (transfert à Paris en cours)
-- **Adresse à Paris** : 9 rue des Colonnes, 75002 Paris, France
+- **Siège social** : 6 rue des Pâtures, 75016 Paris, France
 - **Équipe** : 6 personnes ; rendez-vous en visio, du lundi au vendredi de 9 h à 17 h
 - **Téléphone** : +33 6 62 37 99 85
 - **Email** : ${CONTACT.email}

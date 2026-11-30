@@ -3,7 +3,7 @@ import CookieSettingsLink from './consent/CookieSettingsLink';
 import Icon from './Icon';
 import LaFabriqueBadge from './LaFabriqueBadge';
 import { CLIENT_LOGOS, logoSrc } from '@/lib/clients';
-import { CONTACT, HEAD_OFFICE_LINE, SOCIAL } from '@/lib/site';
+import { CONTACT, SOCIAL } from '@/lib/site';
 
 /* CTA + watermark + colonnes + légal (footer.php). */
 
@@ -146,16 +146,15 @@ export default function Footer() {
           <address className="footer__nap">
             <p>
               Kameo, agence GEO et web
-              <br />9 rue des Colonnes
+              <br />6 rue des Pâtures
               <br />
-              75002 Paris
+              75016 Paris
             </p>
             <p>
               <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplayIntl}</a>
               <br />
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
             </p>
-            <p className="footer__nap-siege">Siège social&nbsp;: {HEAD_OFFICE_LINE}</p>
           </address>
           <div className="footer__socials" aria-label="Réseaux sociaux">
             <a href={SOCIAL.instagram} target="_blank" rel="noopener" aria-label="Instagram Kameo">

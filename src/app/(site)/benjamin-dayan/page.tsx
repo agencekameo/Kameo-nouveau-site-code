@@ -157,8 +157,8 @@ export default function BenjaminDayanPage() {
                 <a href="https://www.linkedin.com/in/benjamindayan/" target="_blank" rel="noopener">
                   LinkedIn
                 </a>
-                , ou <Link href="/contact/">réserver un RDV visio 30 min gratuit</Link>. Adresse : 9 rue des Colonnes,
-                75002 Paris ; les rendez-vous se font en visio, sans déplacement.
+                , ou <Link href="/contact/">réserver un RDV visio 30 min gratuit</Link>. Adresse : 6 rue des Pâtures,
+                75016 Paris ; les rendez-vous se font en visio, sans déplacement.
               </p>
             </div>
           </div>

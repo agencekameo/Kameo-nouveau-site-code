@@ -12,7 +12,7 @@ export const CONTACT = {
   phoneDisplayIntl: '+33 6 62 37 99 85',
   email: 'contact@agence-kameo.fr',
   /** Même écriture partout (NAP) : voir ADDRESS pour la version structurée. */
-  address: '9 rue des Colonnes, 75002 Paris',
+  address: '6 rue des Pâtures, 75016 Paris',
   calendly: 'https://calendly.com/contact-agence-kameo/30min',
   /** Discussion WhatsApp (même numéro que le téléphone). */
   whatsapp: 'https://wa.me/33662379985',
@@ -29,7 +29,6 @@ export const COMPANY = {
   /** Dénomination sociale ; forme juridique : SAS. */
   legalName: 'KAMEO',
   legalForm: 'SAS',
-  siret: '98057398400021',
   siren: '980573984',
   vatID: 'FR54980573984',
   foundingDate: '2023-10-11',
@@ -38,33 +37,19 @@ export const COMPANY = {
 } as const;
 
 /**
- * Adresse publique (adresse de correspondance). Personne ne travaille à cette adresse
- * et aucun client n'y est reçu : les rendez-vous se font en visio. Le siège social
- * est à Labège : voir HEAD_OFFICE.
+ * Siège social de Kameo : statuts mis à jour le 27/11/2026 (article 4), RCS de Paris. Seule adresse de la société,
+ * partout sur le site (Benjamin, 30/11/2026 : plus de Labège ni de rue des Colonnes). Les rendez-vous se font en
+ * visio : ne jamais parler de bureaux ni d'accueil des clients. Le répertoire SIRENE affichait encore l'ancien siège
+ * de Labège le 30/11/2026 : le SIRET du nouveau siège sera à ajouter (COMPANY, données structurées, mentions légales)
+ * dès qu'il sera publié.
  */
 export const ADDRESS = {
-  streetAddress: '9 rue des Colonnes',
-  postalCode: '75002',
+  streetAddress: '6 rue des Pâtures',
+  postalCode: '75016',
   addressLocality: 'Paris',
   addressRegion: 'Île-de-France',
   addressCountry: 'FR',
 } as const;
-
-/**
- * Siège social inscrit au registre, seul établissement ouvert (celui du SIRET de COMPANY).
- * Quand le transfert à Paris sera inscrit : mettre à jour ce bloc, HEAD_OFFICE_LINE, le SIRET,
- * les mentions légales, la politique de confidentialité, llms.txt et humans.txt.
- */
-export const HEAD_OFFICE = {
-  streetAddress: '1862 avenue La Lauragaise',
-  postalCode: '31670',
-  addressLocality: 'Labège',
-  addressRegion: 'Occitanie',
-  addressCountry: 'FR',
-} as const;
-
-/** Le siège en une ligne : pied de page, Contact et Notre agence. */
-export const HEAD_OFFICE_LINE = '1862 avenue La Lauragaise, 31670 Labège (transfert à Paris en cours)';
 
 /** Joignabilité par téléphone et e-mail (ce ne sont pas des horaires d'accueil). */
 export const HOURS = {
@@ -117,7 +102,7 @@ export const CHIFFRES_AU = '30 novembre 2026';
 export const TARIFS_WP_AU = '30 novembre 2026';
 
 /* Coordonnées de l'établissement, source unique (kameo_geo). */
-export const GEO = { lat: '48.8688998', lng: '2.3398863' } as const;
+export const GEO = { lat: '48.849359', lng: '2.274875' } as const; // 6 rue des Pâtures (Base Adresse Nationale, 30/11/2026)
 
 /* Script de suivi injecté dans le <head> de toutes les pages (kameo_head_scripts). */
 export const TRACKER = {

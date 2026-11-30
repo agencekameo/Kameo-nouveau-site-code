@@ -183,11 +183,10 @@ export default function MentionsLegalesPage() {
                     <strong>KAMEO</strong>
                     <br />
                     Société par Actions Simplifiée (SAS) <br />
-                    SIRET&nbsp;: 980 573 984 00021 <br />
-                    Capital social&nbsp;: 100&nbsp;€ <br />
+                    RCS&nbsp;: Paris 980 573 984 <br />
+                    Capital social&nbsp;: 1&nbsp;000&nbsp;€ <br />
                     APE/NAF&nbsp;: 6201Z, Programmation informatique <br />
-                    Siège social&nbsp;: 1862 avenue La Lauragaise, 31670 Labège, France (transfert à Paris en cours) <br />
-                    Adresse de correspondance&nbsp;: 9 rue des Colonnes, 75002 Paris, France <br />
+                    Siège social&nbsp;: 6 rue des Pâtures, 75016 Paris, France <br />
                     Téléphone&nbsp;: <a href="tel:+33662379985">06 62 37 99 85</a>
                     <br />
                     Email&nbsp;: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
@@ -754,7 +753,7 @@ export default function MentionsLegalesPage() {
                   <p className="legal__p">
                     Email&nbsp;: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
                     <br />
-                    Courrier&nbsp;: Kameo, 9 rue des colonnes, 75002 Paris, France{' '}
+                    Courrier&nbsp;: Kameo, 6 rue des Pâtures, 75016 Paris, France{' '}
                   </p>
                 </div>
                 <h3 className="legal__h3">17.2 Droit applicable et juridiction</h3>
@@ -849,7 +848,7 @@ export default function MentionsLegalesPage() {
                 <div className="legal__card">
                   <p className="legal__p">
                     <strong>KAMEO</strong>
-                    <br />9 rue des colonnes, 75002 Paris, France <br />
+                    <br />6 rue des Pâtures, 75016 Paris, France <br />
                     Email&nbsp;: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
                     <br />
                     Téléphone&nbsp;: <a href="tel:+33662379985">06 62 37 99 85</a>
