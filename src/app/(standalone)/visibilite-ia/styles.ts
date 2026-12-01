@@ -206,8 +206,6 @@ body:has(.vi) { background: #FFFFFF; }
 .vi-logo__mark { width: 23px; height: 26px; overflow: hidden; flex: none; }
 .vi-logo__mark img { display: block; width: auto; height: 26px; max-width: none; }
 .vi-logo__word { font: 700 20px/1 var(--vi-ff-head); letter-spacing: -0.03em; }
-.vi-top__right { display: flex; align-items: center; gap: 16px; }
-.vi-top__cta { display: none !important; }
 @media (min-width: 768px) {
   .vi-top__in { height: 72px; }
   .vi-logo__mark { width: 26px; height: 30px; } .vi-logo__mark img { height: 30px; } .vi-logo__word { font-size: 22px; }
@@ -215,8 +213,6 @@ body:has(.vi) { background: #FFFFFF; }
 @media (min-width: 1024px) {
   .vi-top { position: sticky; top: 0; background: rgba(255,255,255,.88); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
   .vi.is-past-hero .vi-top { border-bottom-color: var(--vi-line); }
-  /* Bouton de l'en-tête visible dès l'arrivée, texte explicite (27/11/2026) */
-  .vi-top__cta { display: inline-flex !important; width: auto; min-height: 44px; padding: 0 22px; font-size: 15px; }
   .vi section[id] { scroll-margin-top: 88px; }
 }
 
