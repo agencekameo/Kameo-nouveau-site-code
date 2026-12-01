@@ -444,7 +444,8 @@ export default function Body({ v }: { v: Variante }) {
           </a>
         )}
 
-        {/* ━━ Barre du haut (sans navigation) ━━ */}
+        {/* ━━ Barre du haut (sans navigation) : le logo seul. Bouton « Prendre rendez-vous » retiré le 01/12/2026 (demande de
+            Louison) : le bouton flottant en bas à droite (ordinateur) et la barre d'action (téléphone) suffisent. ━━ */}
         <header className="vi-top">
           <div className="vi-wrap vi-top__in">
             <span className="vi-logo">
@@ -454,12 +455,6 @@ export default function Body({ v }: { v: Variante }) {
               </span>
               <span className="vi-logo__word">Kameo</span>
             </span>
-            <div className="vi-top__right">
-              {/* Ordinateur : visible dès l'arrivée (demande de Benjamin du 27/11/2026) ; « Prendre rendez-vous » depuis le 29/11/2026 */}
-              <a className="vi-btn vi-btn--white vi-top__cta" href={CONTACT.calendly} data-cta="top">
-                Prendre rendez-vous
-              </a>
-            </div>
           </div>
         </header>
         </div>
