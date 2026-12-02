@@ -123,6 +123,7 @@ export const organization = (): Json => ({
     PROFILES.sortlist,
     PROFILES.laFabriqueDuNet,
     PROFILES.codeur,
+    PROFILES.clutch,
   ],
   contactPoint: contactPoint(),
 });
