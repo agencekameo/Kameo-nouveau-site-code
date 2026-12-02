@@ -199,6 +199,19 @@ const css = `
   .geo-table--plans tbody th { width: 46%; }
 }
 
+/* Fiche « l'offre GEO de Kameo, critère par critère » (/agence-geo/#criteres) : deux colonnes, empilées sur téléphone */
+.geo-fiche { max-width: 1040px; margin: clamp(36px,5vw,52px) auto 0; }
+.geo-fiche__title { font-size: clamp(20px,2.2vw,26px); font-weight: 900; letter-spacing: -.02em; line-height: 1.2; color: #0f1115; margin: 0 0 8px; text-align: center; }
+.geo-fiche__intro { max-width: 70ch; margin: 0 auto 20px; font-size: 15px; line-height: 1.6; color: rgba(15,17,21,.66); text-align: center; }
+.geo-table--fiche { min-width: 0; }
+.geo-table--fiche a { color: #ED6E63; font-weight: 700; }
+@media (max-width: 640px) {
+  .geo-table--fiche tr { display: block; padding: 14px 16px; border-bottom: 1px solid rgba(15,17,21,.07); }
+  .geo-table--fiche tr:last-child { border-bottom: 0; }
+  .geo-table--fiche th, .geo-table--fiche td { display: block; width: auto; padding: 0; border: 0; }
+  .geo-table--fiche tbody th { width: auto; margin-bottom: 6px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: rgba(15,17,21,.55); }
+}
+
 /* Liens vers les pages filles (audit, accompagnement) */
 .geo-paths { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; max-width: 1040px; margin: 0 auto; }
 .geo-path { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(15,17,21,.08); border-radius: 24px; padding: clamp(26px,3.2vw,38px); color: inherit; text-decoration: none; box-shadow: 0 18px 40px -26px rgba(15,17,21,.14); transition: transform .3s, box-shadow .3s, border-color .3s; }

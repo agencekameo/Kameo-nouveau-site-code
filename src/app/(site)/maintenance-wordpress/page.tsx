@@ -15,8 +15,10 @@ const PATH = '/maintenance-wordpress/';
 const MAJ = pageInfo(PATH)?.modified ?? new Date().toISOString();
 const MAJ_TEXTE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(new Date(MAJ));
 const TITLE = 'Maintenance WordPress Paris : forfaits dès 79 € HT/mois | Kameo';
+/* « Sécurité 24/7 » retiré le 02/12/2026 (plan d'action GEO) : le tableau des forfaits la réserve à Pro et Premium
+   (« Standard » sur Essentiel). Tant que Benjamin n'a pas défini « Standard », le texte suit le tableau. */
 const DESCRIPTION =
-  'Maintenance WordPress par une agence à Paris : mises à jour, sauvegardes, sécurité 24/7, support. Forfaits sans engagement dès 79 € HT/mois.';
+  'Maintenance WordPress par une agence à Paris : mises à jour testées, sauvegardes, sécurité, support sous 24 h ouvrées. Dès 79 € HT/mois, sans engagement.';
 const CRUMBS = [
   { name: 'Accueil', path: '/' },
   { name: 'Agence WordPress Paris', path: '/agence-wordpress-paris/' },
@@ -43,9 +45,10 @@ export default function MaintenanceWordpressPage() {
               <span className="page-hero__title-muted">forfaits dès 79 € HT par mois, sans engagement</span>
             </h1>
             <p className="page-hero__text">
-              Mises à jour cœur, thème et plugins, sauvegardes externalisées, monitoring sécurité 24/7, support
-              technique réactif et option suivi SEO. <strong>Forfaits dès 79 € HT/mois, sans engagement.</strong> Aucun
-              site de nos clients sous contrat n'a été piraté depuis 2023.
+              Mises à jour cœur, thème et plugins, sauvegardes externalisées, monitoring sécurité (24/7 dès le forfait
+              Pro), support technique réactif et option suivi SEO. <strong>Forfaits dès 79 € HT/mois, sans engagement</strong>{' '}
+              : résiliation en fin de mois, avec un préavis de 15 jours. Aucun site de nos clients sous contrat n'a été
+              piraté depuis 2023.
             </p>
             <div className="expertise-trust" role="group" aria-label="Indicateurs de confiance">
               <span className="expertise-trust__item">
@@ -240,10 +243,12 @@ export default function MaintenanceWordpressPage() {
                   </svg>
                 </span>
                 <div>
-                  <h3 className="maint-incl__name">Monitoring sécurité 24/7</h3>
+                  <h3 className="maint-incl__name">Monitoring sécurité</h3>
                   <p className="maint-incl__text">
                     Détection automatique des tentatives d'intrusion, scan malware régulier, durcissement de l'admin,
-                    blocage des IP malveillantes via Cloudflare. Alerte immédiate en cas d'anomalie.
+                    blocage des IP malveillantes via Cloudflare. Alerte immédiate en cas d'anomalie. Sur les forfaits Pro
+                    et Premium, la surveillance est 24/7 : elle tourne jour et nuit et nous alerte, puis nous intervenons
+                    dans le délai du forfait (24 h ouvrées). Sur Essentiel, la surveillance est standard.
                   </p>
                 </div>
               </article>
@@ -324,7 +329,7 @@ export default function MaintenanceWordpressPage() {
                 <tbody>
                   <tr>
                     <th scope="row">Coût mensuel</th>
-                    <td className="is-winner maint-vs__rate--top">79 - 299 €</td>
+                    <td className="is-winner maint-vs__rate--top">79 - 299 € HT</td>
                     <td className="maint-vs__rate--top">0 € (mais temps)</td>
                     <td className="maint-vs__rate--mid">20 - 100 €</td>
                   </tr>
@@ -341,8 +346,8 @@ export default function MaintenanceWordpressPage() {
                     <td className="maint-vs__rate--mid">Sur le même hébergeur</td>
                   </tr>
                   <tr>
-                    <th scope="row">Monitoring sécurité 24/7</th>
-                    <td className="is-winner maint-vs__rate--top">Oui avec alertes</td>
+                    <th scope="row">Monitoring sécurité</th>
+                    <td className="is-winner maint-vs__rate--top">Oui avec alertes, 24/7 dès Pro</td>
                     <td className="maint-vs__rate--low">Plugin manuel</td>
                     <td className="maint-vs__rate--mid">Firewall générique</td>
                   </tr>
@@ -354,7 +359,7 @@ export default function MaintenanceWordpressPage() {
                   </tr>
                   <tr>
                     <th scope="row">Évolutions mensuelles incluses</th>
-                    <td className="is-winner maint-vs__rate--top">4 à 8 h/mois</td>
+                    <td className="is-winner maint-vs__rate--top">1 h/mois (Pro et Premium)</td>
                     <td className="maint-vs__rate--low">0 (vous le faites)</td>
                     <td className="maint-vs__rate--low">Aucune</td>
                   </tr>
@@ -393,8 +398,8 @@ export default function MaintenanceWordpressPage() {
             <header className="maint-plans__head">
               <h2 className="maint-plans__title">3 forfaits de maintenance WordPress, sans engagement</h2>
               <p className="maint-plans__intro">
-                Choisissez le forfait adapté à votre site et votre rythme d'évolution.{' '}
-                <strong>Aucun engagement annuel</strong>, résiliation possible chaque mois avec préavis de 15 jours.
+                Choisissez le forfait adapté à votre site et votre rythme d'évolution. <strong>Sans engagement</strong> :
+                résiliation en fin de mois, avec un préavis de 15 jours.
               </p>
             </header>
             <div className="maint-plans__grid">
@@ -775,9 +780,31 @@ export default function MaintenanceWordpressPage() {
                     <td className="is-featured">Aucun</td>
                     <td>Aucun</td>
                   </tr>
+                  <tr>
+                    <th scope="row">Résiliation</th>
+                    <td>En fin de mois, préavis de 15 jours</td>
+                    <td className="is-featured">En fin de mois, préavis de 15 jours</td>
+                    <td>En fin de mois, préavis de 15 jours</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
+            {/* Plan d'action GEO (02/12/2026) : ce que veut dire « 24/7 », d'après la FAQ « Que se passe-t-il si mon site
+                tombe en dehors des heures ouvrées ? » ; prix HT et résiliation repris des forfaits. */}
+            <p
+              style={{
+                maxWidth: '880px',
+                margin: '18px auto 0',
+                fontSize: '13.5px',
+                lineHeight: '1.6',
+                color: 'rgba(15,17,21,.6)',
+                textAlign: 'center',
+              }}
+            >
+              Prix hors taxes, par mois. « 24/7 » : la surveillance de sécurité tourne jour et nuit et nous
+              alerte en cas d'anomalie ; l'intervention se fait ensuite dans le délai du forfait, 24 h ouvrées. Sans
+              engagement : résiliation en fin de mois, avec un préavis de 15 jours, sans pénalité.
+            </p>
           </div>
         </section>
         {/* ============ MID-CTA ============ */}
@@ -1273,7 +1300,7 @@ export default function MaintenanceWordpressPage() {
                     Nous proposons trois forfaits mensuels, sans engagement : <strong>Essentiel à 79 € HT par mois</strong>{' '}
                     (mises à jour, sauvegardes, sécurité et support), <strong>Pro à 149 € HT par mois</strong> (avec en
                     plus 1 h de développement par mois) et <strong>Premium à 299 € HT par mois</strong> (avec en plus un
-                    suivi SEO mensuel). La résiliation est possible chaque mois, avec un préavis de 15 jours.
+                    suivi SEO mensuel). La résiliation se fait en fin de mois, avec un préavis de 15 jours.
                   </p>
                 </div>
               </details>

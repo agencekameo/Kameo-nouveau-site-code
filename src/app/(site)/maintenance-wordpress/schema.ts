@@ -35,7 +35,7 @@ export const pageSchemas: object[] = [
         name: 'Maintenance WordPress mensuelle à Paris',
         serviceType: 'Maintenance et support de sites WordPress',
         description:
-          'Maintenance WordPress à Paris : mises à jour, sauvegardes, monitoring sécurité 24/7, support technique. Forfaits dès 79 € HT/mois sans engagement.',
+          'Maintenance WordPress à Paris : mises à jour, sauvegardes, monitoring sécurité (24/7 dès le forfait Pro), support technique sous 24 h ouvrées. Forfaits dès 79 € HT/mois sans engagement, résiliables en fin de mois avec un préavis de 15 jours.',
         provider: {
           '@id': 'https://agence-kameo.fr/#organization',
         },
@@ -98,7 +98,7 @@ export const pageSchemas: object[] = [
             },
           },
         ],
-        dateModified: '2026-10-31T12:00:00+00:00',
+        dateModified: '2026-12-02T12:00:00+00:00',
       },
       {
         '@type': 'FAQPage',
@@ -109,7 +109,7 @@ export const pageSchemas: object[] = [
             name: "Combien coûte la maintenance d'un site WordPress ?",
             acceptedAnswer: {
               '@type': 'Answer',
-              text: "Nous proposons trois forfaits mensuels, sans engagement : Essentiel à 79 € HT par mois (mises à jour, sauvegardes, sécurité et support), Pro à 149 € HT par mois (avec en plus 1 h de développement par mois) et Premium à 299 € HT par mois (avec en plus un suivi SEO mensuel). La résiliation est possible chaque mois, avec un préavis de 15 jours.",
+              text: "Nous proposons trois forfaits mensuels, sans engagement : Essentiel à 79 € HT par mois (mises à jour, sauvegardes, sécurité et support), Pro à 149 € HT par mois (avec en plus 1 h de développement par mois) et Premium à 299 € HT par mois (avec en plus un suivi SEO mensuel). La résiliation se fait en fin de mois, avec un préavis de 15 jours.",
             },
           },
           {
@@ -185,7 +185,7 @@ export const pageSchemas: object[] = [
             },
           },
         ],
-        dateModified: '2026-10-31T12:00:00+00:00',
+        dateModified: '2026-12-02T12:00:00+00:00',
       },
     ],
   },

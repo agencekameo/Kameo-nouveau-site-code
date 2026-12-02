@@ -284,7 +284,7 @@ const services = (): Record<
   'maintenance-wordpress': {
     name: 'Maintenance WordPress',
     serviceType: 'WordPress maintenance & support',
-    description: 'Maintenance WordPress mensuelle : mises à jour, sauvegardes, monitoring sécurité 24/7 et support technique.',
+    description: 'Maintenance WordPress mensuelle : mises à jour, sauvegardes, monitoring sécurité (24/7 dès le forfait Pro) et support technique.',
     offers: offreMensuelle(79),
   },
   'expertises-branding': {

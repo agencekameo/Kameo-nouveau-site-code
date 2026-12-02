@@ -50,6 +50,29 @@ const css = `
   .ccrea-compare__table tbody tr:last-child th, .ccrea-compare__table tbody tr:last-child td { border-bottom: 0; }
   .ccrea-compare__check { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-gradient); color: #fff; line-height: 18px; font-size: 11px; font-weight: 900; text-align: center; }
   .ccrea-compare__dash { color: rgba(15,17,21,.3); font-weight: 600; }
+  .ccrea-compare__note { max-width: 1000px; margin: 16px auto 0; font-size: 13.5px; line-height: 1.6; color: rgba(15,17,21,.6); text-align: center; }
+
+  /* ── Budget sur 3 ans (devis type, maintenance comprise) ─────────────── */
+  .ccrea-budget { padding: 0 0 clamp(64px,8vw,100px); background: #fff; }
+  .ccrea-budget__head { text-align: center; max-width: 760px; margin: 0 auto clamp(28px,4vw,40px); }
+  .ccrea-budget__title { font-size: clamp(24px,2.8vw,36px); font-weight: 900; letter-spacing: -.03em; line-height: 1.15; color: #0f1115; margin: 0 0 12px; }
+  .ccrea-budget__intro { font-size: 15.5px; line-height: 1.65; color: rgba(15,17,21,.7); margin: 0; }
+  .ccrea-budget .ccrea-compare__table { min-width: 0; }
+  .ccrea-budget .ccrea-compare__table tbody td { white-space: nowrap; }
+  .ccrea-budget__total th, .ccrea-budget__total td { background: #F9FAFB; font-weight: 900; color: #0f1115 !important; }
+  .ccrea-budget__detail { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 500; color: rgba(15,17,21,.55); }
+  .ccrea-budget__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 1000px; margin: 22px auto 0; }
+  .ccrea-budget__box { background: #F9FAFB; border: 1px solid rgba(15,17,21,.06); border-radius: 18px; padding: 20px 22px; font-size: 14.5px; line-height: 1.6; color: rgba(15,17,21,.72); }
+  .ccrea-budget__box h3 { font-size: 16px; font-weight: 800; color: #0f1115; margin: 0 0 10px; }
+  .ccrea-budget__box ul { margin: 0; padding-left: 18px; list-style: disc; }
+  .ccrea-budget__box li::marker { color: #E14B89; }
+  .ccrea-budget__box li + li { margin-top: 6px; }
+  .ccrea-budget__box a { color: #0f1115; font-weight: 600; text-decoration: underline; text-decoration-color: #E14B89; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .ccrea-budget__grid { grid-template-columns: 1fr; }
+    .ccrea-budget .ccrea-compare__table th, .ccrea-budget .ccrea-compare__table td { padding: 12px 10px; font-size: 13px; }
+    .ccrea-budget .ccrea-compare__table tbody td { white-space: normal; }
+  }
 
   /* ── Méthodologie 6 étapes détaillée ────────────────────────────────── */
   .ccrea-steps { padding: clamp(64px,8vw,100px) 0; background: #F9FAFB; }

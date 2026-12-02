@@ -354,6 +354,44 @@ export const GEO_RAPPORT: [string, string][] = [
   ['Vos données', "La liste de vos questions et l'export de toutes les réponses, sur simple demande."],
 ];
 
+/**
+ * Fiche « l'offre GEO de Kameo, critère par critère » (/agence-geo/#criteres), ajoutée le 02/12/2026 à la demande du plan
+ * d'action GEO (« construire un tableau commun : plateformes IA suivies, fréquence des mesures, livrables, prix, durée
+ * d'engagement et exemples vérifiables »). Seule la colonne de Kameo est publiée : les offres des autres agences changent
+ * sans nous, et un comparatif écrit par Kameo ne serait pas une source neutre. Les chiffres viennent des formules
+ * ci-dessus : à relire quand une formule change (pages améliorées, contenus, concurrents). HTML simple, comme les FAQ.
+ */
+export const ficheGeo = (): [string, string][] => {
+  const audits = auditsGeo();
+  const plans = plansGeo();
+  const f = fourchetteQuestions();
+  const ia = `${GEO_ENGINES.slice(0, -1).join(', ')} et ${GEO_ENGINES[GEO_ENGINES.length - 1]}`;
+  const court = (o: GeoOffer) => o.name.replace('Audit GEO ', '');
+  const liste = (offres: GeoOffer[], prix: (o: GeoOffer) => number) =>
+    offres.map((o, i) => `${i === offres.length - 1 ? 'et ' : ''}${court(o)} ${euros(prix(o))}`).join(', ').replace(', et ', ' et ');
+  return [
+    ['Plateformes IA suivies', `${ia}, dans les audits comme dans les accompagnements.`],
+    [
+      'Fréquence des mesures',
+      `Accompagnement : un relevé toutes les deux semaines, sur ${f.min} à ${f.max} questions selon la formule, chacune posée ${GEO_PASSAGES} fois à chaque IA. Audit : un relevé, sur ${audits[0].questions} questions (${court(audits[0])}) ou ${audits[1].questions} (${court(audits[1])}).`,
+    ],
+    [
+      'Livrables',
+      `Audit : diagnostic du site et plan d'action priorisé ; le ${court(audits[1])} ajoute la comparaison avec 3 concurrents, les sources citées par les IA et une restitution d'une heure en visio. Accompagnement : rapport mensuel, corrections sur votre site, 3, 5 ou 10 pages améliorées par mois et, dès ${plans[1].name}, 2 ou 4 nouveaux contenus par mois (<a href="/accompagnement-geo/">détail par formule</a>).`,
+    ],
+    [
+      'Prix HT',
+      `Audits : ${liste(audits, (o) => o.price)}, en paiement unique. Accompagnements : ${liste(plans, prixDuJour)} par mois. Prix en vigueur depuis le ${GEO_PRIX_DEPUIS}.`,
+    ],
+    ['Engagement', "Audit : aucun. Accompagnement : 6 mois, puis sans engagement, résiliable par simple e-mail avec 30 jours de préavis."],
+    ['Garantie', "Un livrable prévu et non fait dans le mois est déduit de la facture suivante. Aucune garantie de citation : ce sont les IA qui choisissent leurs sources."],
+    [
+      'Exemples vérifiables',
+      'Deux <a href="#resultats">études de cas GEO datées</a> sur cette page : relevés avant / après, questions suivies, actions menées et limites de la mesure. L\'un des deux clients, OmegaCloud, appartient au même groupe que Kameo.',
+    ],
+  ];
+};
+
 /** Guides et outils GEO gratuits : section « Pour aller plus loin » de /agence-geo/ et llms.txt. */
 export type GeoResource = { href: string; tag: string; title: string; text: string };
 export const GEO_RESOURCES: GeoResource[] = [

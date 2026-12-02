@@ -289,7 +289,7 @@ export default function AgenceWordpressParisPage() {
                 <ul className="wp-service-card__list">
                   <li>Mises à jour cœur, thème et plugins</li>
                   <li>Sauvegardes quotidiennes externalisées</li>
-                  <li>Monitoring sécurité 24/7</li>
+                  <li>Monitoring sécurité, 24/7 dès le forfait Pro</li>
                   <li>Support technique réactif</li>
                   <li>Évolutions et nouvelles fonctionnalités</li>
                 </ul>

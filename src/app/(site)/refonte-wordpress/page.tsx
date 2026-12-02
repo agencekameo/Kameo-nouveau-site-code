@@ -621,7 +621,8 @@ export default function RefonteWordpressPage() {
                     <p className="ref-case__text">
                       Refonte complète du site WordPress du plus grand karting indoor de Toulouse. Nouveau design
                       dynamique, intégration du module de réservation en ligne, refonte SEO local pour les recherches
-                      « karting Toulouse » et alentours. Conservation des URLs principales.
+                      « karting Toulouse » et alentours. Conservation des URLs principales. Site WordPress construit avec
+                      Elementor Pro.
                     </p>
                     <div className="ref-case__stats">
                       <div className="ref-case__stat">
@@ -663,9 +664,13 @@ export default function RefonteWordpressPage() {
                 color: 'rgba(15,17,21,.7)',
               }}
             >
-              Voir{' '}
+              Voir les études de cas{' '}
               <Link href="/realisations/dronespec/" style={{ color: '#E14B89', fontWeight: 700 }}>
-                l'étude de cas DroneSpec
+                DroneSpec
+              </Link>{' '}
+              et{' '}
+              <Link href="/realisations/defikart/" style={{ color: '#E14B89', fontWeight: 700 }}>
+                Defikart
               </Link>
               .
             </p>

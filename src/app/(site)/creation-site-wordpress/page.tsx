@@ -181,7 +181,8 @@ export default function CreationSiteWordpressPage() {
               <p className="pricing__intro">
                 Landing page dès <strong>1&nbsp;299 € HT</strong>, site vitrine dès <strong>1&nbsp;999 € HT</strong>,
                 e-commerce dès <strong>2&nbsp;999,99 € HT</strong>. Échelonnement 3× sans frais au-delà de 3&nbsp;000 € HT.
-                Tarifs en vigueur au {TARIFS_WP_AU}.
+                Tarifs hors taxes (TVA de 20&nbsp;% en plus) en vigueur au {TARIFS_WP_AU}, hors hébergement, nom de domaine
+                et contenus photo ou vidéo.
               </p>
             </header>
             <div className="pricing__wrap">
@@ -514,6 +515,18 @@ export default function CreationSiteWordpressPage() {
                     <td>30 jours</td>
                   </tr>
                   <tr>
+                    <th scope="row">Hébergement et nom de domaine</th>
+                    <td>Non compris</td>
+                    <td>Non compris</td>
+                    <td>Non compris</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Photos et vidéos</th>
+                    <td>Non compris</td>
+                    <td>Non compris</td>
+                    <td>Non compris</td>
+                  </tr>
+                  <tr>
                     <th scope="row">À partir de (HT)</th>
                     <td>
                       <strong>1 299 €</strong>
@@ -525,8 +538,138 @@ export default function CreationSiteWordpressPage() {
                       <strong>2 999,99 €</strong>
                     </td>
                   </tr>
+                  <tr>
+                    <th scope="row">Soit, TVA de 20&nbsp;% comprise (TTC)</th>
+                    <td>1&nbsp;558,80&nbsp;€</td>
+                    <td>2&nbsp;398,80&nbsp;€</td>
+                    <td>3&nbsp;599,99&nbsp;€</td>
+                  </tr>
                 </tbody>
               </table>
+            </div>
+          </div>
+        </section>
+        {/* ============ BUDGET SUR 3 ANS ============ */}
+        {/* Plan d'action GEO (02/12/2026) : « présenter sur la page de prix un devis type et le coût sur trois ans,
+            maintenance comprise », « confirmer le caractère HT ou TTC » et « un encart sur ce qui n'est pas inclus, avec
+            un lien vers France Num ». Uniquement des prix publiés sur le site (vitrine, forfaits de maintenance) et les
+            repères du guide France Num « Combien payer pour un site web ou un site e-commerce ? » (mis à jour le
+            27/10/2026, relu le 02/12/2026). Mêmes chiffres que l'article « Combien coûte un site internet vitrine pour
+            une PME ? » (outil de rédaction). TTC = HT × 1,2. */}
+        <section className="ccrea-budget" id="budget-3-ans" aria-labelledby="budget-title">
+          <div className="container">
+            <header className="ccrea-budget__head">
+              <h2 className="ccrea-budget__title" id="budget-title">
+                Combien coûte un site vitrine sur 3 ans, maintenance comprise ?
+              </h2>
+              <p className="ccrea-budget__intro">
+                Un devis type pour un site vitrine de 5 pages, avec nos tarifs publics au {TARIFS_WP_AU}. Tous nos prix
+                sont hors taxes : ajoutez 20&nbsp;% de TVA pour le TTC.
+              </p>
+            </header>
+            <div className="ccrea-compare__wrap">
+              <table className="ccrea-compare__table">
+                <caption className="sr-only">
+                  Devis type d&apos;un site vitrine Kameo et coût sur 3 ans avec la maintenance, en HT et en TTC
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Poste</th>
+                    <th scope="col">HT</th>
+                    <th scope="col">TTC</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      Création du site vitrine
+                      <span className="ccrea-budget__detail">
+                        Jusqu&apos;à 5 pages, maquette Figma, SEO technique, formation d&apos;1 h, 30 jours de support,
+                        livré en 14 jours
+                      </span>
+                    </th>
+                    <td>1&nbsp;999&nbsp;€</td>
+                    <td>2&nbsp;398,80&nbsp;€</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      Maintenance Essentiel pendant 36 mois
+                      <span className="ccrea-budget__detail">79 € HT par mois, sans engagement</span>
+                    </th>
+                    <td>2&nbsp;844&nbsp;€</td>
+                    <td>3&nbsp;412,80&nbsp;€</td>
+                  </tr>
+                  <tr className="ccrea-budget__total">
+                    <th scope="row">Total Kameo sur 3 ans</th>
+                    <td>4&nbsp;843&nbsp;€</td>
+                    <td>5&nbsp;811,60&nbsp;€</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      Hébergement et nom de domaine pendant 3 ans (non compris)
+                      <span className="ccrea-budget__detail">
+                        Repères France Num : 5 à 50 € HT par mois d&apos;hébergement, 5 à 50 € HT par an de domaine
+                      </span>
+                    </th>
+                    <td>195 à 1&nbsp;950&nbsp;€</td>
+                    <td>234 à 2&nbsp;340&nbsp;€</td>
+                  </tr>
+                  <tr className="ccrea-budget__total">
+                    <th scope="row">Total sur 3 ans, hébergement et domaine compris</th>
+                    <td>5&nbsp;038 à 6&nbsp;793&nbsp;€</td>
+                    <td>6&nbsp;045,60 à 8&nbsp;151,60&nbsp;€</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      Variante : total Kameo avec la maintenance Pro
+                      <span className="ccrea-budget__detail">
+                        149 € HT par mois pendant 36 mois (5 364 € HT), avec 1 h de développement par mois ; hors
+                        hébergement et domaine
+                      </span>
+                    </th>
+                    <td>7&nbsp;363&nbsp;€</td>
+                    <td>8&nbsp;835,60&nbsp;€</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="ccrea-budget__grid">
+              <div className="ccrea-budget__box">
+                <h3>Ce qui n&apos;est pas compris dans nos prix</h3>
+                <ul>
+                  <li>L&apos;hébergement, chez l&apos;hébergeur de votre choix.</li>
+                  <li>Le nom de domaine, à enregistrer à votre nom.</li>
+                  <li>Les photos et les vidéos (shooting ou banque d&apos;images).</li>
+                  <li>
+                    Au-delà de 5 pages, le multilingue, un espace membre ou une intégration CRM : devis sur-mesure.
+                  </li>
+                  <li>
+                    La maintenance après les 30 jours de support : en option, avec nos{' '}
+                    <Link href="/maintenance-wordpress/">forfaits dès 79 € HT par mois</Link>.
+                  </li>
+                </ul>
+              </div>
+              <div className="ccrea-budget__box">
+                <h3>Pour situer ce budget</h3>
+                <p style={{ margin: 0 }}>
+                  Selon l&apos;Observatoire de l&apos;achat de sites internet relayé par{' '}
+                  <a
+                    href="https://www.francenum.gouv.fr/guides-et-conseils/developpement-commercial/site-web/combien-payer-pour-un-site-web-ou-un-site-e"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    France Num
+                  </a>{' '}
+                  (guide mis à jour le 27 octobre 2026), un site vitrine au forfait coûte 1 200 € en médiane, et la
+                  maintenance 49 € par mois en médiane, sans précision HT ou TTC. Notre vitrine à 1 999 € HT est
+                  au-dessus de cette médiane : elle comprend un design sur-mesure, le SEO et la formation. Le détail des
+                  autres postes est dans notre article{' '}
+                  <Link href="/blog/combien-coute-un-site-internet-vitrine/">
+                    combien coûte un site internet vitrine pour une PME
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -1125,6 +1268,14 @@ export default function CreationSiteWordpressPage() {
                     </div>
                   </div>
                 </div>
+                {/* Plan d'action GEO (02/12/2026) : stack et source, reprises de realisations.ts (medical-market). */}
+                <p style={{ fontSize: '12px', color: 'rgba(15,17,21,.55)', margin: '14px 0 0', lineHeight: '1.5' }}>
+                  Boutique WooCommerce sur WordPress, avec un thème codé sur mesure, livrée en 1 mois. Clics et
+                  impressions mesurés dans Google Search Console, sur les 6 mois suivant la mise en ligne.{' '}
+                  <Link href="/realisations/medical-market/" style={{ color: '#0f1115', fontWeight: 700 }}>
+                    Lire l&apos;étude de cas Medical Market
+                  </Link>
+                </p>
               </article>
             </div>
           </div>
@@ -1630,7 +1781,8 @@ export default function CreationSiteWordpressPage() {
                     Le forfait vitrine couvre <strong>jusqu'à 5 pages</strong> validées au devis : accueil, à propos, services,
                     blog et contact. Au-delà de 5 pages ou pour des fonctionnalités spécifiques (espace membre,
                     multilingue, intégration CRM) : on bascule sur un devis sur-mesure. La formation d'1 h à l'édition du
-                    site est incluse.
+                    site est incluse. <strong>Hors périmètre :</strong> l'hébergement, le nom de domaine et les contenus
+                    photo ou vidéo.
                   </p>
                 </div>
               </details>
@@ -1656,7 +1808,8 @@ export default function CreationSiteWordpressPage() {
                     (catalogue manuel ou import CSV), le tunnel de commande optimisé, le paiement Stripe ou Mollie, la
                     gestion des stocks, les fiches produits SEO-friendly, le pixel Meta + GA4 e-commerce, et la
                     formation à la gestion catalogue. Au-delà de 50 SKU ou pour des intégrations spécifiques (ERP,
-                    marketplace, dropshipping), devis sur-mesure.
+                    marketplace, dropshipping), devis sur-mesure. <strong>Hors périmètre :</strong> l'hébergement, le nom
+                    de domaine et les contenus photo ou vidéo.
                   </p>
                 </div>
               </details>

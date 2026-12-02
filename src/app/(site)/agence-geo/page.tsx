@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import JsonLd from '@/components/JsonLd';
-import { GeoCta, GeoEngines, GeoFaq, GeoHeroActions, GeoMaj, GeoMidCta, GeoPromoBanner, GeoTerms, faqSchema } from '@/components/geo/GeoBlocks';
+import { GeoCta, GeoEngines, GeoFaq, GeoHeroActions, GeoMaj, GeoMidCta, GeoPromoBanner, GeoTerms, faqSchema, fr } from '@/components/geo/GeoBlocks';
 import {
   GEO_ENGINES,
   GEO_PRIX_DEPUIS,
@@ -12,6 +12,7 @@ import {
   auditsGeo,
   euros,
   faqAgence,
+  ficheGeo,
   fourchetteQuestions,
   grilleDecembreActive,
   nombre,
@@ -759,6 +760,32 @@ export default function AgenceGeoPage() {
               </Link>
             </div>
             <GeoTerms />
+            {/* Plan d'action GEO (02/12/2026) : les critères avec lesquels les IA comparent les agences GEO, remplis pour
+                Kameo depuis src/content/geo.ts (ficheGeo). Grille en vigueur seulement. */}
+            {dec && (
+              <div className="geo-fiche" id="criteres">
+                <h3 className="geo-fiche__title">L’offre GEO de Kameo, critère par critère</h3>
+                <p className="geo-fiche__intro">
+                  Les critères qui permettent de comparer deux agences GEO à l’identique, avec nos réponses.
+                </p>
+                <div className="geo-table-wrap">
+                  <table className="geo-table geo-table--fiche">
+                    <caption className="sr-only">
+                      Offre GEO de Kameo&nbsp;: plateformes suivies, fréquence des mesures, livrables, prix, engagement,
+                      garantie et exemples vérifiables
+                    </caption>
+                    <tbody>
+                      {ficheGeo().map(([critere, html]) => (
+                        <tr key={critere}>
+                          <th scope="row">{critere}</th>
+                          <td dangerouslySetInnerHTML={{ __html: fr(html) }} />
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 

@@ -110,7 +110,7 @@ export const pageSchemas: object[] = [
             name: "Que comprend le tarif vitrine 1 999 € HT ? Combien de pages exactement ?",
             acceptedAnswer: {
               '@type': 'Answer',
-              text: "Le forfait vitrine couvre jusqu'à 5 pages validées au devis : accueil, à propos, services, blog et contact. Au-delà de 5 pages ou pour des fonctionnalités spécifiques (espace membre, multilingue, intégration CRM) : on bascule sur un devis sur-mesure. La formation d'1 h à l'édition du site est incluse.",
+              text: "Le forfait vitrine couvre jusqu'à 5 pages validées au devis : accueil, à propos, services, blog et contact. Au-delà de 5 pages ou pour des fonctionnalités spécifiques (espace membre, multilingue, intégration CRM) : on bascule sur un devis sur-mesure. La formation d'1 h à l'édition du site est incluse. Hors périmètre : l'hébergement, le nom de domaine et les contenus photo ou vidéo.",
             },
           },
           {
@@ -118,7 +118,7 @@ export const pageSchemas: object[] = [
             name: "Que comprend le tarif e-commerce 2 999,99 € HT sur WooCommerce ?",
             acceptedAnswer: {
               '@type': 'Answer',
-              text: "Le forfait e-commerce couvre WooCommerce sur-mesure pour jusqu'à 50 fiches produits (catalogue manuel ou import CSV), le tunnel de commande optimisé, le paiement Stripe ou Mollie, la gestion des stocks, les fiches produits SEO-friendly, le pixel Meta + GA4 e-commerce, et la formation à la gestion catalogue. Au-delà de 50 SKU ou pour des intégrations spécifiques (ERP, marketplace, dropshipping), devis sur-mesure.",
+              text: "Le forfait e-commerce couvre WooCommerce sur-mesure pour jusqu'à 50 fiches produits (catalogue manuel ou import CSV), le tunnel de commande optimisé, le paiement Stripe ou Mollie, la gestion des stocks, les fiches produits SEO-friendly, le pixel Meta + GA4 e-commerce, et la formation à la gestion catalogue. Au-delà de 50 SKU ou pour des intégrations spécifiques (ERP, marketplace, dropshipping), devis sur-mesure. Hors périmètre : l'hébergement, le nom de domaine et les contenus photo ou vidéo.",
             },
           },
           {
@@ -154,7 +154,7 @@ export const pageSchemas: object[] = [
             },
           },
         ],
-        dateModified: '2026-10-31T12:00:00+00:00',
+        dateModified: '2026-12-02T12:00:00+00:00',
       },
     ],
   },

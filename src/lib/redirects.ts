@@ -203,6 +203,8 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   '/community-management-les-bonnes-pratiques-pour-les-entreprises-locales': '/blog/chatgpt-entreprise-locale/',
   // adresse proposée par les IA dans le plan d'action GEO (30/11/2026) : les études de cas sont sur la page Agence GEO
   '/cas-clients': '/agence-geo/#resultats',
+  // adresse citée par le plan d'action GEO du 02/12/2026 (404 jusque-là) : la page refonte est /refonte-wordpress/
+  '/refonte-site-wordpress': '/refonte-wordpress/',
 };
 
 /**
