@@ -124,6 +124,7 @@ export const organization = (): Json => ({
     PROFILES.laFabriqueDuNet,
     PROFILES.codeur,
     PROFILES.clutch,
+    PROFILES.wikidata,
   ],
   contactPoint: contactPoint(),
 });

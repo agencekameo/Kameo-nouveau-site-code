@@ -80,6 +80,8 @@ export const PROFILES = {
   pappers: 'https://www.pappers.fr/entreprise/kameo-980573984',
   /** Fiche Clutch, ajoutée le 02/12/2026 (accord de Benjamin) une fois ses prix GEO mis à jour : adresse au 6 rue des Pâtures. */
   clutch: 'https://clutch.co/profile/kameo',
+  /** Fiche Wikidata de l'agence (Q142369698), créée le 03/12/2026 avec le compte de Benjamin, ajoutée avec son accord. */
+  wikidata: 'https://www.wikidata.org/wiki/Q142369698',
 } as const;
 
 /* Chiffres arrêtés avec le client le 09/10/2026 (voir thème v2.10.0). */
