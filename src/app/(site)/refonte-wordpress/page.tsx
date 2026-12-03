@@ -39,8 +39,9 @@ export default function RefonteWordpressPage() {
               <span className="page-hero__title-muted">moderniser sans perdre votre SEO</span>
             </h1>
             <p className="page-hero__text">
-              Votre site WordPress est lent, daté, mal positionné ou ne convertit plus. Nous le repensons en profondeur,
-              design, performance, SEO, sécurité, avec un plan de redirections 301 maîtrisé.{' '}
+              Votre site WordPress est lent, daté, mal positionné ou ne convertit plus. Expert de la refonte WordPress
+              à Paris, Kameo le repense en profondeur, design, performance, SEO, sécurité, avec un plan de redirections
+              301 maîtrisé.{' '}
               <strong>Zéro perte de trafic organique sur l'ensemble de nos refontes depuis 2023</strong>. Audit gratuit
               en 48 h.
             </p>

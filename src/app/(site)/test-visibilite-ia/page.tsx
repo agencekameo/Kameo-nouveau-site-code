@@ -16,7 +16,7 @@ import css from '@/styles/pages/geo';
 const PATH = '/test-visibilite-ia/';
 const TITLE = 'Test gratuit : votre visibilité dans ChatGPT et les IA | Kameo';
 const DESCRIPTION =
-  'Testez gratuitement votre visibilité dans ChatGPT, Gemini, Perplexity et Claude : 10 questions à poser vous-même en 15 minutes, et la grille pour lire les réponses.';
+  'Testez gratuitement votre visibilité dans ChatGPT, Gemini, Perplexity et Claude : 10 questions à poser en 15 minutes, et une grille pour lire les réponses.';
 const CRUMBS = [
   { name: 'Accueil', path: '/' },
   { name: 'Agence GEO', path: '/agence-geo/' },

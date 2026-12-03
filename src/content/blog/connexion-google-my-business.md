@@ -1,5 +1,6 @@
 ---
 title: "Comment se connecter à son espace Google My Business sans difficulté ?"
+seoTitle: "Se connecter à Google My Business, étape par étape | Kameo"
 description: "Découvrez comment réussir votre connexion Google My Business étape par étape et gérer facilement votre fiche pour booster votre visibilité locale."
 excerpt: "Guide pratique pour réussir votre connexion Google My Business, accéder à votre espace pro et gérer votre fiche pour gagner en visibilité locale."
 date: "2026-07-29T04:31:21+00:00"

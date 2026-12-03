@@ -1,5 +1,6 @@
 ---
 title: "Comment créer une application web performante pour son entreprise ?"
+seoTitle: "Créer une application web performante en entreprise | Kameo"
 description: "Découvrez comment créer une application web performante pour votre entreprise : étapes clés, technologies et conseils sur mesure pour booster votre activité."
 excerpt: "Découvrez les étapes clés pour créer une application web performante, sur mesure et orientée conversion, adaptée aux besoins réels de votre entreprise."
 date: "2026-06-02T04:03:48+00:00"

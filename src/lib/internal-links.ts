@@ -82,3 +82,15 @@ export function addInternalLinks(html: string, currentPath: string): string {
   }
   return parts.join('');
 }
+
+/**
+ * Liens internes sans « / » final (vus dans 15 articles de l'outil de rédaction, audit SEO du 03/12/2026) :
+ * « /blog/mon-article » passait par une redirection 301 vers « /blog/mon-article/ ». On ajoute le « / » à
+ * l'affichage, pour tous les articles, y compris les prochains. Les fichiers (avec un point) ne sont pas touchés.
+ */
+export function slashFinal(html: string): string {
+  return html.replace(
+    /href="((?:https:\/\/agence-kameo\.fr)?\/(?:[a-z0-9-]+\/)*[a-z0-9-]+)(#[^"]*)?"/g,
+    (_m, chemin: string, ancre?: string) => `href="${chemin}/${ancre ?? ''}"`,
+  );
+}

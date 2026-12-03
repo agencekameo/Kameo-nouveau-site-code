@@ -45,8 +45,9 @@ export default function MaintenanceWordpressPage() {
               <span className="page-hero__title-muted">forfaits dès 79 € HT par mois, sans engagement</span>
             </h1>
             <p className="page-hero__text">
-              Mises à jour cœur, thème et plugins, sauvegardes externalisées, monitoring sécurité (24/7 dès le forfait
-              Pro), support technique réactif et option suivi SEO. <strong>Forfaits dès 79 € HT/mois, sans engagement</strong>{' '}
+              Kameo assure la maintenance de votre site WordPress&nbsp;: mises à jour cœur, thème et plugins, sauvegardes
+              externalisées, monitoring sécurité (24/7 dès le forfait Pro), support technique réactif et option suivi
+              SEO. <strong>Forfaits dès 79 € HT/mois, sans engagement</strong>{' '}
               : résiliation en fin de mois, avec un préavis de 15 jours. Aucun site de nos clients sous contrat n'a été
               piraté depuis 2023.
             </p>
@@ -261,7 +262,7 @@ export default function MaintenanceWordpressPage() {
                 <div>
                   <h3 className="maint-incl__name">Support technique réactif</h3>
                   <p className="maint-incl__text">
-                    SLA contractuel de 24 h ouvrées sur tous les forfaits. Demandes par email ou WhatsApp dédié, suivi
+                    SLA contractuel de 24 h ouvrées sur tous les forfaits. Demandes par email ou WhatsApp, suivi
                     en français par l’équipe Kameo. Procédure d'urgence si site indisponible.
                   </p>
                 </div>
@@ -463,7 +464,7 @@ export default function MaintenanceWordpressPage() {
                   <li>Tout le forfait Essentiel</li>
                   <li>Sauvegardes quotidiennes 60 jours</li>
                   <li>Monitoring sécurité 24/7</li>
-                  <li>Support email + WhatsApp dédié</li>
+                  <li>Support par email ou WhatsApp</li>
                   <li>
                     <strong>1 h de développement / mois</strong>
                   </li>
@@ -500,7 +501,7 @@ export default function MaintenanceWordpressPage() {
                 <ul className="maint-plan__list">
                   <li>Tout le forfait Pro</li>
                   <li>Sauvegardes quotidiennes 90 jours</li>
-                  <li>WhatsApp dédié + canal prioritaire</li>
+                  <li>Email ou WhatsApp, traité en priorité</li>
                   <li>
                     <strong>1 h de développement / mois</strong>
                   </li>
@@ -660,9 +661,9 @@ export default function MaintenanceWordpressPage() {
                   </tr>
                   <tr>
                     <th scope="row">Canal de support</th>
-                    <td>Email</td>
-                    <td className="is-featured">Email + Slack</td>
-                    <td>WhatsApp dédié prioritaire</td>
+                    <td>Email ou WhatsApp</td>
+                    <td className="is-featured">Email ou WhatsApp</td>
+                    <td>Email ou WhatsApp, en priorité</td>
                   </tr>
                   <tr>
                     <th
@@ -1074,7 +1075,7 @@ export default function MaintenanceWordpressPage() {
               <h2 className="maint-team__title">Une équipe joignable et responsable</h2>
               <p className="maint-team__intro">
                 Pas de sous-traitance, pas de chatbot. Kameo compte 6&nbsp;personnes, et les deux dirigeants, Benjamin Dayan
-                et Louison Boutet, restent vos interlocuteurs : vous les joignez par email, Slack ou téléphone.
+                et Louison Boutet, restent vos interlocuteurs : vous les joignez par email ou WhatsApp.
               </p>
             </header>
             <div className="maint-team__grid">

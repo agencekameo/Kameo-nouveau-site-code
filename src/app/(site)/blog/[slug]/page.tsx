@@ -14,6 +14,7 @@ import { blogPosting, faqFromHtml, themeSchemas, websiteGraph, type Crumb } from
 import { pageMetadata } from '@/lib/seo';
 import { CONTACT, SOCIAL, abs } from '@/lib/site';
 import { buildToc } from '@/lib/toc';
+import { slashFinal } from '@/lib/internal-links';
 import '@/styles/blog-api.css';
 import '@/styles/blog-outil.css';
 import '@/styles/blog-rdv.css';
@@ -110,7 +111,7 @@ export default async function ArticlePage({ params }: Props) {
 
   // Repères GEO (<!-- offre-geo -->, grille de Kameo) : remplacés à l'affichage, pas dans le cache
   // des articles, pour suivre seuls l'offre en cours et la grille du 01/12/2026 (voir reperesGeo).
-  const corps = reperesGeo(post.html);
+  const corps = slashFinal(reperesGeo(post.html));
   const modifie = dateArticleGeo(post.path, post.modified);
   const { html, items } = buildToc(corps);
   const updated = new Date(modifie).getTime() - new Date(post.date).getTime() > DAY;
@@ -119,10 +120,17 @@ export default async function ArticlePage({ params }: Props) {
     { name: 'Blog', path: '/blog/' },
     { name: post.title, path: post.path },
   ];
-  // les plus récents, ceux de la même catégorie d'abord (articles de l'outil et de n8n)
-  const others = (await getAllPosts()).filter((p) => p.slug !== post.slug);
+  // Articles recommandés : l'article publié juste après et celui publié juste avant (en boucle), puis ceux de la
+  // même catégorie, puis les plus récents. Avant le 03/12/2026, c'étaient toujours les 3 plus récents : les articles
+  // plus anciens ne recevaient presque aucun lien interne (audit SEO et GEO du 03/12/2026).
+  const all = await getAllPosts();
+  const others = all.filter((p) => p.slug !== post.slug);
   const sameCategory = (p: (typeof others)[number]) => !!post.category && p.category === post.category;
-  const related = [...others.filter(sameCategory), ...others.filter((p) => !sameCategory(p))].slice(0, 3);
+  const i = all.findIndex((p) => p.slug === post.slug);
+  const voisins = all.length > 2 ? [all[(i + 1) % all.length], all[(i - 1 + all.length) % all.length]] : [];
+  const related = [...voisins, ...others.filter(sameCategory), ...others]
+    .filter((p, k, liste) => p.slug !== post.slug && liste.findIndex((q) => q.slug === p.slug) === k)
+    .slice(0, 3);
 
   const author = remote?.author;
   const byFounder = isFounder(author?.name);

@@ -1,6 +1,6 @@
 ---
 title: "Top 10 des meilleures agences WordPress à Paris en 2026"
-description: "Les agences WordPress à Paris à connaître en 2026, choisies selon une méthode publique : spécialité, références et sources qui les citent. Un classement rédigé par Kameo."
+description: "Les agences WordPress à Paris à connaître en 2026, choisies selon une méthode publique : spécialité, références et sources. Un classement rédigé par Kameo."
 excerpt: "Notre sélection des agences WordPress à Paris en 2026, avec sa méthode, ses critères et la spécialité de chaque agence."
 date: "2026-06-06T23:37:47+00:00"
 modified: "2026-11-16T09:47:00+00:00"

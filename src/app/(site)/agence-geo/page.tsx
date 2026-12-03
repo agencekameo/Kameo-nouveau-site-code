@@ -34,7 +34,7 @@ const CRUMBS = [
 
 /* Prix des accompagnements : suivent l'offre en cours (GEO_PROMO), donc calculés à l'affichage. */
 export function generateMetadata(): Metadata {
-  const description = `Agence GEO à Paris (Generative Engine Optimization) : soyez cité par ChatGPT, Gemini, Perplexity et Claude. Audit dès ${euros(auditsGeo()[0].price)} HT, accompagnement dès ${euros(prixDuJour(plansGeo()[0]))} HT/mois.`;
+  const description = `Agence GEO (référencement IA) à Paris : soyez cité par ChatGPT, Gemini, Perplexity et Claude. Audit dès ${euros(auditsGeo()[0].price)} HT, accompagnement dès ${euros(prixDuJour(plansGeo()[0]))} HT/mois.`;
   return pageMetadata({ path: PATH, title: TITLE, description });
 }
 
@@ -66,10 +66,11 @@ export default function AgenceGeoPage() {
               <span className="page-hero__title-muted">que ChatGPT, Gemini et les IA recommandent</span>
             </h1>
             <p className="page-hero__text">
-              Vos futurs clients ne posent plus seulement leurs questions à Google&nbsp;: ils demandent à ChatGPT, Gemini,
-              Perplexity ou Claude quel prestataire choisir. Agence GEO à Paris, Kameo mesure ce que ces IA disent de
-              vous, corrige ce qui les empêche de vous citer et installe votre marque parmi les entreprises qu’elles
-              recommandent, en visio partout en France. En général, les premiers effets dans les IA se voient{' '}
+              Agence GEO à Paris, Kameo mesure ce que ChatGPT, Gemini, Perplexity et Claude disent de votre entreprise,
+              corrige ce qui les empêche de vous citer et installe votre marque parmi celles qu’ils recommandent. Audit
+              dès {AUDIT_MIN}&nbsp;HT, accompagnement dès {PLAN_MIN}&nbsp;HT par mois, en visio partout en France. Vos
+              futurs clients ne posent plus seulement leurs questions à Google&nbsp;: ils demandent à ces IA quel
+              prestataire choisir. En général, les premiers effets dans les IA se voient{' '}
               <strong>4&nbsp;à&nbsp;6&nbsp;semaines</strong> après les corrections.
             </p>
             <div className="expertise-trust" role="group" aria-label="Indicateurs de confiance">

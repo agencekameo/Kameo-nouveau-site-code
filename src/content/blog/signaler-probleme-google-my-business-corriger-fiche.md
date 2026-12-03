@@ -1,5 +1,6 @@
 ---
 title: "Comment signaler un problème à Google My Business pour corriger sa fiche ?"
+seoTitle: "Signaler un problème sur sa fiche Google My Business | Kameo"
 description: "Découvrez comment signaler un problème Google My Business et corriger votre fiche rapidement pour préserver votre visibilité locale et votre e-réputation."
 excerpt: "Guide pratique pour signaler un problème à Google My Business et corriger votre fiche efficacement afin de protéger votre visibilité locale et votre image."
 date: "2026-07-11T21:59:24+00:00"

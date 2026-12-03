@@ -107,7 +107,9 @@ export const BLOG_PRUNING: Record<string, string> = {
   '/blog/reussir-refonte-site-wordpress': '/refonte-wordpress/',
   '/blog/refonte-site-wordpress-expert': '/refonte-wordpress/',
   '/blog/planifier-refonte-complete-site-wordpress': '/refonte-wordpress/',
-  '/blog/tarifs-maintenance-wordpress-2026': '/maintenance-wordpress/',
+  // Vers l'article qui répond à la même question (prix), plus vers la page de vente (03/12/2026) : Copilot citait
+  // cette adresse 89 fois sur « tarif maintenance wordpress » avant la refonte (Bing Webmaster Tools).
+  '/blog/tarifs-maintenance-wordpress-2026': A + 'tarif-maintenance-wordpress/',
   '/blog/comment-choisir-agence-maintenance-wordpress': '/maintenance-wordpress/',
   '/blog/activer-mode-maintenance-wordpress': '/maintenance-wordpress/',
 
@@ -133,7 +135,7 @@ export const BLOG_PRUNING: Record<string, string> = {
   '/blog/comment-realiser-audit-seo-local-paris': AUDIT_PILIER,
   '/blog/audit-seo-complet-site-wordpress': AUDIT_PILIER,
   '/blog/points-cles-audit-seo-wordpress-reussi': AUDIT_PILIER,
-  '/blog/meilleurs-outils-audit-seo-2026': AUDIT_PILIER,
+  // '/blog/meilleurs-outils-audit-seo-2026' : republié le 03/12/2026 (comparatif d'outils, distinct de la méthode).
   '/blog/comment-se-former-audit-seo-professionnel': AUDIT_PILIER,
   '/blog/comment-faire-audit-seo-local-entreprise': AUDIT_PILIER,
   // Rapport et modèles d'audit

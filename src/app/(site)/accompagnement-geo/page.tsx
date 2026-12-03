@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import JsonLd from '@/components/JsonLd';
 import {
@@ -56,7 +57,7 @@ const description = () => {
   const de = `3 formules de ${euros(prixDuJour(plans[0]))} à ${euros(prixDuJour(plans[2]))} HT/mois, `;
   const dec = grilleDecembreActive();
   const debut = dec
-    ? 'Accompagnement GEO : de 20 à 60 questions suivies sur ChatGPT, Gemini, Perplexity et Claude, corrections, fiches et notoriété.'
+    ? 'Accompagnement GEO : 20 à 60 questions suivies sur ChatGPT, Gemini, Perplexity et Claude.'
     : 'Accompagnement GEO : mesure mensuelle sur ChatGPT, Gemini, Perplexity et Claude, corrections et notoriété.';
   if (promoGeoActive()) return `${debut} ${de}offre ${GEO_PROMO.nom} jusqu'au ${GEO_PROMO.finTexte}.`;
   return `${debut} ${de}${dec ? "6 mois d'engagement." : 'audit offert.'}`;
@@ -318,7 +319,8 @@ export default function AccompagnementGeoPage() {
                 3 formules d’accompagnement GEO
               </h2>
               <p className="geo-head__intro">
-                Progresser chaque mois, avec l’audit offert au démarrage. Prix hors taxes, par mois.
+                Progresser chaque mois, avec l’audit offert au démarrage. Prix hors taxes, par mois. Les repères du
+                marché sont dans notre <Link href="/blog/prix-geo/">guide des prix du GEO</Link>.
               </p>
             </header>
             <GeoPromoBanner />

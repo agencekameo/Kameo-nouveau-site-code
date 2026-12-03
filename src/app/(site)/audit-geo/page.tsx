@@ -44,9 +44,9 @@ export default function AuditGeoPage() {
               <span className="page-hero__title-muted">les IA disent de votre entreprise</span>
             </h1>
             <p className="page-hero__text">
-              Vos clients demandent déjà à ChatGPT, Gemini, Perplexity et Claude quel prestataire choisir. L’audit GEO
-              mesure si ces IA vous citent, ce qu’elles disent de vous et qui elles recommandent à votre place, puis
-              vous remet un plan d’action priorisé.
+              L’audit GEO de Kameo mesure si ChatGPT, Gemini, Perplexity et Claude citent votre entreprise, ce qu’ils
+              disent de vous et qui ils recommandent à votre place, puis vous remet un plan d’action priorisé, dès{' '}
+              {euros(EXPRESS.price)}&nbsp;HT. Vos clients leur demandent déjà quel prestataire choisir.
             </p>
             <div className="expertise-trust" role="group" aria-label="Indicateurs de confiance">
               <span className="expertise-trust__item">
@@ -124,7 +124,8 @@ export default function AuditGeoPage() {
                 Deux audits GEO, deux niveaux de détail
               </h2>
               <p className="geo-head__intro">
-                Faire le point une fois, sans abonnement. Prix hors taxes, en paiement unique.
+                Faire le point une fois, sans abonnement. Prix hors taxes, en paiement unique. Pour les comparer au
+                marché, lisez notre <Link href="/blog/prix-geo/">guide des prix du GEO</Link>.
               </p>
             </header>
             <div className="geo-plans__grid geo-plans__grid--2">

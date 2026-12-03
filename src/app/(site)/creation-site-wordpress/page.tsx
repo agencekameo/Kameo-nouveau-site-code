@@ -8,8 +8,13 @@ import { websiteGraph } from '@/lib/schema';
 import { pageSchemas } from './schema';
 import css from './styles';
 import { PROOF, TARIFS_WP_AU } from '@/lib/site';
+import { pageInfo } from '@/content/pages';
 
 const PATH = '/creation-site-wordpress/';
+/* Bandeau « Mis à jour le … · Rédigé par … », comme sur /maintenance-wordpress/ (audit SEO et GEO du 03/12/2026) :
+   date de la dernière vraie modification, celle de src/content/pages.ts. */
+const MAJ = pageInfo(PATH)?.modified ?? new Date().toISOString();
+const MAJ_TEXTE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(new Date(MAJ));
 const TITLE = 'Création site WordPress Paris : 3 formats dès 1 299 € | Kameo';
 const DESCRIPTION =
   'Création site WordPress à Paris : landing 1 299 €, vitrine 1 999 €, e-commerce 2 999,99 € HT. Elementor Pro ou thème codé, SEO inclus. Devis gratuit sous 24 h.';
@@ -39,7 +44,8 @@ export default function CreationSiteWordpressPage() {
               <span className="page-hero__title-muted">3 formats, prix transparents, livré rapide</span>
             </h1>
             <p className="page-hero__text">
-              Landing page, site vitrine ou e-commerce WooCommerce : on conçoit votre site WordPress sur-mesure, construit
+              Kameo conçoit votre site WordPress sur-mesure à prix publics&nbsp;: landing page dès 1&nbsp;299&nbsp;€&nbsp;HT, site
+              vitrine dès 1&nbsp;999&nbsp;€&nbsp;HT, e-commerce WooCommerce dès 2&nbsp;999,99&nbsp;€&nbsp;HT. Chaque site est construit
               avec Elementor Pro ou sur un thème codé, et pensé pour le SEO dès la stratégie. Devis détaillé sous 24 h,
               livraison en 14 jours à 1 mois selon le format.
             </p>
@@ -60,6 +66,15 @@ export default function CreationSiteWordpressPage() {
                 Délais respectés à <strong>97 %</strong>
               </span>
             </div>
+            <p style={{ margin: '14px 0 0', fontSize: '13px', opacity: 0.6 }}>
+              Mis à jour le <time dateTime={MAJ.slice(0, 10)}>{MAJ_TEXTE}</time>
+              <br />
+              Rédigé par{' '}
+              <Link href="/benjamin-dayan/" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
+                Benjamin Dayan
+              </Link>
+              , fondateur de Kameo
+            </p>
             <div className="page-hero__actions">
               <a
                 href="https://calendly.com/contact-agence-kameo/30min"
@@ -177,7 +192,7 @@ export default function CreationSiteWordpressPage() {
                 </svg>
                 Tarifs transparents, sans devis surprise{' '}
               </span>
-              <h2 className="pricing__title">Nos offres de création de site WordPress</h2>
+              <h2 className="pricing__title">Nos offres de création de site WordPress&nbsp;: landing page, site vitrine, e-commerce</h2>
               <p className="pricing__intro">
                 Landing page dès <strong>1&nbsp;299 € HT</strong>, site vitrine dès <strong>1&nbsp;999 € HT</strong>,
                 e-commerce dès <strong>2&nbsp;999,99 € HT</strong>. Échelonnement 3× sans frais au-delà de 3&nbsp;000 € HT.

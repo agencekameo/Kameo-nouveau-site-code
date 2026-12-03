@@ -2,11 +2,25 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import JsonLd from '@/components/JsonLd';
+import { faqSchema } from '@/components/geo/GeoBlocks';
+import type { FaqItem } from '@/content/geo';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
 import { PROFILES, SOCIAL } from '@/lib/site';
 
 const PATH = '/notre-agence/';
+
+/* Données structurées de la FAQ visible plus bas (mêmes questions, mêmes réponses), ajoutées le 03/12/2026 :
+   la FAQ existait, mais Google et les IA ne la voyaient pas comme une FAQ. À modifier en même temps que le texte. */
+const FAQ: FaqItem[] = [
+  { q: 'Quels sont vos délais de réalisation ?', a: 'Les délais varient selon la complexité et le type de projet. Vous trouverez les délais précis pour chaque prestation sur les pages de nos services, dans les rubriques GEO, Web et Image de marque du menu. Nous établissons également un planning détaillé dès le début de notre collaboration.' },
+  { q: 'Travaillez-vous avec des entreprises de toutes tailles ?', a: 'Oui : indépendants, startups et PME. Chaque projet commence par un brief découverte de 30 minutes en visio, gratuit, pour cadrer le besoin, quelle que soit la taille de l’entreprise.' },
+  { q: 'Proposez-vous un suivi après la livraison ?', a: 'Oui, nous assurons un suivi post-livraison systématique. Selon votre projet, cela inclut des analyses de performances, du support technique, et des recommandations d’optimisation. Nous restons disponibles 5j/7 pour vous accompagner.' },
+  { q: 'Comment se déroule la collaboration ?', a: 'Vos chefs de projet sont les deux dirigeants, Benjamin Dayan et Louison Boutet : ils suivent votre projet du début à la fin. Vous bénéficiez de points réguliers, d’une communication fluide et de validations à chaque étape clé. Tout est transparent et collaboratif pour garantir un résultat qui vous ressemble.' },
+  { q: 'Quels secteurs d’activité couvrez-vous ?', a: 'Nous travaillons avec des secteurs variés : cosmétique, assurance, juridique, médical, e-commerce, et bien d’autres. Notre approche sur-mesure nous permet de nous adapter à n’importe quel univers métier.' },
+  { q: 'Vos tarifs sont-ils fixes ou personnalisés ?', a: 'Les deux. Nos sites WordPress ont des prix publics, fixés à l’avance (à partir de 1 299 € HT pour une landing page), et les projets plus spécifiques sont chiffrés sur devis. Dans tous les cas, vous recevez un devis détaillé sous 24 h, sans coût caché.' },
+  { q: 'Puis-je modifier mon site après sa création ?', a: 'Bien sûr ! Nous créons des sites facilement modifiables via des CMS intuitifs. Nous vous formons à leur utilisation et restons disponibles pour toute assistance. Vous gardez le contrôle total de votre contenu.' },
+];
 const TITLE = 'Kameo, agence GEO et web : découvrir l’équipe';
 const DESCRIPTION =
   'Kameo, agence GEO et web à taille humaine : vos projets GEO, web, branding et motion, en visio partout en France. 50+ clients, 4,6/5 sur Trustpilot.';
@@ -706,6 +720,7 @@ export default function NotreAgencePage() {
         data={[
           ...themeSchemas({ path: PATH, crumbs: CRUMBS }),
           websiteGraph({ path: PATH, title: TITLE }),
+          faqSchema(FAQ, PATH),
         ]}
       />
     </>

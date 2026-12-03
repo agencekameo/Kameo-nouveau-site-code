@@ -1,5 +1,6 @@
 ---
 title: "Comment créer un site internet vitrine pour une PME locale ?"
+seoTitle: "Créer un site vitrine pour une PME locale | Kameo"
 description: "Découvrez comment créer un site vitrine PME locale performant : étapes, conseils SEO local et astuces pour attirer plus de clients près de chez vous."
 excerpt: "Créer un site vitrine PME locale efficace : guide complet pour gagner en visibilité, séduire vos clients de proximité et booster votre activité."
 date: "2026-07-06T16:37:53+00:00"

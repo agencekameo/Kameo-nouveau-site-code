@@ -1,5 +1,6 @@
 ---
 title: "Comment utiliser Google Search Console pour son audit SEO ?"
+seoTitle: "Google Search Console pour un audit SEO : mode d'emploi | Kameo"
 description: "Découvrez comment utiliser Google Search Console pour réaliser un audit SEO efficace et booster la visibilité de votre site sur Google."
 excerpt: "Apprenez à utiliser Google Search Console pour auditer votre SEO, identifier les erreurs et améliorer la performance de votre site web."
 date: "2026-05-24T03:58:22+00:00"

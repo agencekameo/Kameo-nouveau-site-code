@@ -1,5 +1,6 @@
 ---
 title: "Quels sont les tarifs d’un audit SEO selon la taille du site ?"
+seoTitle: "Tarifs d'un audit SEO selon la taille du site | Kameo"
 description: "Découvrez les tarifs d'un audit SEO selon la taille du site : vitrine, e-commerce ou grand compte. Comparatif des prix et conseils pour bien choisir."
 excerpt: "Découvrez les tarifs d'un audit SEO selon la taille du site : vitrine, e-commerce ou grand compte. Comparez les prix pour booster votre visibilité."
 date: "2026-07-17T20:47:23+00:00"

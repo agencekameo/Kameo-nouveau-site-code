@@ -1,5 +1,6 @@
 ---
 title: "Qu’est-ce qu’une fiche Google My Business et pourquoi en créer une ?"
+seoTitle: "Fiche Google My Business : pourquoi en créer une ? | Kameo"
 description: "Découvrez ce qu'est une fiche Google My Business, ses avantages et pourquoi en créer une pour booster votre visibilité locale et attirer plus de clients."
 excerpt: "Découvrez ce qu'est une fiche Google My Business et pourquoi en créer une pour améliorer votre visibilité locale, votre image et vos conversions."
 date: "2026-07-24T10:21:30+00:00"

@@ -1,5 +1,10 @@
 /* Données structurées propres à la page (émises dans le corps par le gabarit WordPress). */
 import { identityGraphNodes } from '@/lib/schema';
+import { pageInfo } from '@/content/pages';
+
+/* Date de mise à jour des données : celle de la page (src/content/pages.ts), jamais une date écrite en dur
+   (le 31/10 restait affiché alors que la page disait 02/12, audit SEO et GEO du 03/12/2026). */
+const MODIFIE = pageInfo('/refonte-wordpress/')?.modified ?? '2026-12-03T14:00:00+00:00';
 export const pageSchemas: object[] = [
   {
     '@context': 'https://schema.org',
@@ -53,7 +58,7 @@ export const pageSchemas: object[] = [
         isRelatedTo: {
           '@id': 'https://agence-kameo.fr/agence-wordpress-paris/',
         },
-        dateModified: '2026-10-31T12:00:00+00:00',
+        dateModified: MODIFIE,
       },
       {
         '@type': 'FAQPage',
@@ -132,7 +137,7 @@ export const pageSchemas: object[] = [
             },
           },
         ],
-        dateModified: '2026-10-31T12:00:00+00:00',
+        dateModified: MODIFIE,
       },
     ],
   },

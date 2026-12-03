@@ -11,7 +11,7 @@ import css from '@/styles/pages/geo';
 const PATH = '/glossaire-geo/';
 const N = GLOSSAIRE_TERMS.length;
 const TITLE = `Glossaire GEO : ${N} mots du référencement IA expliqués | Kameo`;
-const DESCRIPTION = `Glossaire du GEO et du référencement IA : ${N} définitions courtes et sourcées (Aperçus IA, OAI-SearchBot, part de voix, llms.txt…) pour comprendre comment les IA citent les entreprises.`;
+const DESCRIPTION = `Glossaire du GEO et du référencement IA : ${N} définitions courtes et sourcées pour comprendre comment ChatGPT et les autres IA citent les entreprises.`;
 const CRUMBS = [
   { name: 'Accueil', path: '/' },
   { name: 'Agence GEO', path: '/agence-geo/' },

@@ -45,10 +45,18 @@ const Picture = ({ img, alt }: { img: Img; alt: string }) => (
  * site WordPress en ligne.
  */
 const MOST_RECENT = ['defikart', 'le-101', 'medical-market', 'claimz', 'les-cars-du-plateau'];
+/* Depuis le 03/12/2026 (audit SEO et GEO) : les 2 projets les plus récents, puis les 2 voisins du projet dans la liste
+   du portfolio, pour que chaque réalisation reçoive des liens d'autres pages et pas seulement les plus récentes. */
 function otherProjects(r: Realisation): Realisation[] {
-  return MOST_RECENT.filter((slug) => slug !== r.slug)
-    .slice(0, 4)
-    .map((slug) => getRealisation(slug)!);
+  const i = REALISATIONS.findIndex((x) => x.slug === r.slug);
+  const n = REALISATIONS.length;
+  const recents = MOST_RECENT.map((slug) => getRealisation(slug)!);
+  const voisins = i >= 0 && n > 2 ? [REALISATIONS[(i + 1) % n], REALISATIONS[(i - 1 + n) % n]] : [];
+  const out: Realisation[] = [];
+  for (const p of [...recents.filter((x) => x.slug !== r.slug).slice(0, 2), ...voisins, ...recents]) {
+    if (p && p.slug !== r.slug && !out.some((q) => q.slug === p.slug)) out.push(p);
+  }
+  return out.slice(0, 4);
 }
 
 /*

@@ -1,5 +1,6 @@
 ---
 title: "Comment optimiser le référencement de sa boutique en ligne ?"
+seoTitle: "Optimiser le référencement de sa boutique en ligne | Kameo"
 description: "Découvrez les meilleures techniques pour optimiser le référencement de votre boutique en ligne. Conseils pratiques pour augmenter votre visibilité."
 excerpt: "Guide complet pour améliorer le référencement naturel de votre e-commerce. Techniques SEO éprouvées pour booster vos ventes en ligne et votre visibilité."
 date: "2026-05-18T08:39:47+00:00"

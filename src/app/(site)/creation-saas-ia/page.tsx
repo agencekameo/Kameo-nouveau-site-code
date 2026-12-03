@@ -8,9 +8,9 @@ import { pageSchemas } from './schema';
 import css from '@/styles/pages/dev-silo';
 
 const PATH = '/creation-saas-ia/';
-const TITLE = 'Création de SaaS avec IA à Paris : MVP en 2 mois | Kameo';
+const TITLE = 'Agence SaaS Paris : création de SaaS IA, MVP en 2 mois | Kameo';
 const DESCRIPTION =
-  'Création de SaaS avec IA générative à Paris : intégration Claude et GPT, RAG, multi-tenant, billing Stripe. MVP livré en 2 mois.';
+  'Agence SaaS à Paris : création de SaaS avec IA générative, intégration Claude et GPT, RAG, multi-tenant, billing Stripe. MVP livré en 2 mois.';
 const CRUMBS = [
   { name: 'Accueil', path: '/' },
   { name: 'Développement sur-mesure', path: '/developpement-sur-mesure/' },
@@ -36,9 +36,10 @@ export default function CreationSaasIaPage() {
               <span className="page-hero__title-muted">de l'idée au MVP livré en 2 mois</span>
             </h1>
             <p className="page-hero__text">
-              Vous avez une idée de SaaS qui exploite l'IA générative (Claude, GPT), un chatbot métier, un copilot
-              spécialisé, un agent qui automatise un workflow. Kameo conçoit l'architecture, développe le MVP, intègre
-              le prompt engineering, gère la facturation et vous met en production. Devis chiffré sous 24 h.
+              Agence SaaS à Paris, Kameo conçoit et développe votre SaaS avec IA générative (Claude, GPT)&nbsp;: un
+              chatbot métier, un copilot spécialisé, un agent qui automatise un workflow. Nous concevons l'architecture,
+              développons le MVP, intégrons le prompt engineering, gérons la facturation et vous mettons en production.
+              Devis chiffré sous 24 h.
             </p>
             <div className="expertise-trust" role="group" aria-label="Indicateurs de confiance">
               <span className="expertise-trust__item">
