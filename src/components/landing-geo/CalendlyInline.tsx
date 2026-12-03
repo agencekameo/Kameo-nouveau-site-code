@@ -1,18 +1,22 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { readConsent, type Consent } from '@/lib/consent';
+import { onConsent, readConsent, type Consent } from '@/lib/consent';
 import { CONTACT } from '@/lib/site';
 
 /*
  * Calendly intégré à la page, dans la dernière section de la landing /visibilite-ia/ (demande de Benjamin du 28/11/2026 :
  * « un formulaire Calendly intégré directement à la page »). Même intégration que CalendlyModal (sans widget.js :
  * embed_domain, embed_type, paramètres utm_* de la page, à défaut ceux reçus en props).
- * Affiché pour tous les visiteurs, sans bouton à cliquer (demande de Benjamin du 28/11/2026 : « qu'on voie directement le
- * calendrier »). Calendly pèse environ 4 Mo et dépose ses propres traceurs : sans l'accord « Mesure d'audience » ET
- * « Publicité » de notre bandeau, le bandeau cookies de Calendly reste affiché dans le calendrier (pas de hide_gdpr_banner)
- * et c'est Calendly qui demande l'accord pour ses cookies non indispensables (politique de confidentialité, § 9.2). Avec
- * notre accord, son bandeau est masqué.
+ * Calendly pèse environ 4 Mo et dépose ses propres traceurs : il ne se charge de lui-même qu'avec l'accord « Mesure
+ * d'audience » ET « Publicité » de notre bandeau (affiché alors sans attente, comme demandé par Benjamin le 28/11/2026 :
+ * « qu'on voie directement le calendrier »). Sans cet accord, la section montre la silhouette du calendrier et le bouton
+ * « Voir les créneaux » : Calendly se charge quand le visiteur le demande, comme la fenêtre CalendlyModal du
+ * bouton fixe (politique de confidentialité, § 9.2).
+ * Dans tous les cas, le bandeau cookies de Calendly est masqué (hide_gdpr_banner), comme dans CalendlyModal. Avant le
+ * 03/12/2026, il restait affiché sans notre accord et recouvrait tout le calendrier sur téléphone, juste après le refus de
+ * notre bandeau : environ 9 visiteurs sur 10 des annonces ChatGPT ne voyaient pas les créneaux (bilan du 03/12/2026,
+ * correction validée par Benjamin : « go pour 1 2 3 »).
  * Préchargement, pour être déjà affiché quand le visiteur arrive à la section (« instantané ») : sur ordinateur dès que la
  * page est prête ; sur téléphone 2 s après l'arrivée sur preloadAfter (la 2e section de la page, les avis, depuis le 28/11/2026 ; avant :
  * les formules ; quand leur haut monte dans les 40 % du haut de l'écran) : le calendrier a le temps de se dessiner avant
@@ -40,8 +44,8 @@ type Utm = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
 const consented = (c: Consent | null) => !!c?.audience && !!c.marketing;
 
-/** banniere : bandeau cookies de Calendly affiché (visiteur sans notre accord). */
-function embedUrl(utm: Utm, banniere: boolean) {
+/** Adresse du calendrier, bandeau cookies de Calendly toujours masqué (voir en tête de fichier). */
+function embedUrl(utm: Utm) {
   const url = new URL(CONTACT.calendly);
   const q = url.searchParams;
   q.set('embed_domain', location.host);
@@ -52,7 +56,7 @@ function embedUrl(utm: Utm, banniere: boolean) {
     if (v) q.set(k, v);
   }
   q.set('hide_event_type_details', '1');
-  if (!banniere) q.set('hide_gdpr_banner', '1');
+  q.set('hide_gdpr_banner', '1');
   q.set('primary_color', 'ED6E63');
   return url.toString();
 }
@@ -64,9 +68,23 @@ export default function CalendlyInline({ utm = {}, preloadAfter }: { utm?: Utm; 
   /** Rendu à l'avance : iframe dans l'écran mais invisible, tant que la section n'approche pas (voir en tête). */
   const [warming, setWarming] = useState(true);
   const [warmWidth, setWarmWidth] = useState<number | null>(null);
+  /** Accord « Mesure d'audience » et « Publicité » de notre bandeau (null avant la lecture, côté navigateur). */
+  const [allowed, setAllowed] = useState<boolean | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const utmRef = useRef(utm);
+
+  // Accord du visiteur : lu à l'arrivée, puis suivi (accepter le bandeau plus tard lance le préchargement)
+  useEffect(() => {
+    setAllowed(consented(readConsent()));
+    return onConsent((c) => setAllowed(consented(c)));
+  }, []);
+
+  /** Sans notre accord : Calendly ne se charge qu'à la demande du visiteur (bouton de la silhouette). */
+  const showNow = () => {
+    setWarming(false);
+    setSrc((s) => s ?? embedUrl(utmRef.current));
+  };
 
   // Fin du rendu à l'avance : la section approche de l'écran (moins d'un demi-écran), l'iframe reprend sa place
   useEffect(() => {
@@ -90,15 +108,15 @@ export default function CalendlyInline({ utm = {}, preloadAfter }: { utm?: Utm; 
     };
   }, []);
 
-  // Préchargement, pour tous les visiteurs (voir en tête de fichier)
+  // Préchargement, seulement avec notre accord (voir en tête de fichier)
   useEffect(() => {
     const el = box.current;
-    if (!el) return;
+    if (!el || !allowed) return;
     const stops: (() => void)[] = [];
     const stopAll = () => stops.splice(0).forEach((stop) => stop());
     const start = () => {
       stopAll();
-      setSrc((s) => s ?? embedUrl(utmRef.current, !consented(readConsent())));
+      setSrc((s) => s ?? embedUrl(utmRef.current));
     };
     const later = (ms: number) => {
       const id = window.setTimeout(start, ms);
@@ -136,7 +154,7 @@ export default function CalendlyInline({ utm = {}, preloadAfter }: { utm?: Utm; 
       }
     }
     return stopAll;
-  }, [preloadAfter]);
+  }, [preloadAfter, allowed]);
 
   // Messages de l'iframe Calendly : hauteur, affichage, réservation confirmée
   useEffect(() => {
@@ -187,7 +205,20 @@ export default function CalendlyInline({ utm = {}, preloadAfter }: { utm?: Utm; 
             </div>
           </div>
           <div className="vi-cal__gate">
-            <p>Chargement du calendrier…</p>
+            {allowed === false && !src ? (
+              <button type="button" className="vi-btn vi-cal__show" onClick={showNow} data-cta="calendrier_creneaux">
+                <span className="vi-btn__txt">
+                  <span className="vi-btn__main">Voir les créneaux</span>
+                </span>
+                <span className="vi-btn__arrow" aria-hidden="true">
+                  <svg className="vi-ico" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                    <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" />
+                  </svg>
+                </span>
+              </button>
+            ) : (
+              <p>Chargement du calendrier…</p>
+            )}
           </div>
         </div>
       )}
