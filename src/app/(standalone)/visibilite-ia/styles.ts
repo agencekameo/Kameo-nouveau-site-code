@@ -234,6 +234,74 @@ body:has(.vi) { background: #FFFFFF; }
 /* Prix de départ sous la description (29/11/2026) */
 .vi-hero__prix { margin-top: 14px; font: 500 16px/1.4 var(--vi-ff-body); color: var(--vi-text); }
 .vi-hero__prix strong { font-weight: 800; color: var(--vi-ink); }
+/* ━━ Test « Votre visibilité sur ChatGPT » (TestIA.tsx, 04/12/2026, demande de Benjamin) : bouton principal du haut de
+   page, le rendez-vous en second. Formulaire (mot-clé, site), attente, résultat (place dans les 3 réponses, entreprises
+   recommandées à la place du visiteur), puis l'audit par e-mail. Champs en 16 px : pas de zoom sur iPhone. ━━ */
+.vi-test { max-width: 560px; scroll-margin-top: 16px; }
+.vi-test__card { position: relative; padding: 18px; border-radius: 22px; background: #fff; border: 1px solid var(--vi-line); box-shadow: var(--vi-sh-glow); }
+.vi-test__title { font: 800 18px/1.25 var(--vi-ff-head); letter-spacing: -0.015em; color: var(--vi-ink); }
+.vi-test__form { display: grid; gap: 12px; }
+.vi-test__fields, .vi-test__col { display: grid; gap: 12px; }
+.vi-test__col { min-width: 0; }
+.vi-test__field { display: grid; gap: 6px; }
+.vi-test__label { font: 600 13.5px/1.3 var(--vi-ff-body); color: var(--vi-ink-2); }
+.vi-test__input { width: 100%; min-height: 50px; padding: 0 16px; border-radius: 14px; border: 1.5px solid var(--vi-line-2); background: var(--vi-bg-soft); font: 500 16px/1.2 var(--vi-ff-body); color: var(--vi-ink); text-overflow: ellipsis; -webkit-appearance: none; appearance: none; transition: border-color 150ms var(--vi-ease-std), background-color 150ms var(--vi-ease-std), box-shadow 150ms var(--vi-ease-std); }
+.vi-test__input::placeholder { color: var(--vi-faint); opacity: 1; }
+.vi-test__input:focus { outline: none; border-color: var(--vi-ink); background: #fff; box-shadow: 0 0 0 4px rgba(225,75,137,.14); }
+.vi-test__input[aria-invalid="true"] { border-color: #B42318; }
+.vi-test__err { margin-top: -4px; font: 500 13.5px/1.4 var(--vi-ff-body); color: #B42318; }
+.vi-test__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.vi-test__go, .vi-test__send, .vi-test__rdv-main { width: 100%; justify-content: space-between; }
+.vi-test__go { margin-top: 4px; }
+.vi-test__go[disabled], .vi-test__send[disabled] { opacity: .75; cursor: progress; }
+.vi-test__note { font: 500 13px/1.4 var(--vi-ff-body); color: var(--vi-muted); text-align: center; }
+.vi-test__bar { height: 10px; margin-top: 16px; border-radius: 999px; background: var(--vi-bg-sunk); overflow: hidden; }
+.vi-test__bar span { display: block; height: 100%; border-radius: inherit; background: var(--vi-grad-h); background-size: 200% 100%; transition: width 800ms var(--vi-ease-out); }
+@media (prefers-reduced-motion: no-preference) { .vi-test__bar span { animation: vi-test-flow 1.6s linear infinite; } }
+@keyframes vi-test-flow { to { background-position: -200% 0; } }
+.vi-test__step { margin-top: 10px; font: 500 15px/1.5 var(--vi-ff-body); color: var(--vi-text); }
+.vi-test__wait .vi-test__note { margin-top: 8px; text-align: left; }
+.vi-test__kicker { font: 400 12px/1.4 var(--vi-ff-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--vi-muted); overflow-wrap: anywhere; }
+.vi-test__verdict { margin-top: 6px; font: 900 24px/1.15 var(--vi-ff-head); letter-spacing: -0.025em; color: var(--vi-ink); overflow-wrap: anywhere; }
+.vi-test__verdict:focus { outline: none; }
+.vi-test__verdict.is-absent { color: #B42318; }
+.vi-test__places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.vi-test__places li { display: grid; gap: 3px; padding: 10px 6px; border-radius: 14px; background: var(--vi-bg-soft); border: 1px solid var(--vi-line); text-align: center; }
+.vi-test__places span { font: 500 12px/1.2 var(--vi-ff-body); color: var(--vi-muted); }
+.vi-test__places strong { font: 800 15px/1.2 var(--vi-ff-head); color: var(--vi-ink); }
+.vi-test__places .is-top { background: #E7F6EC; border-color: #BFE5CB; }
+.vi-test__places .is-top strong { color: #157F3B; }
+.vi-test__places .is-mid { background: #FFF6E6; border-color: #F3D9A8; }
+.vi-test__places .is-mid strong { color: #8A5300; }
+.vi-test__places .is-out { background: #FFF0EE; border-color: #F6CEC8; }
+.vi-test__places .is-out strong { color: #B42318; }
+.vi-test__q { margin-top: 12px; font: 400 13.5px/1.5 var(--vi-ff-body); color: var(--vi-muted); }
+.vi-test__comp { margin-top: 16px; }
+.vi-test__comp ol { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: vi-comp; }
+.vi-test__comp li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 12px; background: var(--vi-bg-soft); font: 600 14.5px/1.3 var(--vi-ff-body); color: var(--vi-ink-2); counter-increment: vi-comp; }
+.vi-test__comp li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.vi-test__comp li > span:first-child::before { content: counter(vi-comp) ". "; font-weight: 500; color: var(--vi-faint); }
+.vi-test__times { flex: none; font: 400 12.5px/1 var(--vi-ff-mono); color: var(--vi-muted); }
+.vi-test__audit { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--vi-line); }
+.vi-test__audit-t { font: 500 15.5px/1.45 var(--vi-ff-body); color: var(--vi-ink-2); }
+.vi-test__blur { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; filter: blur(4px); user-select: none; pointer-events: none; }
+.vi-test__blur li { padding: 9px 12px; border-radius: 12px; background: var(--vi-bg-soft); font: 600 14px/1.3 var(--vi-ff-body); color: var(--vi-ink-2); }
+.vi-test__mail { display: grid; gap: 10px; margin-top: 14px; }
+.vi-test__legal { font: 400 12.5px/1.45 var(--vi-ff-body); color: var(--vi-muted); }
+.vi-test__legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.vi-test__sent { display: grid; gap: 12px; margin-top: 14px; }
+.vi-test__sent p { font: 500 15px/1.5 var(--vi-ff-body); color: var(--vi-ink-2); overflow-wrap: anywhere; }
+.vi-test__again { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0; border: 0; background: none; font: 600 14.5px/1.2 var(--vi-ff-body); color: var(--vi-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: pointer; }
+/* Bouton secondaire : le rendez-vous Calendly (lien calendly.com : la fenêtre Calendly s'ouvre, comme les autres boutons). */
+.vi-test__rdv { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; margin-top: 12px; padding: 0 20px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--vi-ink); font: 700 16px/1.2 var(--vi-ff-head); letter-spacing: -0.01em; color: var(--vi-ink); text-decoration: none; }
+.vi-test__rdv .vi-ico { width: 16px; height: 16px; stroke-width: 2; transition: transform 200ms var(--vi-ease-std); }
+@media (hover: hover) { .vi-test__rdv:hover { background: var(--vi-bg-soft); } .vi-test__rdv:hover .vi-ico { transform: translateX(3px); } }
+@media (min-width: 1024px) {
+  .vi-test__card { padding: 22px; }
+  .vi-test__fields { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+  .vi-test__title { font-size: 19px; }
+  .vi-test__verdict { font-size: 28px; }
+}
 /* Fiches des dirigeants à droite du titre (29/11/2026), à la place de la photo : comme « L'équipe » de /notre-agence/ (carte
    blanche bordée, photo carrée, nom puis rôle), photos en couleur, sans description. Deux colonnes dès le téléphone. */
 .vi-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -574,6 +642,10 @@ body:has(.vi) { background: #FFFFFF; }
 .vi-sticky__l1 { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 15px/1.15 var(--vi-ff-head); letter-spacing: -0.01em; }
 .vi-sticky__l2 { display: block; margin-top: 2px; font: 500 12px/1.2 var(--vi-ff-body); color: var(--vi-ink); }
 .vi-sticky__cta .vi-btn__arrow { width: 40px; height: 40px; }
+/* Barre mobile : le test tant qu'aucun résultat n'est affiché, puis le rendez-vous (.is-test-done posé par TestIA.tsx). */
+.vi-sticky__cta--rdv { display: none; }
+.vi.is-test-done .vi-sticky__cta--test { display: none; }
+.vi.is-test-done .vi-sticky__cta--rdv { display: flex; }
 
 /* ━━ Bandeau cookies plus compact sur téléphone (le bouton du héros reste au-dessus) ━━ */
 @media (max-width: 639.98px) {

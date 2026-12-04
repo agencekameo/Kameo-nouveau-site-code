@@ -5,6 +5,7 @@ import CalendlyModal from '@/components/CalendlyModal';
 import ClarityTracker from '@/components/consent/ClarityTracker';
 import TagManager from '@/components/consent/TagManager';
 import { fr } from '@/components/geo/GeoBlocks';
+import Mesure from '@/components/landing-geo/Mesure';
 import ViEffects from '@/components/landing-geo/ViEffects';
 import { euros, plansGeo, promoLandingActive } from '@/content/geo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
@@ -44,6 +45,8 @@ export default function Landing({ v }: { v: Variante }) {
       <Body v={v} />
       <JsonLd data={[...themeSchemas({ path: v.path }), websiteGraph({ path: v.path, title: titre(v) })]} />
       <ViEffects offre={offre} metier={v.metier ?? 'general'} />
+      {/* Mesure du parcours sans cookie (04/12/2026) : arrivées, clics, prix vus, étapes de Calendly, vers l'outil GEO. */}
+      <Mesure />
       {/* Fenêtre Calendly des boutons de la page. Plus d'ouverture automatique depuis le 28/11/2026 : la dernière section
           intègre Calendly directement (CalendlyInline), la fenêtre l'aurait recouverte. Préchargement avec l'accord cookies :
           dès que la page est prête sur ordinateur, à l'arrivée sur les formules sur téléphone (preloadAfter). */}

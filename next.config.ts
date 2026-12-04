@@ -38,7 +38,7 @@ const CSP_REPORT_ONLY = [
   "style-src 'self' 'unsafe-inline' https://assets.calendly.com https://fonts.googleapis.com",
   "img-src 'self' data: https://www.facebook.com https://cdn.prod.website-files.com https://assets.calendly.com https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com https://outilblog.nexus-games.fr",
   "font-src 'self' https://fonts.gstatic.com",
-  "connect-src 'self' https://taap.it https://*.taap.it https://www.facebook.com https://connect.facebook.net https://calendly.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com",
+  "connect-src 'self' https://taap.it https://*.taap.it https://www.facebook.com https://connect.facebook.net https://calendly.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com https://outilblog.nexus-games.fr",
   "frame-src https://calendly.com https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://dronespec.fr https://sunshine-resort.kameo-test.fr https://parissgnews.fr",
   "media-src 'self'",
   "object-src 'none'",

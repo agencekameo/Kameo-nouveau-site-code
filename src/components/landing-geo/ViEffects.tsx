@@ -9,7 +9,7 @@ import { onConsent } from '@/lib/consent';
  *   l'état de départ n'existe que sous .vi.vi-io, posé APRÈS avoir marqué .is-in ce qui est déjà à l'écran.
  *   Rien n'est caché sans JavaScript ni avec prefers-reduced-motion.
  * - Barre d'action mobile (#vi-sticky) et trait sous l'en-tête collant (ordinateur, classe .is-past-hero sur .vi) :
- *   affichés quand le bouton du héros (.vi-hero__cta) est passé, retirés quand #diagnostic est à l'écran ou que la
+ *   affichés quand le test du héros (.vi-hero__cta) est passé, retirés quand #diagnostic est à l'écran ou que la
  *   fenêtre Calendly (.lpcal) est ouverte. Le bouton de l'en-tête, lui, est visible dès l'arrivée (27/11/2026).
  *   Le bouton flottant (.vi-fab) est visible dès l'arrivée ; .is-fab-off sur .vi le masque quand #diagnostic est à
  *   l'écran ou que la fenêtre Calendly est ouverte.
@@ -52,7 +52,8 @@ export default function ViEffects({ offre, metier = 'general' }: { offre: boolea
   // Barre d'action mobile
   useEffect(() => {
     const bar = document.getElementById('vi-sticky');
-    const hero = document.querySelector<HTMLElement>('.vi-hero__cta a');
+    // Le test ChatGPT du haut de page (04/12/2026) : la barre apparaît une fois toute sa carte passée.
+    const hero = document.querySelector<HTMLElement>('.vi-hero__cta');
     const diag = document.getElementById('diagnostic');
     if (!bar || !hero || !diag) return;
     let pastHero = false;

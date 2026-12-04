@@ -22,7 +22,7 @@ export default function PolitiqueDeConfidentialitePage() {
               <svg className="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
                 <use href="/icons.svg#i-solid-shield-halved" />
               </svg>
-              Dernière mise à jour&nbsp;: 3 décembre 2026{' '}
+              Dernière mise à jour&nbsp;: 4 décembre 2026{' '}
             </span>
             <h1 className="legal-hero__title">Politique de confidentialité</h1>
             <p className="legal-hero__desc">
@@ -215,6 +215,45 @@ export default function PolitiqueDeConfidentialitePage() {
                   <li>Historique des échanges et communications</li>
                   <li>Documents contractuels et factures</li>
                 </ul>
+                <h3 className="legal__h3" id="test-ia" style={{ scrollMarginTop: '96px' }}>
+                  3.4 Via le test gratuit de visibilité sur ChatGPT
+                </h3>
+                <p className="legal__p">
+                  Sur les pages «&nbsp;Visibilité IA&nbsp;», vous pouvez tester gratuitement la place de votre site dans
+                  les réponses de ChatGPT. Nous enregistrons alors&nbsp;:
+                </p>
+                <ul className="legal__list">
+                  <li>Le mot-clé saisi (ce que vos clients recherchent) et l’adresse de votre site</li>
+                  <li>
+                    Le résultat du test&nbsp;: les trois réponses de ChatGPT à la question formée avec votre mot-clé,
+                    votre place et les entreprises citées, et le mini-audit technique de votre site, fait en lisant ses
+                    pages publiques (page d’accueil, fichiers robots.txt et llms.txt, plan du site)
+                  </li>
+                  <li>La page du test et la source de votre visite (paramètres utm de l’annonce), avec la date</li>
+                  <li>Votre adresse e-mail, si vous demandez à recevoir l’audit</li>
+                </ul>
+                <p className="legal__p">
+                  Ces données servent à faire le test et à vous en afficher le résultat (base légale&nbsp;: exécution du
+                  service que vous demandez). Si vous laissez votre adresse e-mail, elles servent aussi à vous envoyer
+                  l’audit et à vous recontacter à ce sujet (base légale&nbsp;: intérêt légitime). Pour ne plus être
+                  recontacté, répondez simplement «&nbsp;stop&nbsp;» à l’un de nos e-mails.
+                </p>
+                <p className="legal__p">
+                  Votre adresse IP sert seulement à limiter le nombre de demandes par personne&nbsp;: elle reste dans la
+                  mémoire de notre serveur, n’est jamais enregistrée et s’efface au plus tard 24&nbsp;heures après votre
+                  dernière demande. OpenAI (ChatGPT) reçoit seulement la question formée avec votre mot-clé. Anthropic
+                  (Claude), qui lit les réponses de ChatGPT pour en tirer le classement, reçoit seulement cette question
+                  et ces réponses. Ni votre adresse e-mail ni l’adresse de votre site ne leur sont transmises.
+                </p>
+                <p className="legal__p">
+                  Sur ces mêmes pages, nous comptons aussi les étapes du parcours, sans cookie ni identifiant&nbsp;:
+                  arrivée sur la page, clic sur un bouton, affichage des prix, puis, dans le module de rendez-vous,
+                  affichage du calendrier, choix d’un créneau et rendez-vous pris. Chaque étape enregistre seulement son
+                  nom, le bouton cliqué, la page, la source de la visite (paramètres utm), le type d’appareil (téléphone
+                  ou ordinateur, déduit de la largeur de l’écran) et l’heure. Ni votre adresse IP, ni ce que vous
+                  saisissez, ni rien qui permette de vous reconnaître. Ces chiffres servent à mesurer l’efficacité de nos
+                  annonces (base légale&nbsp;: intérêt légitime).
+                </p>
               </div>
               {/* ,Section 4, */}
               <div className="legal__section" id="section-4">
@@ -350,6 +389,11 @@ export default function PolitiqueDeConfidentialitePage() {
                   </li>
                   <li>
                     <strong>Prise de rendez-vous&nbsp;:</strong> Calendly
+                  </li>
+                  <li>
+                    <strong>Test gratuit de visibilité sur ChatGPT&nbsp;:</strong> l’hébergeur de notre outil de suivi
+                    GEO, Cloudflare (acheminement et protection des échanges avec cet outil), OpenAI et Anthropic pour la
+                    question et les réponses (voir 3.4), et notre prestataire d’envoi d’e-mails pour l’audit
                   </li>
                   <li>
                     <strong>Badge d’avis&nbsp;:</strong> La Fabrique du Net, dont les serveurs reçoivent votre adresse IP
@@ -490,6 +534,22 @@ export default function PolitiqueDeConfidentialitePage() {
                         <td style={{ padding: '9px 0 9px 12px', color: 'var(--c-ink)', fontWeight: '500' }}>
                           Jusqu’au retrait du consentement + 3 ans
                         </td>
+                      </tr>
+                      <tr style={{ borderBottom: '1px solid var(--c-line)' }}>
+                        <td style={{ padding: '9px 12px 9px 0', color: 'var(--c-muted)' }}>Test gratuit de visibilité, sans adresse e-mail</td>
+                        <td style={{ padding: '9px 0 9px 12px', color: 'var(--c-ink)', fontWeight: '500' }}>6 mois</td>
+                      </tr>
+                      <tr style={{ borderBottom: '1px solid var(--c-line)' }}>
+                        <td style={{ padding: '9px 12px 9px 0', color: 'var(--c-muted)' }}>Test gratuit de visibilité, avec adresse e-mail (audit demandé)</td>
+                        <td style={{ padding: '9px 0 9px 12px', color: 'var(--c-ink)', fontWeight: '500' }}>3 ans à compter du test</td>
+                      </tr>
+                      <tr style={{ borderBottom: '1px solid var(--c-line)' }}>
+                        <td style={{ padding: '9px 12px 9px 0', color: 'var(--c-muted)' }}>Étapes du parcours comptées sans cookie (pages «&nbsp;Visibilité IA&nbsp;»)</td>
+                        <td style={{ padding: '9px 0 9px 12px', color: 'var(--c-ink)', fontWeight: '500' }}>13 mois</td>
+                      </tr>
+                      <tr style={{ borderBottom: '1px solid var(--c-line)' }}>
+                        <td style={{ padding: '9px 12px 9px 0', color: 'var(--c-muted)' }}>Adresse IP (limite du nombre de demandes du test gratuit)</td>
+                        <td style={{ padding: '9px 0 9px 12px', color: 'var(--c-ink)', fontWeight: '500' }}>24 heures au plus, en mémoire, jamais enregistrée</td>
                       </tr>
                       <tr>
                         <td style={{ padding: '9px 12px 9px 0', color: 'var(--c-muted)' }}>Logs de connexion</td>
@@ -786,6 +846,11 @@ export default function PolitiqueDeConfidentialitePage() {
                     </p>
                   </div>
                 </div>
+                <p className="legal__p">
+                  Le test gratuit de visibilité et le comptage des étapes du parcours des pages «&nbsp;Visibilité IA&nbsp;»
+                  (voir 3.4) ne déposent aucun cookie et n’utilisent aucun identifiant&nbsp;: ils fonctionnent de la même
+                  façon, que vous acceptiez ou refusiez les cookies.
+                </p>
                 <h3 className="legal__h3">9.3 Gestion des cookies</h3>
                 <p className="legal__p">
                   Vous pouvez accepter ou refuser les cookies soumis à votre consentement via le bandeau affiché lors

@@ -22,6 +22,7 @@ import LogosClients from '@/components/landing-geo/LogosClients';
 import LogosIA, { GeminiDefs } from '@/components/landing-geo/LogosIA';
 import Countdown from '@/components/landing-geo/Countdown';
 import PopupBlackFriday from '@/components/landing-geo/PopupBlackFriday';
+import TestIA from '@/components/landing-geo/TestIA';
 import { AVIS_TRUSTPILOT, type AvisClient } from '@/content/avis';
 import {
   PROMO_LANDING,
@@ -407,6 +408,8 @@ export default function Body({ v }: { v: Variante }) {
   const [h1Avant, h1Rang = '', h1Apres = ''] = v.h1.split(/(1(?:er|re))/);
   const nomSlot = v.chat.slot.replace(/\s*\?\s*$/, '');
   const nomCite = nomSlot.charAt(0).toLowerCase() + nomSlot.slice(1);
+  /* Exemple de mot-clé du test : celui de la question posée à l'IA dans la version (variantes.ts). */
+  const exempleTest = v.metier === 'auto-ecole' ? 'auto-école à Lyon' : v.metier === 'ecole' ? 'école de commerce à Lyon' : 'plombier à Nantes';
 
   return (
     <>
@@ -501,11 +504,11 @@ export default function Body({ v }: { v: Variante }) {
                     À partir de <strong>{eur(plans[0].price)}{nb}HT/mois</strong>
                   </p>
                 )}
-                {/* Demandes de Benjamin du 28/11/2026 : le bouton mène aux formules, en texte blanc, sans précision dessous. */}
+                {/* Bouton principal depuis le 04/12/2026 (demande de Benjamin) : le test « Votre visibilité sur ChatGPT », relié à
+                    l'outil GEO de l'agence (TestIA.tsx), avec le rendez-vous Calendly en bouton secondaire juste dessous.
+                    Remplace « Voir nos accompagnements » (vers les formules, 28/11/2026). */}
                 <div className="vi-hero__cta">
-                  <Cta cta="hero-formules" size="lg" white href="#formules">
-                    Voir nos accompagnements
-                  </Cta>
+                  <TestIA exemple={exempleTest} />
                 </div>
               </div>
               {/* Fiches de Benjamin et Louison à droite du titre (29/11/2026, demande de Benjamin), à la place de la photo : comme la
@@ -768,9 +771,19 @@ export default function Body({ v }: { v: Variante }) {
         </a>
 
         {/* ━━ Barre d'action mobile (affichée par ViEffects une fois le héros passé), sans le rond WhatsApp depuis le
-            28/11/2026 (demande de Benjamin) : plus aucun accès WhatsApp ni téléphone sur la landing. ━━ */}
+            28/11/2026 (demande de Benjamin) : plus aucun accès WhatsApp ni téléphone sur la landing. Depuis le 04/12/2026 :
+            le test ChatGPT (retour au formulaire du haut de page) tant qu'aucun résultat n'est affiché, puis le rendez-vous. ━━ */}
         <div className="vi-sticky" id="vi-sticky">
-          <a className="vi-sticky__cta" href={CONTACT.calendly} data-cta="sticky">
+          <a className="vi-sticky__cta vi-sticky__cta--test" href="#test-ia" data-cta="sticky-test">
+            <span className="vi-sticky__txt">
+              <span className="vi-sticky__l1">Tester ma visibilité sur ChatGPT</span>
+              <span className="vi-sticky__l2">Gratuit · résultat en 1&nbsp;minute</span>
+            </span>
+            <span className="vi-btn__arrow" aria-hidden="true">
+              <IArrow />
+            </span>
+          </a>
+          <a className="vi-sticky__cta vi-sticky__cta--rdv" href={CONTACT.calendly} data-cta="sticky">
             <span className="vi-sticky__txt">
               <span className="vi-sticky__l1">Prendre rendez-vous avec un expert</span>
               <span className="vi-sticky__l2">Gratuit · 30&nbsp;min en visio</span>
