@@ -251,46 +251,7 @@ export default function HomePageEn() {
             </div>
           </div>
         </section>
-        {/* ============ HERO VIDEO ============ */}
-        <section className="hero-video">
-          <div className="container">
-            <div className="hero-video__frame">
-              <video
-                className="hero-video__media"
-                data-src="/video/kameo-motion-v2b.mp4"
-                poster="/images/og-image.webp"
-                width="1920"
-                height="1080"
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label="Kameo motion design showreel"
-              />
-              <div className="hero-video__controls">
-                <input
-                  type="range"
-                  className="hero-video__scrub"
-                  min="0"
-                  max="100"
-                  defaultValue="0"
-                  step="0.1"
-                  aria-label="Playback position"
-                />
-                <button type="button" className="hero-video__btn" data-action="play" aria-label="Play / Pause">
-                  <svg className="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false">
-                    <use href="/icons.svg#i-solid-play" />
-                  </svg>
-                </button>
-                <button type="button" className="hero-video__btn" data-action="mute" aria-label="Mute / Unmute">
-                  <svg className="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false">
-                    <use href="/icons.svg#i-solid-volume-xmark" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Pas de vidéo motion design sur le site anglais (demande de Benjamin, 07/12/2026). */}
         {/* ============ CARROUSEL PROJETS ============ */}
         <section className="carousel" aria-label="Our projects">
           <div className="carousel__track" id="carouselTrack">
