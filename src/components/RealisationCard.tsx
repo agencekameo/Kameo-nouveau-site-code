@@ -1,5 +1,11 @@
 import Link from 'next/link';
 import { prestations, type Realisation } from '@/content/realisations';
+import {
+  getRealisation as getRealisationEn,
+  prestations as prestationsEn,
+  technologyLabel,
+} from '@/content/en/realisations';
+import type { Lang } from '@/lib/i18n';
 import { trimWords } from '@/lib/text';
 
 const Arrow = () => (
@@ -10,11 +16,14 @@ const Arrow = () => (
   </span>
 );
 
-/** Carte projet. `detailed` : version de la grille /realisations/ (prestation, technologies + résumé). */
-export default function RealisationCard({ r, detailed = false }: { r: Realisation; detailed?: boolean }) {
+/** Carte projet. `detailed` : version de la grille /realisations/ (prestation, technologies + résumé).
+    `lang="en"` : textes anglais (src/content/en/realisations.ts) et lien vers /en/portfolio/<slug>/. */
+export default function RealisationCard({ r: data, detailed = false, lang = 'fr' }: { r: Realisation; detailed?: boolean; lang?: Lang }) {
+  const en = lang === 'en';
+  const r = en ? getRealisationEn(data.slug) ?? data : data;
   return (
     <article className="rcard">
-      <Link href={`/realisations/${r.slug}/`} className="rcard__link">
+      <Link href={en ? `/en/portfolio/${r.slug}/` : `/realisations/${r.slug}/`} className="rcard__link">
         <div className="rcard__media">
           {r.hero && <img src={r.hero.src} alt={r.title} loading="lazy" width={r.hero.width} height={r.hero.height} />}
         </div>
@@ -22,8 +31,10 @@ export default function RealisationCard({ r, detailed = false }: { r: Realisatio
           {detailed ? (
             <div className="rcard__head">
               <p className="rcard__title">{r.title}</p>
-              {r.service && <p className="rcard__service">{prestations(r).join(', ')}</p>}
-              {r.technologies && r.technologies.length > 0 && <p className="rcard__tech">{r.technologies.join(' · ')}</p>}
+              {r.service && <p className="rcard__service">{(en ? prestationsEn(r) : prestations(r)).join(', ')}</p>}
+              {r.technologies && r.technologies.length > 0 && (
+                <p className="rcard__tech">{(en ? r.technologies.map(technologyLabel) : r.technologies).join(' · ')}</p>
+              )}
             </div>
           ) : (
             <p className="rcard__title">{r.title}</p>

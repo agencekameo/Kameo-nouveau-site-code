@@ -1,12 +1,13 @@
 import Link from 'next/link';
+import type { Lang } from '@/lib/i18n';
 import type { Crumb } from '@/lib/schema';
 
-/** Fil d'Ariane visible, aligné au caractère près sur le BreadcrumbList JSON-LD. */
-export default function Breadcrumb({ items }: { items?: Crumb[] | null }) {
+/** Fil d'Ariane visible, aligné au caractère près sur le BreadcrumbList JSON-LD. Pages anglaises : lang="en". */
+export default function Breadcrumb({ items, lang = 'fr' }: { items?: Crumb[] | null; lang?: Lang }) {
   if (!items || items.length < 2) return null;
   const last = items.length - 1;
   return (
-    <nav className="breadcrumb" aria-label="Fil d'Ariane">
+    <nav className="breadcrumb" aria-label={lang === 'en' ? 'Breadcrumb' : "Fil d'Ariane"}>
       <div className="container">
         <ol className="breadcrumb__list">
           {items.map((c, i) => (

@@ -3,6 +3,7 @@ import { REMOTE_LOCALE, getRemoteSitemap, sitePath } from './blog-remote';
 import { dateArticleGeo } from '@/content/geo';
 import { pageInfo } from '@/content/pages';
 import { REALISATIONS } from '@/content/realisations';
+import { hreflang, toEn } from './i18n';
 import { CONTENT_UPDATED, abs } from './site';
 
 /* Sitemaps au format de Rank Math : /sitemap_index.xml et un sitemap par type de contenu,
@@ -38,7 +39,11 @@ function urlset(entries: Entry[]): string {
 }
 
 /* lastmod : date de modification de la page, de l'article ou de la réalisation, comme Rank Math. */
-export const pageEntries = (): Entry[] => INDEXABLE_PAGES.map((p) => ({ loc: abs(p), lastmod: pageInfo(p)?.modified ?? CONTENT_UPDATED }));
+/* Version anglaise (/en/) : chaque page française qui en a une est suivie de sa page anglaise, toutes deux avec
+   leurs balises hreflang (voir src/lib/i18n.ts). */
+const withEnglish = (paths: string[]) => paths.flatMap((p) => [p, ...(toEn(p) ? [toEn(p)!] : [])]);
+export const pageEntries = (): Entry[] =>
+  withEnglish(INDEXABLE_PAGES).map((p) => ({ loc: abs(p), lastmod: pageInfo(p)?.modified ?? CONTENT_UPDATED, ...(hreflang(p) ? { alternates: hreflang(p) } : {}) }));
 
 /**
  * hreflang des articles de l'outil, d'après son point d'accès /sitemap : langues servies par le
@@ -72,7 +77,14 @@ export const postEntries = async (): Promise<Entry[]> => {
   }));
 };
 export const realisationEntries = (): Entry[] =>
-  REALISATIONS.map((r) => ({ loc: abs(`/realisations/${r.slug}/`), lastmod: r.modified, images: r.hero ? [abs(r.hero.src)] : [] }));
+  REALISATIONS.flatMap((r) =>
+    withEnglish([`/realisations/${r.slug}/`]).map((p) => ({
+      loc: abs(p),
+      lastmod: p.startsWith('/en/') ? pageInfo(p)?.modified ?? r.modified : r.modified,
+      images: r.hero ? [abs(r.hero.src)] : [],
+      alternates: hreflang(p),
+    })),
+  );
 
 export const pageSitemap = () => urlset(pageEntries());
 export const postSitemap = async () => urlset(await postEntries());

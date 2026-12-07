@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageInfo } from '@/content/pages';
+import { hreflang, isEnPath } from './i18n';
 import { BING_SITE_VERIFICATION, SITE_NAME, abs } from './site';
 
 /**
@@ -35,6 +36,7 @@ const DEFAULT_OG_SIZE = { width: 1200, height: 675 };
 
 const RSS = { 'application/rss+xml': [{ url: '/feed/', title: 'Blog Kameo' }] };
 
+
 const mime = (url: string) =>
   /\.png$/i.test(url) ? 'image/png' : /\.webp$/i.test(url) ? 'image/webp' : /\.jpe?g$/i.test(url) ? 'image/jpeg' : undefined;
 
@@ -45,17 +47,21 @@ export function pageMetadata(seo: PageSeo): Metadata {
   const size = seo.imageWidth && seo.imageHeight ? { width: seo.imageWidth, height: seo.imageHeight } : image === DEFAULT_OG_IMAGE ? DEFAULT_OG_SIZE : {};
   const isArticle = seo.ogType === 'article';
   const published = seo.publishedTime ?? info?.published;
+  // Pages présentes dans les deux langues : balises hreflang automatiques (voir src/lib/i18n.ts).
+  const en = isEnPath(seo.path);
+  const languages = seo.languages ?? (seo.noindex ? undefined : hreflang(seo.path));
   const modified = seo.modifiedTime ?? info?.modified;
   return {
     title: { absolute: seo.title },
     description: seo.description || undefined,
     // Rank Math ne publie pas de canonical sur une page en noindex
-    alternates: { ...(seo.noindex ? {} : { canonical: url }), ...(seo.languages ? { languages: seo.languages } : {}), types: RSS },
+    alternates: { ...(seo.noindex ? {} : { canonical: url }), ...(languages ? { languages } : {}), types: RSS },
     robots: seo.noindex
       ? { index: false, follow: true }
       : { index: true, follow: true, 'max-snippet': -1, 'max-video-preview': -1, 'max-image-preview': 'large' },
     openGraph: {
-      locale: 'fr_FR',
+      locale: en ? 'en_US' : 'fr_FR',
+      ...(languages ? { alternateLocale: en ? 'fr_FR' : 'en_US' } : {}),
       type: isArticle ? 'article' : 'website',
       title: seo.title,
       description: seo.description || undefined,

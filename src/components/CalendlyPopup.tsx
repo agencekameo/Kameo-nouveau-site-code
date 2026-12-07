@@ -1,6 +1,8 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
+import { langOf } from '@/lib/i18n';
 import { onConsent, readConsent, type Consent } from '@/lib/consent';
 import { loadCalendlyScript, loadCalendlyStyles } from '@/lib/calendly';
 import css from './CalendlyPopup.styles';
@@ -21,6 +23,8 @@ const DELAY_MS = 2500;
 const consentGiven = (c: Consent | null) => !!(c?.audience && c.marketing);
 
 export default function CalendlyPopup() {
+  // Accueil anglais (/en/) : mêmes comportements, textes en anglais
+  const en = langOf(usePathname() || '/') === 'en';
   const [open, setOpen] = useState(false);
   const [requested, setRequested] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -37,7 +41,7 @@ export default function CalendlyPopup() {
       loadCalendlyStyles();
       loadCalendlyScript(() => {
         if (cancelled) return;
-        window.Calendly?.initBadgeWidget?.({ url: URL_PARAMS, text: 'Prendre RDV', color: '#ED6E63', textColor: '#ffffff', branding: false });
+        window.Calendly?.initBadgeWidget?.({ url: URL_PARAMS, text: en ? 'Book a call' : 'Prendre RDV', color: '#ED6E63', textColor: '#ffffff', branding: false });
       });
     };
 
@@ -133,14 +137,14 @@ export default function CalendlyPopup() {
       >
         <div className="cpop__backdrop" data-cpop-close="" />
         <div className="cpop__panel" role="document">
-          <button type="button" className="cpop__close" aria-label="Fermer la popup" data-cpop-close="">
+          <button type="button" className="cpop__close" aria-label={en ? 'Close' : 'Fermer la popup'} data-cpop-close="">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </button>
           <header className="cpop__head">
             <h2 className="cpop__title" id="cpop-title">
-              Prenez 30 min gratuites avec notre équipe
+              {en ? 'Book a free 30-minute call with our team' : 'Prenez 30 min gratuites avec notre équipe'}
             </h2>
           </header>
           <div className="cpop__frame">
@@ -156,9 +160,11 @@ export default function CalendlyPopup() {
             {!requested && (
               <div className="cpop__gate">
                 <button type="button" className="cpop__gate-btn" onClick={() => setRequested(true)}>
-                  Voir les créneaux disponibles
+                  {en ? 'See available time slots' : 'Voir les créneaux disponibles'}
                 </button>
-                <p className="cpop__gate-note">Calendrier fourni par Calendly, qui dépose ses propres cookies.</p>
+                <p className="cpop__gate-note">
+                  {en ? 'Calendar provided by Calendly, which sets its own cookies.' : 'Calendrier fourni par Calendly, qui dépose ses propres cookies.'}
+                </p>
               </div>
             )}
             <div

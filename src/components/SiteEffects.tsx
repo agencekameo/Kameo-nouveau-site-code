@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { ICON_VIEWBOX } from '@/lib/icons';
+import { langOf, type Lang } from '@/lib/i18n';
 
 /*
  * Comportements globaux du thème (js/main.js), relancés à chaque page :
@@ -203,7 +204,7 @@ const CARD_STAGGER = [
 
 function reveal(pathname: string): Cleanup {
   const last = (pathname.split('/').filter(Boolean).pop() || '').toLowerCase();
-  if (last === 'mentions-legales' || last === 'politique-de-confidentialite') return () => {};
+  if (['mentions-legales', 'politique-de-confidentialite', 'legal-notice', 'privacy-policy'].includes(last)) return () => {};
   const targets = Array.from(document.querySelectorAll<HTMLElement>(REVEAL));
   if (!targets.length) return () => {};
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
@@ -237,7 +238,7 @@ function reveal(pathname: string): Cleanup {
   return () => io.disconnect();
 }
 
-function stickyAd(): Cleanup {
+function stickyAd(lang: Lang): Cleanup {
   const KEY = 'kameoStickyAdClosedAt';
   const TTL = 24 * 60 * 60 * 1000;
   const offs: Cleanup[] = [];
@@ -253,7 +254,7 @@ function stickyAd(): Cleanup {
     if (!btn) return;
     btn.setAttribute('role', 'button');
     btn.setAttribute('tabindex', '0');
-    btn.setAttribute('aria-label', 'Fermer la publicité');
+    btn.setAttribute('aria-label', lang === 'en' ? 'Close ad' : 'Fermer la publicité');
     const close = () => {
       ad.classList.add('is-closed');
       try {
@@ -279,7 +280,7 @@ function stickyAd(): Cleanup {
 export default function SiteEffects() {
   const pathname = usePathname() || '/';
   useEffect(() => {
-    const cleanups = [faqAccordion(), heroVideo(), carouselPill(), timeline(), reveal(pathname), stickyAd()];
+    const cleanups = [faqAccordion(), heroVideo(), carouselPill(), timeline(), reveal(pathname), stickyAd(langOf(pathname))];
     return () => cleanups.forEach((c) => c());
   }, [pathname]);
   return null;

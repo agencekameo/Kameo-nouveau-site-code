@@ -1,6 +1,8 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { langOf } from '@/lib/i18n';
 import { onConsent, readConsent, type Consent } from '@/lib/consent';
 import { CONTACT } from '@/lib/site';
 import css from './CalendlyModal.styles';
@@ -104,15 +106,19 @@ function embedUrl(utm: Utm = {}) {
 }
 
 const WEEKDAYS = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+/* Pages anglaises (/en/) : mêmes comportements, textes en anglais (le libellé passé en props prime). */
+const WEEKDAYS_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 export default function CalendlyModal({
-  label = 'Réserver votre appel stratégique',
+  label: labelProp,
   preload = 'idle',
   utm,
   notice,
   autoOpenAfter,
   preloadAfter,
 }: Props) {
+  const en = langOf(usePathname() || '/') === 'en';
+  const label = labelProp ?? (en ? 'Book your strategy call' : 'Réserver votre appel stratégique');
   const [src, setSrc] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -314,7 +320,7 @@ export default function CalendlyModal({
           aria-label={label}
           aria-describedby={notice ? 'lpcal-notice' : undefined}
         >
-          <button ref={closeRef} type="button" className="lpcal__close" aria-label="Fermer" onClick={close}>
+          <button ref={closeRef} type="button" className="lpcal__close" aria-label={en ? 'Close' : 'Fermer'} onClick={close}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
             </svg>
@@ -341,7 +347,7 @@ export default function CalendlyModal({
                 <iframe
                   ref={frameRef}
                   src={src}
-                  title="Calendly : choisissez la date de votre appel"
+                  title={en ? 'Calendly: choose a date for your call' : 'Calendly : choisissez la date de votre appel'}
                   className={'lpcal__frame' + (ready ? ' is-ready' : '')}
                   style={{ height }}
                 />
@@ -350,10 +356,10 @@ export default function CalendlyModal({
                 className={'lpcal__skel' + (ready ? ' is-hidden' : src ? ' is-loading' : '')}
                 aria-hidden={ready || !src ? 'true' : undefined}
               >
-                <p className="lpcal__skel-title">Choisissez un jour</p>
+                <p className="lpcal__skel-title">{en ? 'Choose a day' : 'Choisissez un jour'}</p>
                 <span className="lpcal__shimmer lpcal__skel-month" />
                 <div className="lpcal__skel-week">
-                  {WEEKDAYS.map((d) => (
+                  {(en ? WEEKDAYS_EN : WEEKDAYS).map((d) => (
                     <span key={d}>{d}</span>
                   ))}
                 </div>
@@ -365,9 +371,9 @@ export default function CalendlyModal({
                 <span className="lpcal__shimmer lpcal__skel-tz" />
                 {slow && (
                   <p className="lpcal__slow">
-                    Le calendrier tarde à s’afficher.{' '}
+                    {en ? 'The calendar is taking a while to load. ' : 'Le calendrier tarde à s’afficher. '}
                     <a href={CONTACT.calendly} target="_blank" rel="noopener">
-                      Ouvrir Calendly dans un nouvel onglet
+                      {en ? 'Open Calendly in a new tab' : 'Ouvrir Calendly dans un nouvel onglet'}
                     </a>
                   </p>
                 )}
@@ -375,9 +381,11 @@ export default function CalendlyModal({
               {!src && (
                 <div className="lpcal__gate">
                   <button type="button" className="lpcal__gate-btn" onClick={showCalendar}>
-                    Voir les créneaux disponibles
+                    {en ? 'See available time slots' : 'Voir les créneaux disponibles'}
                   </button>
-                  <p className="lpcal__gate-note">Calendrier fourni par Calendly, qui dépose ses propres cookies.</p>
+                  <p className="lpcal__gate-note">
+                    {en ? 'Calendar provided by Calendly, which sets its own cookies.' : 'Calendrier fourni par Calendly, qui dépose ses propres cookies.'}
+                  </p>
                 </div>
               )}
             </div>

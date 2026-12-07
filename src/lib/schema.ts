@@ -17,7 +17,9 @@
  * sont ceux de la joignabilité (ContactPoint.hoursAvailable).
  */
 import { GEO_ENGINES, GEO_PROMO, auditsGeo, euros, fourchetteQuestions, grilleDecembreActive, plansGeo, prixApresOffre, prixDuJour } from '@/content/geo';
+import * as GeoEn from '@/content/en/geo';
 import { pageInfo } from '@/content/pages';
+import { isEnPath, toEn, type Lang } from './i18n';
 import { ADDRESS, COMPANY, CONTACT, HOURS, PROFILES, SITE_URL, SOCIAL, abs } from './site';
 
 const HOME = SITE_URL + '/';
@@ -173,7 +175,7 @@ function offre(min: number, max?: number): Json {
 }
 
 /* Forfait mensuel « à partir de », HT (maintenance). */
-function offreMensuelle(min: number): Json {
+function offreMensuelle(min: number, lang: Lang = 'fr'): Json {
   return {
     '@type': 'Offer',
     availability: 'https://schema.org/InStock',
@@ -183,17 +185,24 @@ function offreMensuelle(min: number): Json {
       priceCurrency: 'EUR',
       valueAddedTaxIncluded: false,
       unitCode: 'MON',
-      unitText: 'mois',
+      unitText: lang === 'en' ? 'month' : 'mois',
     },
   };
 }
 
 /* Les trois formats WordPress à prix publics, HT. */
-const offresWordpress = (): Json[] => [
-  { ...offre(1299), name: 'Landing page WordPress' },
-  { ...offre(1999), name: 'Site vitrine WordPress' },
-  { ...offre(2999.99), name: 'E-commerce WordPress (WooCommerce)' },
-];
+const offresWordpress = (lang: Lang = 'fr'): Json[] =>
+  lang === 'en'
+    ? [
+        { ...offre(1299), name: 'WordPress landing page' },
+        { ...offre(1999), name: 'WordPress showcase website' },
+        { ...offre(2999.99), name: 'WordPress e-commerce website (WooCommerce)' },
+      ]
+    : [
+        { ...offre(1299), name: 'Landing page WordPress' },
+        { ...offre(1999), name: 'Site vitrine WordPress' },
+        { ...offre(2999.99), name: 'E-commerce WordPress (WooCommerce)' },
+      ];
 
 /*
  * Offres GEO à prix publics, HT (src/content/geo.ts) : audits en paiement unique, accompagnements au mois.
@@ -201,9 +210,16 @@ const offresWordpress = (): Json[] => [
  * du lendemain (validFrom) : depuis le 27/11/2026, ce prix normal n'a jamais été pratiqué avant l'offre, donc pas de
  * ListPrice (prix de référence). L'offre elle-même n'expire pas ; l'offre finie, il ne reste que le prix normal.
  */
-function offreGeo(name: string, price: number, monthly: boolean, path: string, promo?: { prixNormal: number; fin: string; reprise: string }): Json {
+function offreGeo(
+  name: string,
+  price: number,
+  monthly: boolean,
+  path: string,
+  promo?: { prixNormal: number; fin: string; reprise: string },
+  lang: Lang = 'fr',
+): Json {
   const spec = (montant: number): Json => ({
-    ...(monthly ? { '@type': 'UnitPriceSpecification', unitCode: 'MON', unitText: 'mois' } : { '@type': 'PriceSpecification' }),
+    ...(monthly ? { '@type': 'UnitPriceSpecification', unitCode: 'MON', unitText: lang === 'en' ? 'month' : 'mois' } : { '@type': 'PriceSpecification' }),
     price: String(montant),
     priceCurrency: 'EUR',
     valueAddedTaxIncluded: false,
@@ -211,7 +227,7 @@ function offreGeo(name: string, price: number, monthly: boolean, path: string, p
   return {
     '@type': 'Offer',
     name,
-    url: abs(path),
+    url: abs(lang === 'en' ? toEn(path) ?? path : path),
     price: String(price),
     priceCurrency: 'EUR',
     availability: 'https://schema.org/InStock',
@@ -223,25 +239,27 @@ function offreGeo(name: string, price: number, monthly: boolean, path: string, p
       : spec(price),
   };
 }
-const offresAuditGeo = (): Json[] => auditsGeo().map((o) => offreGeo(o.name, o.price, false, '/audit-geo/'));
-const offresAccompagnementGeo = (): Json[] =>
-  plansGeo().map((o) => {
+const offresAuditGeo = (lang: Lang = 'fr'): Json[] =>
+  (lang === 'en' ? GeoEn.auditsGeo() : auditsGeo()).map((o) => offreGeo(o.name, o.price, false, '/audit-geo/', undefined, lang));
+const offresAccompagnementGeo = (lang: Lang = 'fr'): Json[] =>
+  (lang === 'en' ? GeoEn.plansGeo() : plansGeo()).map((o) => {
     const prixNormal = prixApresOffre(o);
     return offreGeo(
-      `Accompagnement GEO ${o.name}`,
+      lang === 'en' ? `${o.name} monthly GEO plan` : `Accompagnement GEO ${o.name}`,
       prixDuJour(o),
       true,
       '/accompagnement-geo/',
       prixNormal !== null ? { prixNormal, fin: GEO_PROMO.fin, reprise: GEO_PROMO.reprise } : undefined,
+      lang,
     );
   });
 const IA = GEO_ENGINES.join(', ').replace(/, (?=[^,]*$)/, ' et ');
+const IA_EN = GEO_ENGINES.join(', ').replace(/, (?=[^,]*$)/, ' and ');
+
+type ServiceData = { name: string; serviceType: string; description: string; alternateName?: string[]; offers?: Json | Json[] };
 
 /* Fonction et non constante : les prix GEO suivent l'offre en cours (GEO_PROMO), calculés à l'affichage. */
-const services = (): Record<
-  string,
-  { name: string; serviceType: string; description: string; alternateName?: string[]; offers?: Json | Json[] }
-> => ({
+const services = (): Record<string, ServiceData> => ({
   'agence-geo': {
     name: 'Agence GEO (Generative Engine Optimization)',
     serviceType: 'Generative Engine Optimization (GEO)',
@@ -339,10 +357,117 @@ const services = (): Record<
   },
 });
 
-export function serviceSchema(slug: string): Json | null {
-  const s = services()[slug];
+/*
+ * Version anglaise (pages /en/) : mêmes services, mêmes prix (calculés par src/content/geo.ts, noms d'offres GEO repris
+ * de src/content/en/geo.ts), textes en anglais. Clé = slug français, comme services().
+ */
+const servicesEn = (): Record<string, ServiceData> => {
+  const eur = GeoEn.euros;
+  const audits = GeoEn.auditsGeo();
+  const plan0 = prixDuJour(GeoEn.plansGeo()[0]);
+  return {
+    'agence-geo': {
+      name: 'GEO agency (Generative Engine Optimization)',
+      serviceType: 'Generative Engine Optimization (GEO)',
+      alternateName: ['GEO agency in Paris', 'AI search visibility', 'AI SEO'],
+      description: `Business visibility in answers from ${IA_EN}: measurement, website fixes and brand authority. GEO audit from ${eur(audits[0].price)} excl. VAT, monthly GEO plan from ${eur(plan0)} excl. VAT.`,
+      offers: [...offresAuditGeo('en'), ...offresAccompagnementGeo('en')],
+    },
+    'audit-geo': {
+      name: 'GEO audit',
+      serviceType: 'Generative AI visibility audit',
+      alternateName: ['AI visibility audit', 'AI SEO audit'],
+      description: `Audit of a business's visibility in answers from ${IA_EN}, technical review of its website and a prioritized action plan. Express ${eur(audits[0].price)} excl. VAT, Complete ${eur(audits[1].price)} excl. VAT.`,
+      offers: offresAuditGeo('en'),
+    },
+    'accompagnement-geo': {
+      name: 'Monthly GEO plan',
+      serviceType: 'Monthly Generative Engine Optimization support',
+      alternateName: ['AI visibility tracking', 'GEO strategy'],
+      description: grilleDecembreActive()
+        ? `Tracking of visibility in ${IA_EN} (${fourchetteQuestions().min} to ${fourchetteQuestions().max} questions, each asked 3 times every two weeks), website fixes, indexing in Google, Bing and Brave, ChatGPT listing, external presence and content depending on the plan. From ${eur(plan0)} excl. VAT per month, 6-month commitment, then no commitment.`
+        : `Monthly tracking of visibility in ${IA_EN} (50 key questions), website fixes, external presence and content optimized for AI tools. From ${eur(plan0)} excl. VAT per month, 6-month minimum.`,
+      offers: offresAccompagnementGeo('en'),
+    },
+    'agence-wordpress-paris': {
+      name: 'WordPress agency in Paris',
+      serviceType: 'WordPress development & SEO',
+      description: 'WordPress agency in Paris: custom WordPress website design, redesign and maintenance for SMEs, startups and brands.',
+      offers: offresWordpress('en'),
+    },
+    'creation-site-wordpress': {
+      name: 'WordPress website design',
+      serviceType: 'WordPress website creation',
+      description:
+        'Custom WordPress website design: landing pages, showcase websites and WooCommerce e-commerce, built with Elementor Pro or a custom-coded theme depending on the project. SEO included.',
+      offers: offresWordpress('en'),
+    },
+    'refonte-wordpress': {
+      name: 'WordPress website redesign',
+      serviceType: 'WordPress website redesign',
+      description: 'WordPress website redesign with a carefully managed 301 redirect plan. Performance, SEO and UX audit, and migration without losses.',
+    },
+    'maintenance-wordpress': {
+      name: 'WordPress maintenance',
+      serviceType: 'WordPress maintenance & support',
+      description: 'Monthly WordPress maintenance: updates, backups, security monitoring (24/7 from the Pro plan) and technical support.',
+      offers: offreMensuelle(79, 'en'),
+    },
+    'expertises-branding': {
+      name: 'Branding & visual identity',
+      serviceType: 'Brand identity design',
+      description: 'Visual identity design: logo, brand guidelines, art direction and brand strategy.',
+      offers: offre(499),
+    },
+    'expertises-motion': {
+      name: 'Motion design & video',
+      serviceType: 'Motion graphics',
+      description: 'Animated videos, motion design, trailers and graphic packaging that bring your projects to life.',
+      offers: offre(1200, 6000),
+    },
+    'developpement-sur-mesure': {
+      name: 'Custom application development',
+      serviceType: 'Custom application development',
+      description:
+        'Custom application development in Paris: e-commerce, multi-vendor marketplaces, proprietary CRMs and AI-powered SaaS. Proprietary code, hosted in France.',
+      offers: offre(7999),
+    },
+    'creation-site-ecommerce': {
+      name: 'Custom e-commerce website development',
+      serviceType: 'E-commerce website development',
+      description:
+        'Custom online store development: Shopify Plus, WooCommerce, Prestashop or headless Next.js. Optimized checkout funnel, built-in SEO, catalogs of up to 10,000 SKUs.',
+      offers: offre(2999.99, 50000),
+    },
+    'creation-marketplace': {
+      name: 'Multi-vendor marketplace development',
+      serviceType: 'Marketplace platform development',
+      description:
+        'B2C or B2B marketplace development: vendor onboarding, split payments with Stripe Connect or Mangopay, built-in KYC, complete admin dashboard.',
+      offers: offre(8000, 60000),
+    },
+    'creation-crm-sur-mesure': {
+      name: 'Custom CRM development',
+      serviceType: 'Custom CRM development',
+      description:
+        'Custom CRM built around your sales pipeline: contacts, tasks, deals, reporting, business integrations (Pennylane, Aircall, Yousign), GDPR compliance built in, hosted in France.',
+      offers: offre(7999),
+    },
+    'creation-saas-ia': {
+      name: 'AI-powered SaaS development',
+      serviceType: 'AI-powered SaaS development',
+      description:
+        'Generative AI SaaS development: Claude/GPT integration, RAG over document bases, autonomous agents, multi-tenant auth, Stripe billing. MVP delivered in 2 months.',
+      offers: offre(8000, 60000),
+    },
+  };
+};
+
+/** Service + offres d'une page de service. lang 'en' : textes anglais, adresse de la page anglaise (/en/…). */
+export function serviceSchema(slug: string, lang: Lang = 'fr'): Json | null {
+  const s = (lang === 'en' ? servicesEn() : services())[slug];
   if (!s) return null;
-  const url = abs('/' + slug + '/');
+  const url = abs(lang === 'en' ? toEn('/' + slug + '/') ?? '/' + slug + '/' : '/' + slug + '/');
   const out: Json = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -359,14 +484,15 @@ export function serviceSchema(slug: string): Json | null {
   return out;
 }
 
+/** Liste de réalisations. lang 'en' : nom par défaut « Kameo portfolio », adresse par défaut /en/portfolio/. */
 export const itemListSchema = (
   items: { path: string; name: string }[],
-  opts: { path?: string; name?: string } = {},
+  opts: { path?: string; name?: string; lang?: Lang } = {},
 ): Json => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  '@id': abs(opts.path ?? '/realisations/') + '#list',
-  name: opts.name ?? 'Réalisations Kameo',
+  '@id': abs(opts.path ?? (opts.lang === 'en' ? '/en/portfolio/' : '/realisations/')) + '#list',
+  name: opts.name ?? (opts.lang === 'en' ? 'Kameo portfolio' : 'Réalisations Kameo'),
   numberOfItems: items.length,
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(it.path), name: it.name })),
 });
@@ -421,7 +547,8 @@ export function faqFromHtml(html: string, path: string): Json | null {
     if (q && a) items.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
   }
   if (!items.length) return null;
-  return { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': abs(path) + '#faq', inLanguage: 'fr-FR', mainEntity: items };
+  // Langue déduite de l'adresse : 'en' pour les pages /en/…
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', '@id': abs(path) + '#faq', inLanguage: isEnPath(path) ? 'en' : 'fr-FR', mainEntity: items };
 }
 
 /**
@@ -436,12 +563,14 @@ export function themeSchemas(opts: {
   crumbs?: Crumb[] | null;
   serviceSlug?: string;
   extra?: Json[];
+  /** Pages anglaises : Service en anglais (fil d'Ariane : crumbs déjà en anglais, adresse /en/…). Défaut 'fr'. */
+  lang?: Lang;
 }): Json[] {
   const out: Json[] = [personBenjamin(), personLouison(), organization()];
   if (opts.crumbs && opts.crumbs.length) out.push(breadcrumbList(opts.path, opts.crumbs));
   if (opts.extra) out.push(...opts.extra);
   if (opts.serviceSlug) {
-    const s = serviceSchema(opts.serviceSlug);
+    const s = serviceSchema(opts.serviceSlug, opts.lang);
     if (s) out.push(s);
   }
   return out;
@@ -462,6 +591,8 @@ export function websiteGraph(opts: { path: string; title: string; published?: st
   const published = opts.published ?? info?.published;
   const modified = opts.modified ?? info?.modified;
   const img = opts.image ? { ...opts.image, url: abs(opts.image.url) } : null;
+  // Pages anglaises (/en/…) : la page et son image sont en anglais ; le site, lui, reste décrit en français.
+  const pageLang = isEnPath(opts.path) ? 'en' : 'fr-FR';
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -492,7 +623,7 @@ export function websiteGraph(opts: { path: string; title: string; published?: st
               ...(img.width ? { width: String(img.width) } : {}),
               ...(img.height ? { height: String(img.height) } : {}),
               ...(img.caption ? { caption: img.caption } : {}),
-              inLanguage: 'fr-FR',
+              inLanguage: pageLang,
             },
           ]
         : []),
@@ -508,7 +639,7 @@ export function websiteGraph(opts: { path: string; title: string; published?: st
         ...(isHome ? { about: { '@id': ORG_ID } } : {}),
         isPartOf: { '@id': HOME + '#website' },
         ...(img ? { primaryImageOfPage: { '@id': img.url } } : {}),
-        inLanguage: 'fr-FR',
+        inLanguage: pageLang,
         ...(isHome ? {} : { breadcrumb: { '@id': url + '#breadcrumb' } }),
       },
     ],

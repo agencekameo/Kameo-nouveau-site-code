@@ -325,6 +325,9 @@ em { font-style: italic; color: var(--c-accent); font-family: var(--ff-mono); fo
 .nav__link--has-sub:hover i,
 .nav__link--has-sub[aria-expanded="true"] i { transform: rotate(180deg); }
 .nav__link--has-sub[aria-expanded="true"] { color: #fff; background: rgba(255, 255, 255, .08); }
+/* Sélecteur de langue EN / FR (version anglaise, 07/12/2026) : petite pastille entre les liens et « Prendre rdv » */
+.nav__lang { padding: 6px 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; border: 1px solid rgba(255, 255, 255, .16); }
+.nav__lang:hover { border-color: rgba(255, 255, 255, .3); }
 
 /* Mega menu Expertises */
 .nav__sub {
@@ -523,6 +526,7 @@ em { font-style: italic; color: var(--c-accent); font-family: var(--ff-mono); fo
   cursor: pointer;
 }
 .mobile-nav__close:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+.mobile-nav__header .nav__lang { margin: 0 8px 0 auto; } /* sélecteur de langue, collé au bouton fermer */
 
 /* Corps scrollable du drawer */
 .mobile-nav__body {
@@ -5180,6 +5184,7 @@ em { font-style: italic; color: var(--c-accent); font-family: var(--ff-mono); fo
   .nav__cta { display: none; }
   .nav__burger { display: inline-flex; }
   .nav { padding: 8px 8px 8px 16px; width: 100%; justify-content: space-between; }
+  .nav__lang { margin-left: auto; min-height: 44px; padding: 0 14px; }  /* cible tactile à la hauteur du bouton menu */
 
   .stats { grid-template-columns: 1fr; }
   .portfolio__grid { grid-template-columns: 1fr; }

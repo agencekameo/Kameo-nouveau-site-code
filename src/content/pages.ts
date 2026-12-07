@@ -5,6 +5,7 @@
  * Après une modification de fond d'une page, avancer sa date « modified ».
  */
 import { GEO_BASCULE, grilleDecembreActive } from '@/content/geo';
+import { EN_PUBLISHED, isEnPath, toFr } from '@/lib/i18n';
 
 export type PageInfo = { label: string; published: string; modified: string };
 
@@ -45,6 +46,14 @@ export const PAGES: Record<string, PageInfo> = {
 const PAGES_GRILLE_GEO = new Set(['/agence-geo/', '/audit-geo/', '/accompagnement-geo/']);
 
 export function pageInfo(path: string): PageInfo | undefined {
+  // Page anglaise : publiée avec la version anglaise, puis mise à jour en même temps que sa page française.
+  if (isEnPath(path)) {
+    const fr = toFr(path);
+    const info = fr ? pageInfo(fr) : undefined;
+    if (!info) return undefined;
+    const later = (d: string) => (Date.parse(d) > Date.parse(EN_PUBLISHED) ? d : EN_PUBLISHED);
+    return { ...info, published: EN_PUBLISHED, modified: later(info.modified) };
+  }
   const info = PAGES[path] ?? (path.startsWith('/blog/page/') ? PAGES['/blog/'] : undefined);
   if (info && PAGES_GRILLE_GEO.has(path) && grilleDecembreActive() && Date.parse(info.modified) < Date.parse(GEO_BASCULE)) {
     return { ...info, modified: GEO_BASCULE };
