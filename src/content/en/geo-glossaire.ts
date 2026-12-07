@@ -130,7 +130,7 @@ export const GLOSSAIRE: GlossaryGroup[] = [
       {
         id: 'panel-de-questions',
         name: 'Question panel (prompts)',
-        def: 'A fixed list of questions your customers actually ask, put to AI tools regularly to measure your visibility. Kameo tracks 50 per month in its <a href="/en/geo-support/">GEO support plans</a>.',
+        def: 'A fixed list of questions your customers actually ask, put to AI tools regularly to measure your visibility. Kameo tracks 20, 40 or 60, depending on the plan, in its <a href="/en/geo-support/">GEO support plans</a>.',
       },
       {
         id: 'variabilite',

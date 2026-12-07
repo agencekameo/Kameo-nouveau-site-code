@@ -7,7 +7,7 @@
 export type GlossaryTerm = { id: string; name: string; def: string };
 export type GlossaryGroup = { id: string; title: string; terms: GlossaryTerm[] };
 
-export const GLOSSAIRE_MAJ = '2026-11-09';
+export const GLOSSAIRE_MAJ = '2026-12-07';
 
 export const GLOSSAIRE: GlossaryGroup[] = [
   {
@@ -129,7 +129,7 @@ export const GLOSSAIRE: GlossaryGroup[] = [
       {
         id: 'panel-de-questions',
         name: 'Panel de questions (prompts)',
-        def: "Liste fixe de questions que vos clients posent réellement, posées régulièrement aux IA pour mesurer votre visibilité. Kameo en suit 50 par mois dans ses <a href=\"/accompagnement-geo/\">accompagnements GEO</a>.",
+        def: "Liste fixe de questions que vos clients posent réellement, posées régulièrement aux IA pour mesurer votre visibilité. Kameo en suit 20, 40 ou 60 selon la formule de ses <a href=\"/accompagnement-geo/\">accompagnements GEO</a>.",
       },
       {
         id: 'variabilite',
