@@ -72,6 +72,12 @@ export const reponsesParMois = (questions: number) => questions * GEO_ENGINES.le
 export const nombre = (n: number) => n.toLocaleString('fr-FR').replace(/\s/g, ' ');
 /** Réponses analysées par un audit : un seul relevé (grille de décembre). */
 export const reponsesAudit = (questions: number) => questions * GEO_ENGINES.length * GEO_PASSAGES;
+/**
+ * Délai de remise du rapport d'audit, en jours ouvrés, compté à partir de l'échange de cadrage en visio. Choisi le
+ * 07/12/2026 sur demande de Benjamin (« je te laisse choisir ») d'après le marché : 7 à 10 jours ouvrés pour un audit
+ * comparable au Complet (Genn, NEXUS GEO, Askly, Optimize 360) ; l'Express, plus léger, va plus vite.
+ */
+export const GEO_DELAIS_AUDIT = { express: 5, complet: 10 } as const;
 
 export type GeoOffer = {
   id: string;
@@ -189,6 +195,7 @@ const AUDITS_DECEMBRE: GeoOffer[] = [
       `20 questions de vos clients, posées 3 fois à ChatGPT, Gemini, Perplexity et Claude : ${reponsesAudit(20)} réponses analysées.`,
       'Diagnostic technique de votre site et de ce qui empêche les IA de bien vous comprendre.',
       "Plan d'action priorisé, que vous pouvez appliquer seul ou avec nous.",
+      `Rapport remis sous ${GEO_DELAIS_AUDIT.express} jours ouvrés après l'échange de cadrage.`,
     ],
     cta: 'Réserver un rendez-vous',
   },
@@ -204,7 +211,7 @@ const AUDITS_DECEMBRE: GeoOffer[] = [
       "Le diagnostic du site et le plan d'action de l'Express.",
       'Comparaison de votre visibilité avec celle de 3 concurrents directs.',
       'Liste des sites et médias que les IA citent comme sources dans votre secteur.',
-      "Restitution du rapport en visio d'une heure.",
+      `Rapport remis sous ${GEO_DELAIS_AUDIT.complet} jours ouvrés après l'échange de cadrage, puis restitution d'une heure en visio.`,
     ],
     featured: true,
     cta: 'Réserver un rendez-vous',
@@ -382,6 +389,10 @@ export const ficheGeo = (ailleurs = false): [string, string][] => {
     [
       'Livrables',
       `Audit : diagnostic du site et plan d'action priorisé ; le ${court(audits[1])} ajoute la comparaison avec 3 concurrents, les sources citées par les IA et une restitution d'une heure en visio. Accompagnement : rapport mensuel, corrections sur votre site, 3, 5 ou 10 pages améliorées par mois et, dès ${plans[1].name}, 2 ou 4 nouveaux contenus par mois (<a href="/accompagnement-geo/">détail par formule</a>).`,
+    ],
+    [
+      'Délai de remise',
+      `Audit : rapport remis sous ${GEO_DELAIS_AUDIT.express} jours ouvrés (${court(audits[0])}) ou ${GEO_DELAIS_AUDIT.complet} jours ouvrés (${court(audits[1])}) après l'échange de cadrage en visio. Accompagnement : un relevé toutes les deux semaines et un rapport chaque mois.`,
     ],
     [
       'Prix HT',
@@ -652,7 +663,7 @@ export const faqAgence = (): FaqItem[] => {
     {
       // Mêmes chiffres que les études de cas de /agence-geo/ (#resultats), relus dans l'outil de suivi le 30/11/2026.
       q: 'Avez-vous des résultats clients en GEO ?',
-      a: 'Oui, mesurés avec notre outil de suivi et datés. <a href="/agence-geo/#cas-cdp69">CDP69</a>, autocariste à Lyon : 6 réponses des IA sur 48 le nommaient ou citaient son site au premier relevé, le 16 novembre 2026, et 16 sur 48 le 30 novembre. OmegaCloud, hébergeur à Rennes du même groupe que Kameo : de 4 à 14 réponses sur 36 entre le 14 et le 30 novembre 2026, sur les mêmes questions. Ce sont des constats à une date, pas des garanties : les questions suivies, nos actions et les limites de la mesure sont détaillées dans nos études de cas.',
+      a: 'Oui, mesurés avec notre outil de suivi et datés. <a href="/agence-geo/#cas-cdp69">CDP69</a>, autocariste à Lyon : 6 réponses des IA sur 48 le nommaient ou citaient son site au premier relevé, le 16 novembre 2026, et 16 sur 48 le 30 novembre. OmegaCloud, hébergeur à Rennes du même groupe que Kameo : de 4 à 14 réponses sur 36 entre le 14 et le 30 novembre 2026, sur les mêmes questions. Et sans accompagnement GEO, <a href="/agence-geo/#cas-defikart">Défikart</a>, karting à Toulouse dont nous avons fait le site, est cité en premier par ChatGPT sur « karting toulouse » (relevé de novembre 2026). Ce sont des constats à une date, pas des garanties : les questions suivies, nos actions et les limites de la mesure sont détaillées dans nos études de cas.',
     },
     {
       q: 'Pourquoi choisir Kameo comme agence GEO ?',
@@ -672,6 +683,10 @@ export const faqAudit = (): FaqItem[] => {
     {
       q: "Quel est le tarif d'un audit GEO ?",
       a: `Chez Kameo, ${prixAudits()}, en paiement unique, sans abonnement. Si vous passez à un <a href="/accompagnement-geo/">accompagnement GEO</a> dans le mois qui suit votre audit, son prix est déduit.`,
+    },
+    {
+      q: 'En combien de temps recevez-vous votre audit GEO ?',
+      a: `Le rapport de l'Audit GEO Express est remis sous ${GEO_DELAIS_AUDIT.express} jours ouvrés après l'échange de cadrage en visio, celui de l'Audit GEO Complet sous ${GEO_DELAIS_AUDIT.complet} jours ouvrés, suivi d'une restitution d'une heure en visio. Le délai court dès que nous avons ce qu'il faut pour commencer : vos services, les questions de vos clients et, pour le Complet, vos 3 concurrents directs.`,
     },
     {
       q: 'Audit GEO Express ou Audit GEO Complet : lequel choisir ?',

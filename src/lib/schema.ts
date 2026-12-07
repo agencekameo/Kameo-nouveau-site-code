@@ -4,11 +4,13 @@
  * #organization, BreadcrumbList, Blog, BlogPosting, ItemList, Service + Offer,
  * CreativeWork des réalisations.
  *
- * Une seule entité décrit l'entreprise : Organization #organization, à laquelle tout renvoie.
+ * Une seule entité décrit l'entreprise : #organization, à laquelle tout renvoie.
  * La fiche ProfessionalService/LocalBusiness #localbusiness, qui la doublait (même nom, même
  * adresse, même zone, plus un priceRange « €€ »), a été retirée le 16/11/2026 à la demande de
- * Benjamin : deux entreprises décrites brouillent l'identité de Kameo, et LocalBusiness suggère
- * un lieu qui reçoit des clients. Ne pas la recréer.
+ * Benjamin : deux entreprises décrites brouillent l'identité de Kameo. Ne pas recréer de seconde entité.
+ * Depuis le 07/12/2026, à la demande de Benjamin (« je le veux quand même, la balise »), cette entité
+ * unique porte les deux types Organization et ProfessionalService (siège à Paris, service GEO) :
+ * toujours sans horaires d'ouverture ni accueil de clients, les rendez-vous se faisant en visio.
  *
  * Identité : uniquement des faits vérifiés (mentions légales, site.ts). Pas de Review
  * ni d'AggregateRating issus de Trustpilot (avis recueillis sur un autre site, interdit
@@ -89,7 +91,8 @@ export const personLouison = (): Json => ({
 
 export const organization = (): Json => ({
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  // Organization et ProfessionalService (agence GEO à Paris) : voir l'en-tête du fichier (07/12/2026).
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': ORG_ID,
   name: COMPANY.name,
   alternateName: COMPANY.alternateName,

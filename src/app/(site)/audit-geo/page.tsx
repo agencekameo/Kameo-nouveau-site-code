@@ -4,7 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import JsonLd from '@/components/JsonLd';
 import { GeoCta, GeoEngines, GeoFaq, GeoFiche, GeoHeroActions, GeoMaj, GeoMidCta, GeoOfferCard, faqSchema } from '@/components/geo/GeoBlocks';
-import { GEO_ENGINES, auditsGeo, euros, faqAudit } from '@/content/geo';
+import { GEO_DELAIS_AUDIT, GEO_ENGINES, auditsGeo, euros, faqAudit } from '@/content/geo';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
 import css from '@/styles/pages/geo';
@@ -46,7 +46,8 @@ export default function AuditGeoPage() {
             <p className="page-hero__text">
               L’audit GEO de Kameo mesure si ChatGPT, Gemini, Perplexity et Claude citent votre entreprise, ce qu’ils
               disent de vous et qui ils recommandent à votre place, puis vous remet un plan d’action priorisé, dès{' '}
-              {euros(EXPRESS.price)}&nbsp;HT. Vos clients leur demandent déjà quel prestataire choisir.
+              {euros(EXPRESS.price)}&nbsp;HT, sous {GEO_DELAIS_AUDIT.express}&nbsp;jours ouvrés ({GEO_DELAIS_AUDIT.complet} pour l’audit
+              Complet). Vos clients leur demandent déjà quel prestataire choisir.
             </p>
             <div className="expertise-trust" role="group" aria-label="Indicateurs de confiance">
               <span className="expertise-trust__item">
@@ -108,6 +109,14 @@ export default function AuditGeoPage() {
                 <li>
                   <span>
                     <strong>Paiement unique</strong>, prix déduit si vous passez à un accompagnement dans le mois
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    <strong>
+                      Rapport sous {GEO_DELAIS_AUDIT.express} ou {GEO_DELAIS_AUDIT.complet}&nbsp;jours ouvrés
+                    </strong>{' '}
+                    après l’échange de cadrage, selon l’audit
                   </span>
                 </li>
               </ul>
@@ -275,7 +284,8 @@ export default function AuditGeoPage() {
                 <span className="expertise-process__num">04</span>
                 <h3 className="expertise-process__step-title">Rapport et plan d’action</h3>
                 <p className="expertise-process__step-text">
-                  Le rapport et le plan d’action priorisé&nbsp;; pour l’audit Complet, une restitution d’une heure en visio
+                  Le rapport et le plan d’action priorisé, sous {GEO_DELAIS_AUDIT.express}&nbsp;jours ouvrés pour l’Express et{' '}
+                  {GEO_DELAIS_AUDIT.complet} pour le Complet&nbsp;; pour l’audit Complet, une restitution d’une heure en visio
                   pour le parcourir ensemble.
                 </p>
               </li>

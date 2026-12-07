@@ -23,6 +23,7 @@ export const GEO_BASCULE = FR.GEO_BASCULE;
 export const grilleDecembreActive = FR.grilleDecembreActive;
 export const dateArticleGeo = FR.dateArticleGeo;
 export const GEO_PASSAGES = FR.GEO_PASSAGES;
+export const GEO_DELAIS_AUDIT = FR.GEO_DELAIS_AUDIT;
 export const GEO_RELEVES_PAR_MOIS = FR.GEO_RELEVES_PAR_MOIS;
 export const reponsesParMois = FR.reponsesParMois;
 export const reponsesAudit = FR.reponsesAudit;
@@ -54,6 +55,7 @@ const AUDIT_TEXTS: Record<string, OfferText> = {
       `${o.questions ?? 20} of your customers’ questions, each asked 3 times to ChatGPT, Gemini, Perplexity and Claude: ${nombre(reponsesAudit(o.questions ?? 20))} answers analyzed.`,
       'A technical diagnostic of your website and of what keeps AI tools from understanding you properly.',
       'A prioritized action plan you can carry out yourself or with us.',
+      `Report delivered within ${FR.GEO_DELAIS_AUDIT.express} business days of the kickoff call.`,
     ],
   },
   complet: {
@@ -64,7 +66,7 @@ const AUDIT_TEXTS: Record<string, OfferText> = {
       'The website diagnostic and action plan from the Express audit.',
       'A comparison of your visibility with 3 direct competitors.',
       'The list of websites and media that AI tools cite as sources in your industry.',
-      'A one-hour video call to walk you through the report.',
+      `Report delivered within ${FR.GEO_DELAIS_AUDIT.complet} business days of the kickoff call, followed by a one-hour video call to walk you through it.`,
     ],
   },
 };
@@ -198,6 +200,10 @@ export const ficheGeo = (ailleurs = false): [string, string][] => {
     [
       'Deliverables',
       `Audit: website diagnostic and prioritized action plan; the ${court(audits[1])} audit adds a comparison with 3 competitors, the sources cited by AI tools and a one-hour video call to walk through the report. Monthly plan: monthly report, fixes on your website, 3, 5 or 10 pages improved per month and, from ${plans[1].name} up, 2 or 4 new pieces of content per month (<a href="/en/geo-support/">details by plan</a>).`,
+    ],
+    [
+      'Delivery time',
+      `Audit: report delivered within ${FR.GEO_DELAIS_AUDIT.express} business days (${court(audits[0])}) or ${FR.GEO_DELAIS_AUDIT.complet} business days (${court(audits[1])}) of the kickoff video call. Monthly plan: one measurement every two weeks and a report every month.`,
     ],
     [
       'Prices excl. VAT',
@@ -337,7 +343,7 @@ export const faqAgence = (): FaqItem[] => {
     },
     {
       q: 'Do you have GEO results with clients?',
-      a: 'Yes, measured with our tracking tool and dated. <a href="/en/geo-agency/#cas-cdp69">CDP69</a>, a coach company in Lyon: 6 AI answers out of 48 named it or cited its website at the first measurement, on November 16, 2026, and 16 out of 48 on November 30. OmegaCloud, a hosting provider in Rennes in the same group as Kameo: from 4 to 14 answers out of 36 between November 14 and 30, 2026, on the same questions. These are observations at a given date, not guarantees: the questions tracked, our actions and the limits of the measurement are detailed in our case studies.',
+      a: 'Yes, measured with our tracking tool and dated. <a href="/en/geo-agency/#cas-cdp69">CDP69</a>, a coach company in Lyon: 6 AI answers out of 48 named it or cited its website at the first measurement, on November 16, 2026, and 16 out of 48 on November 30. OmegaCloud, a hosting provider in Rennes in the same group as Kameo: from 4 to 14 answers out of 36 between November 14 and 30, 2026, on the same questions. And with no GEO support, <a href="/en/geo-agency/#cas-defikart">Défikart</a>, a karting center in Toulouse whose website we built, is cited first by ChatGPT for “karting toulouse” (November 2026 measurement). These are observations at a given date, not guarantees: the questions tracked, our actions and the limits of the measurement are detailed in our case studies.',
     },
     {
       q: 'Why choose Kameo as your GEO agency?',
@@ -357,6 +363,10 @@ export const faqAudit = (): FaqItem[] => {
     {
       q: 'How much does a GEO audit cost?',
       a: `At Kameo, ${prixAudits()}, one-time payment, no subscription. If you move on to a <a href="/en/geo-support/">GEO support plan</a> within a month of your audit, its price is deducted.`,
+    },
+    {
+      q: 'How long does it take to receive your GEO audit?',
+      a: `The Express GEO Audit report is delivered within ${FR.GEO_DELAIS_AUDIT.express} business days of the kickoff video call, and the Complete GEO Audit report within ${FR.GEO_DELAIS_AUDIT.complet} business days, followed by a one-hour video call to walk you through it. The clock starts as soon as we have what we need: your services, your customers’ questions and, for the Complete audit, your 3 direct competitors.`,
     },
     {
       q: 'Express or Complete GEO Audit: which one should I choose?',
