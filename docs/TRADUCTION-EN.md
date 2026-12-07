@@ -37,7 +37,8 @@ Projet : site Next.js 16 d'agence-kameo.fr (Kameo, agence GEO et web à Paris), 
   `€600 excl. VAT/month` ; « TTC » → `incl. VAT`. Dates : `November 30, 2026`. Ne jamais recopier un prix en dur s'il vient d'une fonction.
 - Adresse : « 6 rue des Pâtures, 75016 Paris » telle quelle. Jamais « bureaux » ni « accueil de clients » : les rendez-vous
   se font en visio (« by video call »), présenté comme un avantage. Aucune garantie de citation ou de place dans les IA.
-- Ne pas affirmer que l'équipe travaille en anglais ou à l'international (fait non confirmé) : rester neutre.
+- L'équipe suit ses clients en anglais comme en français (confirmé par Benjamin le 07/12/2026) : on peut le dire.
+  Téléphone sur les pages anglaises au format international : +33 6 62 37 99 85.
 - Termes : GEO = « GEO (Generative Engine Optimization) », référencement IA = « AI search visibility » ou « AI SEO » ;
   « accompagnement GEO » = « GEO support » / « monthly GEO plan » ; « audit GEO » = « GEO audit » ; « sur-mesure » = « custom » ;
   « refonte » = « redesign » ; « HT » = « excl. VAT ».

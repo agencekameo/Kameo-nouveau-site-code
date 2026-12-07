@@ -278,7 +278,7 @@ export default function WordpressMaintenancePage() {
                   <h3 className="maint-incl__name">Responsive technical support</h3>
                   <p className="maint-incl__text">
                     A contractual SLA of 24 business hours on every plan. Requests by email or WhatsApp, handled in
-                    French by the Kameo team. Emergency procedure if the site is down.
+                    English or French by the Kameo team. Emergency procedure if the site is down.
                   </p>
                 </div>
               </article>

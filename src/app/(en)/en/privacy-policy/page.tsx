@@ -143,7 +143,7 @@ export default function PrivacyPolicyPage() {
                     Société par Actions Simplifiée (SAS), a French simplified joint-stock company <br />
                     RCS (Trade and Companies Register): Paris 980 573 984 <br />
                     Registered office: 6 rue des Pâtures, 75016 Paris, France <br />
-                    Phone: <a href="tel:+33662379985">06 62 37 99 85</a>
+                    Phone: <a href="tel:+33662379985">+33 6 62 37 99 85</a>
                     <br />
                     Email: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
                     <br />
@@ -722,7 +722,7 @@ export default function PrivacyPolicyPage() {
                     </li>
                     <li>Mail: Kameo, 6 rue des Pâtures, 75016 Paris, France</li>
                     <li>
-                      Phone: <a href="tel:+33662379985">06 62 37 99 85</a>
+                      Phone: <a href="tel:+33662379985">+33 6 62 37 99 85</a>
                     </li>
                   </ul>
                 </div>

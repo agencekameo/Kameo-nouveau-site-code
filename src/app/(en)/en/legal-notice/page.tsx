@@ -191,7 +191,7 @@ export default function LegalNoticePage() {
                     Share capital: €1,000 <br />
                     APE/NAF code: 6201Z, Computer programming <br />
                     Registered office: 6 rue des Pâtures, 75016 Paris, France <br />
-                    Phone: <a href="tel:+33662379985">06 62 37 99 85</a>
+                    Phone: <a href="tel:+33662379985">+33 6 62 37 99 85</a>
                     <br />
                     Email: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
                     <br />
@@ -844,7 +844,7 @@ export default function LegalNoticePage() {
                     <br />6 rue des Pâtures, 75016 Paris, France <br />
                     Email: <a href="mailto:contact@agence-kameo.fr">contact@agence-kameo.fr</a>
                     <br />
-                    Phone: <a href="tel:+33662379985">06 62 37 99 85</a>
+                    Phone: <a href="tel:+33662379985">+33 6 62 37 99 85</a>
                     <br />
                     Monday – Friday: 9:00 a.m. – 6:00 p.m. (excluding public holidays){' '}
                   </p>

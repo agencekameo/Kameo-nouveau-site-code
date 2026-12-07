@@ -42,7 +42,7 @@ const areaServed = (): Json[] => [
 /* Le siège social, seule adresse de la société (statuts du 27/11/2026). */
 const postalAddresses = (): Json[] => [{ '@type': 'PostalAddress', name: 'Siège social', ...ADDRESS }];
 
-/* Téléphone et e-mail, joignables du lundi au vendredi de 9 h à 17 h, en français. */
+/* Téléphone et e-mail, joignables du lundi au vendredi de 9 h à 17 h, en français et en anglais. */
 const contactPoint = (): Json => ({
   '@type': 'ContactPoint',
   contactType: 'customer service',
@@ -50,7 +50,8 @@ const contactPoint = (): Json => ({
   email: CONTACT.email,
   url: abs('/contact/'),
   areaServed: 'FR',
-  availableLanguage: 'fr',
+  // Clients suivis en français et en anglais (Benjamin, 07/12/2026).
+  availableLanguage: ['fr', 'en'],
   hoursAvailable: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: [...HOURS.days],
@@ -107,7 +108,7 @@ export const organization = (): Json => ({
   ],
   address: postalAddresses(),
   areaServed: areaServed(),
-  knowsLanguage: 'fr',
+  knowsLanguage: ['fr', 'en'],
   slogan: 'Faites-vous recommander par les IA, avec un site sur-mesure qui convertit.',
   knowsAbout: [
     'WordPress', 'WooCommerce', 'Elementor', 'SEO technique', 'Schema.org', 'Motion Design', 'Branding', 'SaaS',

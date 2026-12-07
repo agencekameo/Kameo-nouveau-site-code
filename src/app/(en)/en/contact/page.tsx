@@ -53,12 +53,12 @@ export default function ContactPageEn() {
                 simply have questions.
               </p>
               <a href="tel:+33662379985" className="contact__phone">
-                06 62 37 99 85
+                +33 6 62 37 99 85
               </a>
               <a href="mailto:contact@agence-kameo.fr" className="contact__email">
                 contact@agence-kameo.fr
               </a>
-              <p className="contact__subdesc">Email us or give us a call, we will be happy to help!</p>
+              <p className="contact__subdesc">Email us or give us a call, in English or French: we will be happy to help!</p>
               <div className="contact__socials">
                 <a
                   href="https://www.instagram.com/agence_kameo/"
