@@ -4,6 +4,7 @@ import {
   GEO_PROMO,
   grilleDecembreActive,
   euros,
+  ficheGeo,
   noteEngagementGeo,
   plansGeo,
   prixApresOffre,
@@ -162,6 +163,37 @@ export function GeoTerms() {
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * Plan d'action GEO (02/12/2026, étendu le 07/12/2026) : l'offre de Kameo selon les critères avec lesquels on compare
+ * deux agences GEO (ficheGeo). Sur /agence-geo/, puis sur /audit-geo/ et /accompagnement-geo/ (ailleurs).
+ * Grille en vigueur seulement.
+ */
+export function GeoFiche({ ailleurs = false }: { ailleurs?: boolean }) {
+  if (!grilleDecembreActive()) return null;
+  return (
+    <div className="geo-fiche" id="criteres">
+      <h3 className="geo-fiche__title">L’offre GEO de Kameo, critère par critère</h3>
+      <p className="geo-fiche__intro">Les critères qui permettent de comparer deux agences GEO à l’identique, avec nos réponses.</p>
+      <div className="geo-table-wrap">
+        <table className="geo-table geo-table--fiche">
+          <caption className="sr-only">
+            Offre GEO de Kameo&nbsp;: plateformes suivies, fréquence des mesures, livrables, prix, engagement, garantie,
+            limites et exemples vérifiables
+          </caption>
+          <tbody>
+            {ficheGeo(ailleurs).map(([critere, html]) => (
+              <tr key={critere}>
+                <th scope="row">{critere}</th>
+                <td dangerouslySetInnerHTML={{ __html: fr(html) }} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 

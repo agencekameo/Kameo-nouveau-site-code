@@ -3,8 +3,9 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import JsonLd from '@/components/JsonLd';
-import { GeoCta, GeoEngines, GeoFaq, GeoHeroActions, GeoMaj, GeoMidCta, GeoOfferCard, faqSchema } from '@/components/geo/en/GeoBlocks';
+import { GeoCta, GeoEngines, GeoFaq, GeoFiche, GeoHeroActions, GeoMaj, GeoMidCta, GeoOfferCard, faqSchema } from '@/components/geo/en/GeoBlocks';
 import { GEO_ENGINES, auditsGeo, euros, faqAudit } from '@/content/en/geo';
+import { enHref } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
 import css from '@/styles/pages/geo';
@@ -160,6 +161,7 @@ export default function GeoAuditPage() {
                 </span>
               </li>
             </ul>
+            <GeoFiche ailleurs />
           </div>
         </section>
 
@@ -290,6 +292,103 @@ export default function GeoAuditPage() {
           href="/en/geo-support/"
           label="See GEO support"
         />
+
+        {/* ============ WORKED EXAMPLE ============ */}
+        {/* Version anglaise du bloc « Exemple chiffré » de /audit-geo/ (07/12/2026) : chiffres de l'étude de cas CDP69. */}
+        <section className="geo-section geo-section--soft" id="exemple" aria-labelledby="geo-example-title">
+          <div className="container">
+            <header className="geo-head">
+              <span className="geo-head__eyebrow">Worked example</span>
+              <h2 className="geo-head__title" id="geo-example-title">
+                From the starting measurement to the first results: the CDP69 case
+              </h2>
+              <p className="geo-head__intro">
+                The first measurement of an audit gives you your starting point, question by question. A real example,
+                published with the client’s consent.
+              </p>
+            </header>
+            <article className="geo-case" aria-labelledby="exemple-cdp69-title">
+              <div className="geo-case__top">
+                <div>
+                  <span className="geo-card__tag">Coaches · Lyon</span>
+                  <h3 className="geo-case__title" id="exemple-cdp69-title">
+                    <Link href={enHref('/realisations/les-cars-du-plateau/')}>CDP69 (Les Cars du Plateau)</Link>
+                  </h3>
+                </div>
+                <p className="geo-case__since">Tracked since November&nbsp;16, 2026</p>
+              </div>
+              <p className="geo-result__figure">From 12.5% to 33% of answers</p>
+              <p className="geo-result__lead">
+                Share of answers from ChatGPT, Gemini, Perplexity and Claude that name CDP69 or cite cdp69.com, on
+                4&nbsp;questions asked 3&nbsp;times to each AI: 6&nbsp;answers out of 48 on November&nbsp;16, 2026, 16 out of 48 on
+                November&nbsp;30.
+              </p>
+              <div className="geo-table-wrap">
+                <table className="geo-table">
+                  <caption className="sr-only">
+                    CDP69: answers that name it or cite its website, out of 12 per question, on November 16 and 30, 2026
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Question tracked</th>
+                      <th scope="col">Start, Nov. 16</th>
+                      <th scope="col">Nov. 30</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Coach hire with driver in Lyon</th>
+                      <td className="geo-case__n">0 out of 12</td>
+                      <td className="geo-case__n">4 out of 12</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">School transport and educational trips in Lyon</th>
+                      <td className="geo-case__n">1 out of 12</td>
+                      <td className="geo-case__n">6 out of 12</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Coach hire for a corporate retreat</th>
+                      <td className="geo-case__n">5 out of 12</td>
+                      <td className="geo-case__n">6 out of 12</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Price to hire a 50-seat bus</th>
+                      <td className="geo-case__n">0 out of 12</td>
+                      <td className="geo-case__n">0 out of 12</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div className="geo-case__grid">
+                <div>
+                  <h4 className="geo-case__h">What Kameo did</h4>
+                  <ul className="geo-result__list">
+                    <li>
+                      An article on school transport and educational trips in Lyon, the weakest question at the start,
+                      published on November&nbsp;20.
+                    </li>
+                    <li>Redesign of the WordPress website, management of its Google listing and technical maintenance.</li>
+                    <li>GEO support and regular measurements since November&nbsp;16, 2026.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="geo-case__h">Limits</h4>
+                  <ul className="geo-result__list">
+                    <li>
+                      Only two weeks of tracking, and several actions carried out at the same time: the increase can’t be
+                      attributed to any single one.
+                    </li>
+                    <li>One question is still at zero. No result is guaranteed: AI tools choose their own sources.</li>
+                  </ul>
+                </div>
+              </div>
+              <p className="geo-result__src">
+                Measurements from Kameo’s GEO tracking tool on November 16 and 30, 2026. Published with CDP69’s consent.
+                AI-by-AI details in the <Link href="/en/geo-agency/#cas-cdp69">full case study</Link>.
+              </p>
+            </article>
+          </div>
+        </section>
 
         {/* ============ FREE OR PAID ============ */}
         <section className="geo-section" aria-labelledby="geo-free-title">

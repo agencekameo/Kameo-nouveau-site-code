@@ -6,6 +6,7 @@ import {
   GeoCta,
   GeoEngines,
   GeoFaq,
+  GeoFiche,
   GeoHeroActions,
   GeoMaj,
   GeoMidCta,
@@ -554,6 +555,7 @@ export default function AccompagnementGeoPage() {
                     </li>
                   ))}
                 </ul>
+                <GeoFiche ailleurs />
               </div>
             </section>
           </>

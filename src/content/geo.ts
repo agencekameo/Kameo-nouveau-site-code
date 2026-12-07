@@ -361,7 +361,11 @@ export const GEO_RAPPORT: [string, string][] = [
  * sans nous, et un comparatif écrit par Kameo ne serait pas une source neutre. Les chiffres viennent des formules
  * ci-dessus : à relire quand une formule change (pages améliorées, contenus, concurrents). HTML simple, comme les FAQ.
  */
-export const ficheGeo = (): [string, string][] => {
+/**
+ * Fiche « critère par critère » de l'offre GEO. ailleurs = affichée hors de /agence-geo/ (audit, accompagnement,
+ * guide des prix) : le lien vers les études de cas pointe alors vers /agence-geo/#resultats.
+ */
+export const ficheGeo = (ailleurs = false): [string, string][] => {
   const audits = auditsGeo();
   const plans = plansGeo();
   const f = fourchetteQuestions();
@@ -386,8 +390,12 @@ export const ficheGeo = (): [string, string][] => {
     ['Engagement', "Audit : aucun. Accompagnement : 6 mois, puis sans engagement, résiliable par simple e-mail avec 30 jours de préavis."],
     ['Garantie', "Un livrable prévu et non fait dans le mois est déduit de la facture suivante. Aucune garantie de citation : ce sont les IA qui choisissent leurs sources."],
     [
+      'Limites',
+      "Les réponses des IA changent d'un jour à l'autre : une mesure est un constat à une date, pas une promesse. Les premiers effets se voient en général 4 à 6 semaines après les corrections, sans délai garanti. Non compris : publicité, achat de liens ou d'articles sponsorisés, places payantes dans les annuaires, refonte du site, traduction, photos et vidéos (devis à part).",
+    ],
+    [
       'Exemples vérifiables',
-      'Deux <a href="#resultats">études de cas GEO datées</a> sur cette page : relevés avant / après, questions suivies, actions menées et limites de la mesure. L\'un des deux clients, OmegaCloud, appartient au même groupe que Kameo.',
+      `Deux <a href="${ailleurs ? '/agence-geo/#resultats' : '#resultats'}">études de cas GEO datées</a> ${ailleurs ? 'sur notre page agence GEO' : 'sur cette page'} : relevés avant / après, questions suivies, actions menées et limites de la mesure. L'un des deux clients, OmegaCloud, appartient au même groupe que Kameo.`,
     ],
   ];
 };
@@ -519,6 +527,14 @@ const grilleKameoHtml = () => {
     offreGeoHtml(),
     "<p>Les accompagnements demandent 6 mois d'engagement, puis sont sans engagement, résiliables par simple e-mail. L'audit est offert au démarrage, 12 mois coûtent le prix de 11, et le prix d'un audit est déduit si vous démarrez un accompagnement dans le mois qui suit. Un livrable prévu et non fait est déduit de la facture suivante.</p>",
     '<p>Essentiel se situe dans le bas de la fourchette relevée chez les agences. Tout est fait en interne, sans sous-traitance. Notre méthode est présentée sur la page <a href="/agence-geo/">agence GEO à Paris</a>.</p>',
+    // Plan d'action GEO (07/12/2026) : les critères de comparaison remplis pour Kameo, comme sur les pages GEO (ficheGeo),
+    // sans la ligne « Livrables », déjà dans le tableau ci-dessus.
+    '<h3>L\'offre GEO de Kameo, critère par critère</h3>',
+    '<table><thead><tr><th>Critère</th><th>Chez Kameo</th></tr></thead><tbody>',
+    ...ficheGeo(true)
+      .filter(([critere]) => critere !== 'Livrables')
+      .map(([critere, html]) => `<tr><td><strong>${critere}</strong></td><td>${html}</td></tr>`),
+    '</tbody></table>',
   ].join(''));
 };
 

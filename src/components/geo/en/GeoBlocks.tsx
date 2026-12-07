@@ -4,6 +4,7 @@ import {
   GEO_PROMO,
   grilleDecembreActive,
   euros,
+  ficheGeo,
   noteEngagementGeo,
   plansGeo,
   prixApresOffre,
@@ -165,6 +166,33 @@ export function GeoTerms() {
   );
 }
 
+
+/** Kameo’s GEO offer, criterion by criterion (ficheGeo): on /en/geo-agency/, /en/geo-audit/ and /en/geo-support/. */
+export function GeoFiche({ ailleurs = false }: { ailleurs?: boolean }) {
+  if (!grilleDecembreActive()) return null;
+  return (
+    <div className="geo-fiche" id="criteres">
+      <h3 className="geo-fiche__title">Kameo’s GEO offer, criterion by criterion</h3>
+      <p className="geo-fiche__intro">The criteria that let you compare two GEO agencies like for like, with our answers.</p>
+      <div className="geo-table-wrap">
+        <table className="geo-table geo-table--fiche">
+          <caption className="sr-only">
+            Kameo’s GEO offer: platforms tracked, measurement frequency, deliverables, prices, commitment, guarantee,
+            limits and verifiable examples
+          </caption>
+          <tbody>
+            {ficheGeo(ailleurs).map(([critere, html]) => (
+              <tr key={critere}>
+                <th scope="row">{critere}</th>
+                <td dangerouslySetInnerHTML={{ __html: html }} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
 /** Call-to-action banner in the middle of the page. */
 export function GeoMidCta({ title, text, href, label }: { title: string; text: string; href: string; label: string }) {
   const external = /^https?:/.test(href);

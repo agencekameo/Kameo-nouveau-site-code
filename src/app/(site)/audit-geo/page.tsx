@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import Icon from '@/components/Icon';
 import JsonLd from '@/components/JsonLd';
-import { GeoCta, GeoEngines, GeoFaq, GeoHeroActions, GeoMaj, GeoMidCta, GeoOfferCard, faqSchema } from '@/components/geo/GeoBlocks';
+import { GeoCta, GeoEngines, GeoFaq, GeoFiche, GeoHeroActions, GeoMaj, GeoMidCta, GeoOfferCard, faqSchema } from '@/components/geo/GeoBlocks';
 import { GEO_ENGINES, auditsGeo, euros, faqAudit } from '@/content/geo';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
@@ -159,6 +159,7 @@ export default function AuditGeoPage() {
                 </span>
               </li>
             </ul>
+            <GeoFiche ailleurs />
           </div>
         </section>
 
@@ -288,6 +289,105 @@ export default function AuditGeoPage() {
           href="/accompagnement-geo/"
           label="Voir l’accompagnement"
         />
+
+        {/* ============ EXEMPLE CHIFFRÉ ============ */}
+        {/* Plan d'action GEO (07/12/2026) : un cas réel, chiffré et daté, sur la page audit. Chiffres de l'étude de cas
+            CDP69 de /agence-geo/ (relevés de l'outil de suivi, publiés avec l'accord de CDP69). CDP69 a démarré par un
+            accompagnement : le relevé de départ est présenté comme celui qu'établit un audit, sans dire qu'il a acheté un audit. */}
+        <section className="geo-section geo-section--soft" id="exemple" aria-labelledby="geo-example-title">
+          <div className="container">
+            <header className="geo-head">
+              <span className="geo-head__eyebrow">Exemple chiffré</span>
+              <h2 className="geo-head__title" id="geo-example-title">
+                Du relevé de départ aux premiers résultats&nbsp;: le cas CDP69
+              </h2>
+              <p className="geo-head__intro">
+                Le premier relevé d’un audit donne votre point de départ, question par question. Exemple réel, publié
+                avec l’accord du client.
+              </p>
+            </header>
+            <article className="geo-case" aria-labelledby="exemple-cdp69-title">
+              <div className="geo-case__top">
+                <div>
+                  <span className="geo-card__tag">Autocars · Lyon</span>
+                  <h3 className="geo-case__title" id="exemple-cdp69-title">
+                    <Link href="/realisations/les-cars-du-plateau/">CDP69 (Les Cars du Plateau)</Link>
+                  </h3>
+                </div>
+                <p className="geo-case__since">Suivi depuis le 16&nbsp;novembre 2026</p>
+              </div>
+              <p className="geo-result__figure">De 12,5&nbsp;% à 33&nbsp;% des réponses</p>
+              <p className="geo-result__lead">
+                Part des réponses de ChatGPT, Gemini, Perplexity et Claude qui nomment CDP69 ou citent cdp69.com, sur
+                4&nbsp;questions posées 3&nbsp;fois à chaque IA&nbsp;: 6&nbsp;réponses sur 48 le 16&nbsp;novembre 2026, 16 sur 48
+                le 30&nbsp;novembre.
+              </p>
+              <div className="geo-table-wrap">
+                <table className="geo-table">
+                  <caption className="sr-only">
+                    CDP69&nbsp;: réponses qui le nomment ou citent son site, sur 12 par question, le 16 et le 30&nbsp;novembre 2026
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Question suivie</th>
+                      <th scope="col">Départ, 16 nov.</th>
+                      <th scope="col">30 nov.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Location d’autocar avec chauffeur à Lyon</th>
+                      <td className="geo-case__n">0 sur 12</td>
+                      <td className="geo-case__n">4 sur 12</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Transport scolaire et sortie pédagogique à Lyon</th>
+                      <td className="geo-case__n">1 sur 12</td>
+                      <td className="geo-case__n">6 sur 12</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Location d’autocar pour un séminaire d’entreprise</th>
+                      <td className="geo-case__n">5 sur 12</td>
+                      <td className="geo-case__n">6 sur 12</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Tarif de location d’un bus de 50 places</th>
+                      <td className="geo-case__n">0 sur 12</td>
+                      <td className="geo-case__n">0 sur 12</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div className="geo-case__grid">
+                <div>
+                  <h4 className="geo-case__h">Ce que Kameo a fait</h4>
+                  <ul className="geo-result__list">
+                    <li>
+                      Un article sur le transport scolaire et les sorties pédagogiques à Lyon, la question la plus faible
+                      au départ, publié le 20&nbsp;novembre.
+                    </li>
+                    <li>Refonte du site WordPress, gestion de sa fiche Google et maintenance technique du site.</li>
+                    <li>Accompagnement GEO et relevés réguliers depuis le 16&nbsp;novembre 2026.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="geo-case__h">Limites</h4>
+                  <ul className="geo-result__list">
+                    <li>
+                      Deux semaines de suivi seulement, et plusieurs actions menées en même temps&nbsp;: la hausse ne
+                      s’attribue pas à une seule.
+                    </li>
+                    <li>Une question reste à zéro. Aucun résultat n’est garanti&nbsp;: ce sont les IA qui choisissent leurs sources.</li>
+                  </ul>
+                </div>
+              </div>
+              <p className="geo-result__src">
+                Relevés de l’outil de suivi GEO de Kameo des 16 et 30&nbsp;novembre 2026. Publié avec l’accord de CDP69.
+                Détail des réponses IA par IA dans l’<Link href="/agence-geo/#cas-cdp69">étude de cas complète</Link>.
+              </p>
+            </article>
+          </div>
+        </section>
 
         {/* ============ GRATUIT OU PAYANT ============ */}
         <section className="geo-section" aria-labelledby="geo-free-title">

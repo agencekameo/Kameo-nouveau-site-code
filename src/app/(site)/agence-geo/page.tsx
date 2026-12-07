@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Breadcrumb from '@/components/Breadcrumb';
 import JsonLd from '@/components/JsonLd';
-import { GeoCta, GeoEngines, GeoFaq, GeoHeroActions, GeoMaj, GeoMidCta, GeoPromoBanner, GeoTerms, faqSchema, fr } from '@/components/geo/GeoBlocks';
+import { GeoCta, GeoEngines, GeoFaq, GeoFiche, GeoHeroActions, GeoMaj, GeoMidCta, GeoPromoBanner, GeoTerms, faqSchema } from '@/components/geo/GeoBlocks';
 import {
   GEO_ENGINES,
   GEO_PRIX_DEPUIS,
@@ -12,7 +12,6 @@ import {
   auditsGeo,
   euros,
   faqAgence,
-  ficheGeo,
   fourchetteQuestions,
   grilleDecembreActive,
   nombre,
@@ -66,7 +65,8 @@ export default function AgenceGeoPage() {
               <span className="page-hero__title-muted">que ChatGPT, Gemini et les IA recommandent</span>
             </h1>
             <p className="page-hero__text">
-              Agence GEO à Paris, Kameo mesure ce que ChatGPT, Gemini, Perplexity et Claude disent de votre entreprise,
+              Kameo, agence GEO et de référencement IA à Paris, mesure ce que ChatGPT, Gemini, Perplexity et Claude disent
+              de votre entreprise,
               corrige ce qui les empêche de vous citer et installe votre marque parmi celles qu’ils recommandent. Audit
               dès {AUDIT_MIN}&nbsp;HT, accompagnement dès {PLAN_MIN}&nbsp;HT par mois, en visio partout en France. Vos
               futurs clients ne posent plus seulement leurs questions à Google&nbsp;: ils demandent à ces IA quel
@@ -761,32 +761,7 @@ export default function AgenceGeoPage() {
               </Link>
             </div>
             <GeoTerms />
-            {/* Plan d'action GEO (02/12/2026) : les critères avec lesquels les IA comparent les agences GEO, remplis pour
-                Kameo depuis src/content/geo.ts (ficheGeo). Grille en vigueur seulement. */}
-            {dec && (
-              <div className="geo-fiche" id="criteres">
-                <h3 className="geo-fiche__title">L’offre GEO de Kameo, critère par critère</h3>
-                <p className="geo-fiche__intro">
-                  Les critères qui permettent de comparer deux agences GEO à l’identique, avec nos réponses.
-                </p>
-                <div className="geo-table-wrap">
-                  <table className="geo-table geo-table--fiche">
-                    <caption className="sr-only">
-                      Offre GEO de Kameo&nbsp;: plateformes suivies, fréquence des mesures, livrables, prix, engagement,
-                      garantie et exemples vérifiables
-                    </caption>
-                    <tbody>
-                      {ficheGeo().map(([critere, html]) => (
-                        <tr key={critere}>
-                          <th scope="row">{critere}</th>
-                          <td dangerouslySetInnerHTML={{ __html: fr(html) }} />
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
+            <GeoFiche />
           </div>
         </section>
 

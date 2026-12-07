@@ -180,7 +180,8 @@ export const GEO_RAPPORT: [string, string][] = [
 ];
 
 /** “Kameo’s GEO offer, criterion by criterion” (/en/geo-agency/#criteres). Figures come from the offers above. */
-export const ficheGeo = (): [string, string][] => {
+/** Criterion-by-criterion sheet. ailleurs = shown outside /en/geo-agency/: the case-study link then points there. */
+export const ficheGeo = (ailleurs = false): [string, string][] => {
   const audits = auditsGeo();
   const plans = plansGeo();
   const f = fourchetteQuestions();
@@ -205,8 +206,12 @@ export const ficheGeo = (): [string, string][] => {
     ['Commitment', 'Audit: none. Monthly plan: 6 months, then no commitment, cancel by simple email with 30 days’ notice.'],
     ['Guarantee', 'Any deliverable planned but not done within the month is deducted from the next invoice. No guarantee of citation: AI tools choose their own sources.'],
     [
+      'Limits',
+      'AI answers change from one day to the next: a measurement is a snapshot at a given date, not a promise. The first effects usually show 4 to 6 weeks after the fixes, with no guaranteed timeline. Not included: advertising, buying links or sponsored articles, paid placements in directories, website redesign, translation, photos and videos (quoted separately).',
+    ],
+    [
       'Verifiable examples',
-      'Two <a href="#resultats">dated GEO case studies</a> on this page: before/after measurements, questions tracked, actions taken and limits of the measurement. One of the two clients, OmegaCloud, belongs to the same group as Kameo.',
+      `Two <a href="${ailleurs ? '/en/geo-agency/#resultats' : '#resultats'}">dated GEO case studies</a> ${ailleurs ? 'on our GEO agency page' : 'on this page'}: before/after measurements, questions tracked, actions taken and limits of the measurement. One of the two clients, OmegaCloud, belongs to the same group as Kameo.`,
     ],
   ];
 };
