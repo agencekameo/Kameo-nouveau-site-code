@@ -65,7 +65,7 @@ format: html
 <td>Entreprise avec besoins avancés</td>
 </tr>
 </table>
-<p>Chez Agence Kameo, un <b>site vitrine professionnel pour PME</b> démarre à 1 999 € HT et inclut : audit stratégique, maquette Figma sur mesure, copywriting complet, développement responsive, optimisation SEO on-page et formation à la prise en main.</p>
+<p>Chez Agence Kameo, un <a href="/creation-site-wordpress/"><b>site vitrine professionnel pour PME</b></a> démarre à 1 999 € HT et inclut : audit stratégique, maquette Figma sur mesure, copywriting complet, développement responsive, optimisation SEO on-page et formation à la prise en main.</p>
 <h3>Et la maintenance ?</h3>
 <p>Un site laissé à l&#8217;abandon devient rapidement obsolète, lent et vulnérable. Trois formules de maintenance sont proposées pour couvrir tous les besoins :</p>
 <ul>

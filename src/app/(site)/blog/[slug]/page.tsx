@@ -11,7 +11,7 @@ import BookingFab from '@/components/blog/BookingFab';
 import { barometreGeo, barometreSchema } from '@/content/barometre-geo';
 import { dateArticleGeo, reperesGeo } from '@/content/geo';
 import { frDate, getAllPosts, getPost, type Post } from '@/lib/blog';
-import { blogPosting, faqFromHtml, themeSchemas, websiteGraph, type Crumb } from '@/lib/schema';
+import { BENJAMIN_ID, blogPosting, faqFromHtml, themeSchemas, websiteGraph, type Crumb } from '@/lib/schema';
 import { pageMetadata } from '@/lib/seo';
 import { CONTACT, SOCIAL, abs } from '@/lib/site';
 import { buildToc } from '@/lib/toc';
@@ -105,6 +105,30 @@ function withoutBreadcrumbs(o: Record<string, unknown>): Record<string, unknown>
   return [Array.isArray(g) ? { ...o, '@graph': g.filter((n) => !isCrumbs(n)) } : o];
 }
 
+const ARTICLE_TYPES = ['BlogPosting', 'Article', 'NewsArticle', 'TechArticle'];
+
+/**
+ * Auteur des articles de l'outil signés du fondateur : l'outil déclare l'organisation « Kameo », alors que la
+ * page affiche « Benjamin Dayan ». Les données structurées le nomment donc lui aussi, par le même @id que les
+ * articles du dépôt (nœud Person #benjamin, déjà présent dans la page). Audit SEO du 08/12/2026 : 24 articles
+ * de l'outil sur 49 déclaraient Kameo comme auteur.
+ */
+function withFounderAuthor(o: Record<string, unknown>): Record<string, unknown> {
+  const fix = (n: unknown): unknown => {
+    if (!n || typeof n !== 'object' || Array.isArray(n)) return n;
+    const node = n as Record<string, unknown>;
+    const t = node['@type'];
+    const isArticle = (Array.isArray(t) ? t : [t]).some((v) => typeof v === 'string' && ARTICLE_TYPES.includes(v));
+    const g = node['@graph'];
+    return {
+      ...node,
+      ...(isArticle ? { author: { '@id': BENJAMIN_ID } } : {}),
+      ...(Array.isArray(g) ? { '@graph': g.map(fix) } : {}),
+    };
+  };
+  return fix(o) as Record<string, unknown>;
+}
+
 export default async function ArticlePage({ params }: Props) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
@@ -147,7 +171,7 @@ export default async function ArticlePage({ params }: Props) {
   // entités du site (fondateur, organisation, page) et, s'il en manque, par celles du site. Fil d'Ariane :
   // toujours celui du site, identique à celui affiché (« Accueil », adresses avec barre finale) et lié à la
   // page par son @id ; celui de l'outil est écarté (deux fils dont un vide pour Google, 03/11/2026).
-  const remoteLd = (remote?.jsonLd ?? []).flatMap(withoutBreadcrumbs);
+  const remoteLd = (remote?.jsonLd ?? []).flatMap(withoutBreadcrumbs).map((o) => (byFounder ? withFounderAuthor(o) : o));
   const types = ldTypes(remoteLd);
   const hasArticle = ['BlogPosting', 'Article', 'NewsArticle', 'TechArticle'].some((t) => types.has(t));
   const faq = remote && types.has('FAQPage') ? null : faqFromHtml(corps, post.path);

@@ -6,7 +6,8 @@ import { faqSchema } from '@/components/geo/en/GeoBlocks';
 import type { FaqItem } from '@/content/en/geo';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
-import { PROFILES, SOCIAL, avisNoteSchema } from '@/lib/site';
+import { REALISATIONS, REALISATIONS_WORDPRESS } from '@/content/en/realisations';
+import { CHIFFRES_AU, COMPANY, PROFILES, PROOF, SOCIAL, avisNoteSchema } from '@/lib/site';
 
 /* Version anglaise de /notre-agence/ (src/app/(site)/notre-agence/page.tsx). */
 
@@ -93,6 +94,123 @@ const KAMEO: [string, string, string][] = [
   ['bullseye', '512', 'Affordable, transparent pricing'],
 ];
 
+/* English version of « Kameo en bref » on /notre-agence/ (SEO audit of 08/12/2026): verifiable facts only, read
+   from the code (COMPANY, PROOF as of CHIFFRES_AU, portfolio). No RCS or SIRET until SIRENE shows the Paris office. */
+const SIREN = COMPANY.siren.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
+const PASTILLE = { padding: '14px 16px' } as const;
+/* Dates in @/lib/site are French strings ("30 novembre 2026"): rendered as "November 30, 2026". */
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+function enDate(fr: string): string {
+  const [d, m, y] = fr.trim().split(/\s+/);
+  const i = MOIS.indexOf((m ?? '').toLowerCase());
+  if (i < 0) return fr;
+  return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(Number(y), i, parseInt(d, 10))),
+  );
+}
+
+function Pastille({ label, span, children }: { label: string; span: number; children: React.ReactNode }) {
+  return (
+    <div className="proj-meta__item" style={{ ...PASTILLE, '--span': span } as React.CSSProperties}>
+      <dt className="proj-meta__label">{label}</dt>
+      <dd className="proj-meta__value">{children}</dd>
+    </div>
+  );
+}
+
+function KameoAtAGlance() {
+  return (
+    <section className="proj-brief" aria-labelledby="kameo-at-a-glance" style={{ paddingBottom: 'clamp(40px, 6vw, 72px)' }}>
+      <div className="container">
+        <h2 className="proj-brief__title" id="kameo-at-a-glance">
+          Kameo at a glance
+        </h2>
+        <dl className="proj-meta">
+          <Pastille label="Company" span={6}>
+            {COMPANY.legalName}, {COMPANY.legalForm} (French simplified joint-stock company) · SIREN {SIREN}
+          </Pastille>
+          <Pastille label="Founded" span={6}>
+            October 11, 2023, by Benjamin Dayan
+          </Pastille>
+          <Pastille label="Management" span={6}>
+            <Link href="/en/benjamin-dayan/" style={TEXT_LINK}>
+              Benjamin Dayan
+            </Link>
+            , president, and Louison Boutet, managing director. They are also your two project managers.
+          </Pastille>
+          <Pastille label="Team" span={6}>
+            {COMPANY.teamSize} people, working remotely. Everything is done in-house, with no subcontracting.
+          </Pastille>
+          <Pastille label="Registered office" span={6}>
+            6 rue des Pâtures, 75016 Paris. Meetings by video call, anywhere in France.
+          </Pastille>
+          <Pastille label="First contact" span={6}>
+            Free 30-minute discovery call by video, then a detailed quote within 24 hours.
+          </Pastille>
+          <Pastille label="Portfolio" span={6}>
+            <Link href="/en/portfolio/" style={TEXT_LINK}>
+              {REALISATIONS.length} projects in the portfolio
+            </Link>
+            , including{' '}
+            <Link href="/en/portfolio/wordpress/" style={TEXT_LINK}>
+              {REALISATIONS_WORDPRESS.length} WordPress websites
+            </Link>
+            . More than {PROOF.projetsTotal} businesses supported.
+          </Pastille>
+          <Pastille label="Client reviews" span={6}>
+            <a href={SOCIAL.trustpilot} target="_blank" rel="noopener" style={TEXT_LINK}>
+              {PROOF.avisNote.replace(',', '.')}/5 on Trustpilot
+            </a>
+            , {PROOF.avisNombre} reviews (as of {enDate(CHIFFRES_AU)}).
+          </Pastille>
+          <Pastille label="Services" span={12}>
+            <Link href="/en/geo-agency/" style={TEXT_LINK}>
+              GEO
+            </Link>{' '}
+            (
+            <Link href="/en/geo-audit/" style={TEXT_LINK}>
+              audit
+            </Link>{' '}
+            and{' '}
+            <Link href="/en/geo-support/" style={TEXT_LINK}>
+              ongoing support
+            </Link>
+            ), WordPress websites (
+            <Link href="/en/wordpress-website-design/" style={TEXT_LINK}>
+              design
+            </Link>
+            ,{' '}
+            <Link href="/en/wordpress-redesign/" style={TEXT_LINK}>
+              redesign
+            </Link>
+            ,{' '}
+            <Link href="/en/wordpress-maintenance/" style={TEXT_LINK}>
+              maintenance
+            </Link>
+            ),{' '}
+            <Link href="/en/ecommerce-website-design/" style={TEXT_LINK}>
+              e-commerce
+            </Link>
+            ,{' '}
+            <Link href="/en/custom-development/" style={TEXT_LINK}>
+              custom development
+            </Link>
+            ,{' '}
+            <Link href="/en/branding/" style={TEXT_LINK}>
+              branding
+            </Link>{' '}
+            and{' '}
+            <Link href="/en/motion-design/" style={TEXT_LINK}>
+              motion design
+            </Link>
+            .
+          </Pastille>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 export default function AboutPage() {
   return (
     <>
@@ -107,8 +225,8 @@ export default function AboutPage() {
               About Kameo <span className="page-hero__bracket page-hero__bracket--bl" aria-hidden="true" />
             </span>
             <h1 className="page-hero__title">
-              Meet the agency <br />
-              <span className="page-hero__title-muted">behind your success</span>
+              Kameo, GEO and web agency <br />
+              <span className="page-hero__title-muted">founded in 2023 by Benjamin Dayan</span>
             </h1>
             <p className="page-hero__text">
               Kameo is a GEO and web agency in Paris, founded in 2023: a small agency where every team member brings
@@ -168,6 +286,8 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        {/* ============ KAMEO AT A GLANCE ============ */}
+        <KameoAtAGlance />
         {/* ============ LOGOS CLIENTS ============ */}
         <section className="logos" aria-label="They trust us">
           <p className="logos__eyebrow">They trust us</p>

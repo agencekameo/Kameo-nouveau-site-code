@@ -53,7 +53,7 @@ format: html
 <h3>Étape 4 : la gestion des avis</h3>
 <p>Sollicitez systématiquement vos clients satisfaits et <b>répondez à 100% des avis</b>, positifs comme négatifs. C&#8217;est un critère de classement direct.</p>
 <h3>Étape 5 : le lien avec votre site web</h3>
-<p>Une fiche Google My Business performante doit renvoyer vers un site web professionnel, rapide et optimisé pour la conversion. Sans cela, vous captez du trafic mais vous perdez la vente. C&#8217;est précisément le rôle d&#8217;un <a href="/" rel="dofollow">site vitrine sur mesure conçu par Agence Kameo</a>, pensé pour transformer chaque clic en client.</p>
+<p>Une fiche Google My Business performante doit renvoyer vers un site web professionnel, rapide et optimisé pour la conversion. Sans cela, vous captez du trafic mais vous perdez la vente. C&#8217;est précisément le rôle d&#8217;un <a href="/creation-site-wordpress/">site vitrine sur mesure conçu par Agence Kameo</a>, pensé pour transformer chaque clic en client.</p>
 <h2>Fiche Google My Business et site web : le duo gagnant</h2>
 <p>Une fiche Google Business Profile seule ne suffit pas. Elle attire l&#8217;attention, mais c&#8217;est votre site qui convertit. Sans site web professionnel derrière, vous laissez votre prospect sur sa faim et il ira comparer chez le concurrent.</p>
 <h3>Pourquoi coupler fiche GMB et site sur mesure ?</h3>

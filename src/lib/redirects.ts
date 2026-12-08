@@ -66,7 +66,8 @@ export const THEME_REDIRECTS: Record<string, string> = {
   '/blog/comment-ameliorer-referencement-naturel-google': '/agence-wordpress-paris/',
   '/realisations/tony-moga': '/realisations/',
   '/blog/comment-auditer-seo-site-wordpress': '/agence-wordpress-paris/',
-  '/blog/creer-compte-google-my-business-entreprise-2026': '/agence-wordpress-paris/',
+  // Cible corrigée le 08/12/2026 (audit SEO) : l'article sur la fiche Google, pas la page Agence WordPress Paris.
+  '/blog/creer-compte-google-my-business-entreprise-2026': '/blog/fiche-google-my-business-pourquoi-en-creer-une/',
   '/realisations/meat-butcher': '/realisations/',
   '/realisations/gold-standing': '/realisations/',
   '/realisations/cabinet-esnault': '/realisations/',
@@ -102,7 +103,8 @@ export const BLOG_PRUNING: Record<string, string> = {
   '/blog/site-web-sur-mesure-pme-se-demarquer': '/creation-site-wordpress/',
   '/blog/site-internet-professionnel-credibilite-pme': '/creation-site-wordpress/',
   '/blog/site-sur-mesure-therapeute': '/creation-site-wordpress/',
-  '/blog/creer-site-internet-cabinet-avocats': '/creation-site-wordpress/',
+  // Cible corrigée le 08/12/2026 (audit SEO) : l'article avocat publié le 28/10/2026 traite le même sujet.
+  '/blog/creer-site-internet-cabinet-avocats': A + 'comment-faire-un-site-pour-avocat/',
   '/blog/creer-site-internet-artisan': '/creation-site-wordpress/',
   '/blog/reussir-refonte-site-wordpress': '/refonte-wordpress/',
   '/blog/refonte-site-wordpress-expert': '/refonte-wordpress/',
@@ -111,7 +113,8 @@ export const BLOG_PRUNING: Record<string, string> = {
   // cette adresse 89 fois sur « tarif maintenance wordpress » avant la refonte (Bing Webmaster Tools).
   '/blog/tarifs-maintenance-wordpress-2026': A + 'tarif-maintenance-wordpress/',
   '/blog/comment-choisir-agence-maintenance-wordpress': '/maintenance-wordpress/',
-  '/blog/activer-mode-maintenance-wordpress': '/maintenance-wordpress/',
+  // Cible corrigée le 08/12/2026 (audit SEO) : l'article actuel sur le mode maintenance, pas la page service.
+  '/blog/activer-mode-maintenance-wordpress': A + 'comment-activer-le-mode-maintenance-wordpress/',
 
   // — Cannibalisation entre articles : on garde le mieux placé de chaque grappe —
   // Pré-audit SEO

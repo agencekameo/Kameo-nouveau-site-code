@@ -26,7 +26,7 @@ import { ADDRESS, COMPANY, CONTACT, HOURS, PROFILES, SITE_URL, SOCIAL, abs } fro
 
 const HOME = SITE_URL + '/';
 const ORG_ID = HOME + '#organization';
-const BENJAMIN_ID = HOME + '#benjamin';
+export const BENJAMIN_ID = HOME + '#benjamin';
 const LOUISON_ID = HOME + '#louison';
 const LOGO = abs('/images/hero.webp');
 const OG_IMG = abs('/images/og-image.jpg');

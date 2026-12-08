@@ -6,7 +6,8 @@ import { faqSchema } from '@/components/geo/GeoBlocks';
 import type { FaqItem } from '@/content/geo';
 import { pageMetadata } from '@/lib/seo';
 import { themeSchemas, websiteGraph } from '@/lib/schema';
-import { PROFILES, SOCIAL } from '@/lib/site';
+import { REALISATIONS, REALISATIONS_WORDPRESS } from '@/content/realisations';
+import { CHIFFRES_AU, COMPANY, PROFILES, PROOF, SOCIAL } from '@/lib/site';
 
 const PATH = '/notre-agence/';
 
@@ -42,6 +43,115 @@ const TEXT_LINK = {
 /* Ce que fait chaque membre dans un projet, déduit uniquement de son intitulé de poste. */
 const MEMBER_TASK = { fontSize: '13px', lineHeight: 1.45, color: 'var(--c-muted)' } as const;
 
+/* « Kameo en bref » (audit SEO du 08/12/2026 : page jugée « générique, rien de vérifiable »). Uniquement des faits
+   vérifiables, lus dans le code : identité (COMPANY), avis (PROOF, relevé du CHIFFRES_AU), portfolio (realisations.ts).
+   Pas de RCS ni de SIRET : le répertoire SIRENE n'affiche pas encore le siège de Paris (voir ADDRESS dans site.ts).
+   Mêmes pastilles que « Le projet en bref » des études de cas. À reporter sur /en/about/. */
+const SIREN = COMPANY.siren.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
+const PASTILLE = { padding: '14px 16px' } as const;
+
+function Pastille({ label, span, children }: { label: string; span: number; children: React.ReactNode }) {
+  return (
+    <div className="proj-meta__item" style={{ ...PASTILLE, '--span': span } as React.CSSProperties}>
+      <dt className="proj-meta__label">{label}</dt>
+      <dd className="proj-meta__value">{children}</dd>
+    </div>
+  );
+}
+
+function KameoEnBref() {
+  return (
+    <section className="proj-brief" aria-labelledby="kameo-en-bref" style={{ paddingBottom: 'clamp(40px, 6vw, 72px)' }}>
+      <div className="container">
+        <h2 className="proj-brief__title" id="kameo-en-bref">
+          Kameo en bref
+        </h2>
+        <dl className="proj-meta">
+          <Pastille label="Société" span={6}>
+            {COMPANY.legalName}, {COMPANY.legalForm} · SIREN {SIREN}
+          </Pastille>
+          <Pastille label="Création" span={6}>
+            11 octobre 2023, par Benjamin Dayan
+          </Pastille>
+          <Pastille label="Direction" span={6}>
+            <Link href="/benjamin-dayan/" style={TEXT_LINK}>
+              Benjamin Dayan
+            </Link>
+            , président, et Louison Boutet, directeur général. Ce sont aussi vos deux chefs de projet.
+          </Pastille>
+          <Pastille label="Équipe" span={6}>
+            {COMPANY.teamSize} personnes, qui travaillent à distance. Tout est fait en interne, sans sous-traitance.
+          </Pastille>
+          <Pastille label="Siège social" span={6}>
+            6 rue des Pâtures, 75016 Paris. Rendez-vous en visio, partout en France.
+          </Pastille>
+          <Pastille label="Premier contact" span={6}>
+            Brief découverte gratuit de 30 minutes en visio, puis devis détaillé sous 24 h.
+          </Pastille>
+          <Pastille label="Réalisations" span={6}>
+            <Link href="/realisations/" style={TEXT_LINK}>
+              {REALISATIONS.length} projets dans le portfolio
+            </Link>
+            , dont{' '}
+            <Link href="/realisations/wordpress/" style={TEXT_LINK}>
+              {REALISATIONS_WORDPRESS.length} sites WordPress
+            </Link>
+            . Plus de {PROOF.projetsTotal} entreprises accompagnées.
+          </Pastille>
+          <Pastille label="Avis clients" span={6}>
+            <a href={SOCIAL.trustpilot} target="_blank" rel="noopener" style={TEXT_LINK}>
+              {PROOF.avisNote}/5 sur Trustpilot
+            </a>
+            , {PROOF.avisNombre} avis (relevé du {CHIFFRES_AU}).
+          </Pastille>
+          <Pastille label="Métiers" span={12}>
+            <Link href="/agence-geo/" style={TEXT_LINK}>
+              GEO
+            </Link>{' '}
+            (
+            <Link href="/audit-geo/" style={TEXT_LINK}>
+              audit
+            </Link>{' '}
+            et{' '}
+            <Link href="/accompagnement-geo/" style={TEXT_LINK}>
+              accompagnement
+            </Link>
+            ), sites WordPress (
+            <Link href="/creation-site-wordpress/" style={TEXT_LINK}>
+              création
+            </Link>
+            ,{' '}
+            <Link href="/refonte-wordpress/" style={TEXT_LINK}>
+              refonte
+            </Link>
+            ,{' '}
+            <Link href="/maintenance-wordpress/" style={TEXT_LINK}>
+              maintenance
+            </Link>
+            ),{' '}
+            <Link href="/creation-site-ecommerce/" style={TEXT_LINK}>
+              e-commerce
+            </Link>
+            ,{' '}
+            <Link href="/developpement-sur-mesure/" style={TEXT_LINK}>
+              développement sur mesure
+            </Link>
+            ,{' '}
+            <Link href="/expertises-branding/" style={TEXT_LINK}>
+              image de marque
+            </Link>{' '}
+            et{' '}
+            <Link href="/expertises-motion/" style={TEXT_LINK}>
+              motion design
+            </Link>
+            .
+          </Pastille>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 export default function NotreAgencePage() {
   return (
     <>
@@ -56,8 +166,8 @@ export default function NotreAgencePage() {
               À propos de Kameo <span className="page-hero__bracket page-hero__bracket--bl" aria-hidden="true" />
             </span>
             <h1 className="page-hero__title">
-              Faites connaissance avec l’agence <br />
-              <span className="page-hero__title-muted">derrière vos succès</span>
+              Kameo, agence GEO et web <br />
+              <span className="page-hero__title-muted">fondée en 2023 par Benjamin Dayan</span>
             </h1>
             <p className="page-hero__text">
               Kameo est une agence GEO et web à Paris, fondée en 2023&nbsp;: une agence à taille humaine où chaque membre
@@ -123,6 +233,8 @@ export default function NotreAgencePage() {
             </div>
           </div>
         </section>
+        {/* ============ KAMEO EN BREF ============ */}
+        <KameoEnBref />
         {/* ============ LOGOS CLIENTS ============ */}
         <section className="logos" aria-label="Ils nous font confiance">
           <p className="logos__eyebrow">Ils nous font confiance</p>
