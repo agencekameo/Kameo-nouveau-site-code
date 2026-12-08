@@ -620,37 +620,62 @@ export default function HomePageEn() {
             </div>
           </div>
         </section>
-        {/* ============ PROCESS ============ */}
-        <section className="process">
+        {/* ============ GEO METHOD (audit SEO du 08/12/2026) ============
+         Même changement que l'accueil français : l'ancien bloc « Process » devient la méthode GEO. Textes repris de
+         /en/geo-agency/ (#methode) et chiffres CDP69 identiques à /en/geo-agency/#cas-cdp69. */}
+        <section className="process" aria-labelledby="home-method-title">
           <div className="container process__grid">
             <div className="process__head">
               <span className="process__eyebrow">
                 <span className="process__bracket process__bracket--tr" aria-hidden="true" />
-                Process <span className="process__bracket process__bracket--bl" aria-hidden="true" />
+                Our GEO method <span className="process__bracket process__bracket--bl" aria-hidden="true" />
               </span>
-              <h2 className="process__title">
-                Streamlined, <br />
-                <span className="process__title-muted">efficient processes.</span>
+              <h2 className="process__title" id="home-method-title">
+                Measure, fix, <br />
+                <span className="process__title-muted">build authority.</span>
               </h2>
               <p className="process__text">
-                Full immersion in your world to understand your real needs and align our strategy with them.
+                Three steps, in this order: you can only fix well what you have measured, and a brand only becomes a
+                reference if its website is already readable by AI tools.
+              </p>
+              <aside className="process__case" aria-label="Measured example: CDP69">
+                <p className="process__case-label">Measured example</p>
+                <p className="process__case-figure">From 6 to 16 answers out of 48</p>
+                <p className="process__case-text">
+                  CDP69, a coach company in Lyon: 6 AI answers out of 48 named it or cited its website at the first
+                  measurement, on November&nbsp;16, 2026, and 16 out of 48 on November&nbsp;30. A finding at a given
+                  date, not a guarantee.
+                </p>
+                <Link href="/en/geo-agency/#cas-cdp69" className="process__case-link">
+                  Read the case study →
+                </Link>
+              </aside>
+              <p className="process__more">
+                <Link href="/en/geo-agency/#methode">See our GEO method in detail →</Link>
               </p>
             </div>
             <ol className="timeline" id="timeline">
               {[
-                ['Discovery and Analysis', 'We analyze your goals, your audience and your challenges to define the right strategy together.'],
-                ['Custom Strategy', 'We build a personalized action plan and a clear roadmap to reach your goals.'],
-                ['Strategy Approval', 'You review and approve the proposed strategy before the production phase begins.'],
-                ['Deployment', 'Your project goes live with an optimized launch and full setup of all tools.'],
-                ['Follow-up & Support', 'Ongoing support, results tracking and regular adjustments to ensure your project succeeds.'],
-              ].map(([title, text], i) => (
-                <li className="tl-item" key={title}>
+                {
+                  title: 'Measure',
+                  text: 'We ask your customers’ questions to ChatGPT, Gemini, Perplexity and Claude, the way they would. For each AI tool, we record whether your business is absent, mentioned, cited or recommended, and who appears instead of you.',
+                },
+                {
+                  title: 'Fix',
+                  text: 'We make your website readable by AI tools: crawler access, pages that answer clearly, consistent information everywhere and up-to-date structured data. The fixes are made by the team that builds our websites, with no subcontracting.',
+                },
+                {
+                  title: 'Build authority',
+                  text: 'We strengthen your presence on the sources AI tools consult: directories, comparison sites, key platforms, customer reviews and your industry’s media.',
+                },
+              ].map((step, i) => (
+                <li className="tl-item" key={step.title}>
                   <div className="tl-marker">
                     <span className="tl-num">{i + 1}.</span>
                   </div>
                   <div className="tl-body">
-                    <h3 className="tl-title">{title}</h3>
-                    <p className="tl-text">{text}</p>
+                    <h3 className="tl-title">{step.title}</h3>
+                    <p className="tl-text">{step.text}</p>
                   </div>
                 </li>
               ))}

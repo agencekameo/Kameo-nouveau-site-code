@@ -642,7 +642,7 @@ export default function GeoAgencyPage() {
         </section>
 
         {/* ============ METHOD ============ */}
-        <section className="geo-section geo-section--soft" aria-labelledby="geo-method-title">
+        <section className="geo-section geo-section--soft" id="methode" aria-labelledby="geo-method-title">
           <div className="container">
             <header className="geo-head">
               <span className="geo-head__eyebrow">Our method</span>

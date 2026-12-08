@@ -1056,20 +1056,40 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        {/* ============ PROCESS ============ */}
-        <section className="process">
+        {/* ============ MÉTHODE GEO (audit SEO du 08/12/2026) ============
+         Remplace l'ancien bloc « Process » (5 étapes générales, jugé « texte générique, aucune information concrète
+         sur la méthode GEO » par l'audit). Textes repris de /agence-geo/ (section #methode) et chiffres CDP69 identiques
+         à l'étude de cas /agence-geo/#cas-cdp69 (relevés des 16 et 30/11/2026, publiés avec l'accord de CDP69).
+         Même structure et même animation (#timeline, SiteEffects) que l'ancien bloc. */}
+        <section className="process" aria-labelledby="home-method-title">
           <div className="container process__grid">
             <div className="process__head">
               <span className="process__eyebrow">
                 <span className="process__bracket process__bracket--tr" aria-hidden="true" />
-                Process <span className="process__bracket process__bracket--bl" aria-hidden="true" />
+                Notre méthode GEO <span className="process__bracket process__bracket--bl" aria-hidden="true" />
               </span>
-              <h2 className="process__title">
-                Des process <br />
-                <span className="process__title-muted">optimisés &amp; efficaces.</span>
+              <h2 className="process__title" id="home-method-title">
+                Mesurer, corriger, <br />
+                <span className="process__title-muted">faire autorité.</span>
               </h2>
               <p className="process__text">
-                Immersion totale dans votre univers pour comprendre et aligner notre stratégie sur vos réels besoins.
+                Trois étapes, dans cet ordre&nbsp;: on ne corrige bien que ce qu’on a mesuré, et une marque ne devient
+                une référence que si son site est déjà lisible par les IA.
+              </p>
+              <aside className="process__case" aria-label="Exemple mesuré : CDP69">
+                <p className="process__case-label">Exemple mesuré</p>
+                <p className="process__case-figure">De 6 à 16 réponses sur 48</p>
+                <p className="process__case-text">
+                  CDP69, autocariste à Lyon&nbsp;: 6 réponses des IA sur 48 le nommaient ou citaient son site au premier
+                  relevé, le 16&nbsp;novembre 2026, et 16 sur 48 le 30&nbsp;novembre. Un constat à une date, pas une
+                  garantie.
+                </p>
+                <Link href="/agence-geo/#cas-cdp69" className="process__case-link">
+                  Voir l’étude de cas →
+                </Link>
+              </aside>
+              <p className="process__more">
+                <Link href="/agence-geo/#methode">Découvrir notre méthode GEO en détail →</Link>
               </p>
             </div>
             <ol className="timeline" id="timeline">
@@ -1078,9 +1098,11 @@ export default function HomePage() {
                   <span className="tl-num">1.</span>
                 </div>
                 <div className="tl-body">
-                  <h3 className="tl-title">Découverte et Analyse</h3>
+                  <h3 className="tl-title">Mesurer</h3>
                   <p className="tl-text">
-                    On analyse vos objectifs, votre audience et vos défis pour définir la stratégie parfaite ensemble.
+                    On pose les questions de vos clients à ChatGPT, Gemini, Perplexity et Claude, comme ils le feraient.
+                    Pour chaque IA, on note si votre entreprise est absente, mentionnée, citée ou recommandée, et qui
+                    apparaît à votre place.
                   </p>
                 </div>
               </li>
@@ -1089,10 +1111,11 @@ export default function HomePage() {
                   <span className="tl-num">2.</span>
                 </div>
                 <div className="tl-body">
-                  <h3 className="tl-title">Stratégie sur-mesure</h3>
+                  <h3 className="tl-title">Corriger</h3>
                   <p className="tl-text">
-                    Mise en place d’un plan d’action personnalisé et d’une feuille de route claire pour atteindre vos
-                    objectifs.
+                    On rend votre site lisible par les IA&nbsp;: accès de leurs robots, pages qui répondent clairement,
+                    informations identiques partout et données structurées à jour. Les corrections sont faites par
+                    l’équipe qui construit nos sites, sans sous-traitance.
                   </p>
                 </div>
               </li>
@@ -1101,33 +1124,10 @@ export default function HomePage() {
                   <span className="tl-num">3.</span>
                 </div>
                 <div className="tl-body">
-                  <h3 className="tl-title">Validation de stratégie</h3>
+                  <h3 className="tl-title">Faire autorité</h3>
                   <p className="tl-text">
-                    Vous visualisez et validez la stratégie proposée avant le lancement de la phase de production.
-                  </p>
-                </div>
-              </li>
-              <li className="tl-item">
-                <div className="tl-marker">
-                  <span className="tl-num">4.</span>
-                </div>
-                <div className="tl-body">
-                  <h3 className="tl-title">Déploiement</h3>
-                  <p className="tl-text">
-                    Déploiement de votre projet avec mise en ligne optimisée et configuration complète de tous les
-                    outils.
-                  </p>
-                </div>
-              </li>
-              <li className="tl-item">
-                <div className="tl-marker">
-                  <span className="tl-num">5.</span>
-                </div>
-                <div className="tl-body">
-                  <h3 className="tl-title">Suivi &amp; accompagnement</h3>
-                  <p className="tl-text">
-                    Accompagnement continu, suivi des résultats et ajustements réguliers pour garantir la réussite de
-                    votre projet.
+                    On renforce votre présence sur les sources que les IA consultent&nbsp;: annuaires, comparatifs,
+                    plateformes clés, avis clients et médias de votre secteur.
                   </p>
                 </div>
               </li>

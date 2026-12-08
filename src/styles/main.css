@@ -2197,6 +2197,57 @@ em { font-style: italic; color: var(--c-accent); font-family: var(--ff-mono); fo
   color: #697289;
 }
 
+/* Exemple mesuré (CDP69) et lien vers la méthode complète, sous le texte de la méthode GEO (accueil, 08/12/2026) */
+.process__case {
+  margin-top: 32px;
+  max-width: 420px;
+  padding: 22px 24px;
+  border: 1px solid #E5E7EB;
+  border-left: 3px solid #FF5147;
+  border-radius: 14px;
+  background: #FAFAFB;
+}
+.process__case-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #697289;
+}
+.process__case-figure {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #0F1115;
+}
+.process__case-text {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #697289;
+}
+.process__case-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F1115;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.process__more {
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.process__more a {
+  color: #0F1115;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---- Timeline ---- */
 .timeline {
   --progress: 0%;
