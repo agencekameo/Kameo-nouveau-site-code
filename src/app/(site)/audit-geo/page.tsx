@@ -134,7 +134,7 @@ export default function AuditGeoPage() {
               </h2>
               <p className="geo-head__intro">
                 Faire le point une fois, sans abonnement. Prix hors taxes, en paiement unique. Pour les comparer au
-                marché, lisez notre <Link href="/blog/prix-geo/">guide des prix du GEO</Link>.
+                marché, lisez notre <Link href="/blog/prix-geo/">baromètre 2026 des prix du GEO</Link>.
               </p>
             </header>
             <div className="geo-plans__grid geo-plans__grid--2">

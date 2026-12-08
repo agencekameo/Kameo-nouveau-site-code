@@ -418,7 +418,7 @@ export const GEO_RESOURCES: GeoResource[] = [
   { href: '/blog/referencement-chatgpt/', tag: 'Guide', title: 'Référencement ChatGPT : être cité en 8 étapes', text: 'Comment ChatGPT choisit les entreprises qu’il cite, et ce que vous pouvez faire dès aujourd’hui.' },
   { href: '/blog/chatgpt-ne-cite-pas-mon-entreprise/', tag: 'Guide', title: 'Pourquoi ChatGPT ne cite pas mon entreprise', text: 'Les causes à vérifier une par une, et comment les corriger.' },
   { href: '/blog/mesurer-visibilite-ia/', tag: 'Guide', title: 'Mesurer sa visibilité dans les IA', text: 'La méthode, les indicateurs et les outils gratuits pour suivre vos progrès.' },
-  { href: '/blog/prix-geo/', tag: 'Guide', title: 'Prix du GEO : audit et accompagnement', text: 'Ce que coûte le GEO, ce que comprend chaque niveau, et comment comparer deux offres.' },
+  { href: '/blog/prix-geo/', tag: 'Baromètre', title: 'Prix du GEO en 2026 : le baromètre', text: 'Les prix publics des outils, des audits et des agences, et comment comparer deux offres.' },
   { href: '/blog/geo-vs-seo/', tag: 'Guide', title: 'GEO vs SEO : les différences', text: 'Ce qui change, ce qui reste, et comment faire du GEO sans délaisser le SEO.' },
   { href: '/blog/geo-wordpress/', tag: 'Guide', title: 'Rendre un site WordPress lisible par les IA', text: 'La liste de contrôle pour que ChatGPT et les autres IA puissent lire et citer votre site.' },
   { href: '/blog/chatgpt-entreprise-locale/', tag: 'Guide', title: 'Être recommandé par ChatGPT quand on est une entreprise locale', text: 'Fiche Google, annuaires, avis, pages par zone : les actions qui comptent en local.' },

@@ -136,7 +136,7 @@ export default function GeoAuditPage() {
               </h2>
               <p className="geo-head__intro">
                 Take stock once, with no subscription. Prices excluding VAT, one-time payment. To compare them with the
-                market, read our <Link href="/blog/prix-geo/">GEO pricing guide (in French)</Link>.
+                market, read our <Link href="/blog/prix-geo/">2026 GEO pricing barometer (in French)</Link>.
               </p>
             </header>
             <div className="geo-plans__grid geo-plans__grid--2">

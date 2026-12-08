@@ -321,7 +321,7 @@ export default function AccompagnementGeoPage() {
               </h2>
               <p className="geo-head__intro">
                 Progresser chaque mois, avec l’audit offert au démarrage. Prix hors taxes, par mois. Les repères du
-                marché sont dans notre <Link href="/blog/prix-geo/">guide des prix du GEO</Link>.
+                marché sont dans notre <Link href="/blog/prix-geo/">baromètre 2026 des prix du GEO</Link>.
               </p>
             </header>
             <GeoPromoBanner />

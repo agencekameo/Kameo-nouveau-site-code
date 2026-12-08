@@ -699,7 +699,7 @@ export default function HomePageEn() {
                 <Link href="/en/geo-audit/">GEO audit</Link> from {audit} excl. VAT,{' '}
                 <Link href="/en/geo-support/">monthly support</Link> from {plan} excl. VAT per month, with a 6-month
                 commitment, then no commitment (prices in effect since {GEO_PRIX_DEPUIS}). To put these prices in
-                context, read our <Link href="/blog/prix-geo/">GEO pricing guide (in French)</Link>. No agency can
+                context, read our <Link href="/blog/prix-geo/">2026 GEO pricing barometer (in French)</Link>. No agency can
                 guarantee a citation: we commit to the work and to transparent measurement, every month.
               </Faq>
               <Faq q="How much does a website cost at Kameo?">

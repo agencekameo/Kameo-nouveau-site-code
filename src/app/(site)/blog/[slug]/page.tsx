@@ -8,6 +8,7 @@ import JsonLd from '@/components/JsonLd';
 import ArticleToc from '@/components/blog/ArticleToc';
 import BlogCard from '@/components/blog/BlogCard';
 import BookingFab from '@/components/blog/BookingFab';
+import { barometreGeo, barometreSchema } from '@/content/barometre-geo';
 import { dateArticleGeo, reperesGeo } from '@/content/geo';
 import { frDate, getAllPosts, getPost, type Post } from '@/lib/blog';
 import { blogPosting, faqFromHtml, themeSchemas, websiteGraph, type Crumb } from '@/lib/schema';
@@ -111,7 +112,8 @@ export default async function ArticlePage({ params }: Props) {
 
   // Repères GEO (<!-- offre-geo -->, grille de Kameo) : remplacés à l'affichage, pas dans le cache
   // des articles, pour suivre seuls l'offre en cours et la grille du 01/12/2026 (voir reperesGeo).
-  const corps = slashFinal(reperesGeo(post.html));
+  // Baromètre des prix du GEO (guide des prix) : tableaux remplacés à l'affichage, comme les repères GEO.
+  const corps = slashFinal(barometreGeo(reperesGeo(post.html)));
   const modifie = dateArticleGeo(post.path, post.modified);
   const { html, items } = buildToc(corps);
   const updated = new Date(modifie).getTime() - new Date(post.date).getTime() > DAY;
@@ -257,6 +259,7 @@ export default async function ArticlePage({ params }: Props) {
           }),
           ...remoteLd,
           ...(faq ? [faq] : []),
+          ...barometreSchema(post.path, modifie),
           websiteGraph({
             path: post.path,
             title: post.seoTitle,

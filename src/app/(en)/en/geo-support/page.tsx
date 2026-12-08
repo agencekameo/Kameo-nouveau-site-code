@@ -319,7 +319,7 @@ export default function GeoSupportPage() {
               </h2>
               <p className="geo-head__intro">
                 Make progress every month, with the audit included at kickoff. Prices excluding VAT, per month. Market
-                benchmarks are in our <Link href="/blog/prix-geo/">GEO pricing guide (in French)</Link>.
+                benchmarks are in our <Link href="/blog/prix-geo/">2026 GEO pricing barometer (in French)</Link>.
               </p>
             </header>
             <GeoPromoBanner />

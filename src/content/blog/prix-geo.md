@@ -1,23 +1,23 @@
 ---
-title: "Prix du GEO : combien coûte un audit ou un accompagnement en 2026 ?"
-seoTitle: "Prix GEO : tarif d'un audit et d'une agence GEO en 2026 | Kameo"
-description: "Combien coûte le GEO (référencement IA) en 2026 ? Prix d'un audit et d'un accompagnement, ce que comprend chaque offre et comment comparer deux devis."
-excerpt: "Audit, accompagnement mensuel, outil de suivi : les prix du GEO relevés en novembre 2026, ce que comprend chaque niveau, les questions à poser pour comparer deux offres et les signaux d'alerte."
+title: "Prix du GEO en 2026 : le baromètre des tarifs d'audit, d'agence et d'outils"
+seoTitle: "Prix GEO : baromètre 2026 des tarifs (audit, agence, outils) | Kameo"
+description: "Baromètre 2026 des prix du GEO (référencement IA) en France : outils de suivi, audits et agences, prix médians relevés en novembre 2026 et comment comparer deux devis."
+excerpt: "Le baromètre annuel des prix du GEO en France : outils de suivi, audits et accompagnements d'agences, avec les prix médians relevés en novembre 2026, ce que comprend chaque niveau et comment comparer deux offres."
 date: "2026-11-09T16:00:00+01:00"
-modified: "2026-12-07T14:00:00+01:00"
+modified: "2026-12-08T10:20:00+01:00"
 image: "/wp-content/uploads/2026/11/kameo-prix-geo.jpg"
 imageWidth: 1600
 imageHeight: 900
 imageAlt: "Prix du GEO en 2026 : ce que coûtent un audit et un accompagnement pour être cité par les IA"
 format: markdown
 ---
-Le prix du GEO (référencement IA) en 2026 : un audit coûte entre 200 et 5 000 € environ, de 200 à 600 € chez un freelance ou sur une plateforme, de 1 000 à 5 000 € HT dans une agence française. L'accompagnement mensuel d'une PME par une agence coûte de 350 à 3 000 € HT par mois, et à partir d'environ 3 000 € dans les grandes agences. Les outils de suivi seuls coûtent 75 à 450 € par mois : ils mesurent votre visibilité dans les IA, mais ne corrigent rien.
+Le prix du GEO (référencement IA) en 2026 : un audit coûte entre 200 et 5 000 € environ, de 200 à 600 € chez un freelance ou sur une plateforme, de 1 000 à 5 000 € HT dans une agence française. L'accompagnement mensuel d'une PME par une agence coûte de 350 à 3 000 € HT par mois, et à partir d'environ 3 000 € dans les grandes agences. Les outils de suivi seuls coûtent environ 30 à 300 € par mois en entrée de gamme : ils mesurent votre visibilité dans les IA, mais ne corrigent rien.
 
-Ces fourchettes viennent du relevé des prix affichés par les prestataires, fait du 9 au 19 novembre 2026 par Kameo, agence GEO à Paris. Voici pourquoi les prix du référencement IA varient autant et comment comparer deux devis, avec nos propres prix comme exemple.
+Ces fourchettes viennent du baromètre annuel des prix du GEO de Kameo, agence GEO à Paris : prix affichés par les prestataires, relevés du 9 au 20 novembre 2026, et prix des outils vérifiés le 8 décembre 2026. Voici pourquoi les prix du référencement IA varient autant et comment comparer deux devis, avec nos propres prix comme exemple.
 
-> **En bref.** Le prix du GEO dépend surtout du travail humain inclus : mesurer, corriger le site, développer votre présence ailleurs, produire des contenus. Comptez 200 à 5 000 € pour un audit et 350 à 3 000 € par mois pour accompagner une PME (relevé de Kameo, novembre 2026). Pour comparer, regardez les IA suivies, le nombre de questions, qui corrige, ce qui est exclu et le coût total. Fuyez toute garantie de citation.
+> **En bref.** Le prix du GEO dépend surtout du travail humain inclus : mesurer, corriger le site, développer votre présence ailleurs, produire des contenus. Comptez 200 à 5 000 € pour un audit (prix d'entrée médian : 1 200 €) et 350 à 3 000 € par mois pour accompagner une PME (médiane : 990 € par mois), selon le baromètre Kameo 2026. Pour comparer, regardez les IA suivies, le nombre de questions, qui corrige, ce qui est exclu et le coût total. Fuyez toute garantie de citation.
 
-> **Qui a écrit ce guide ?** L'équipe de Kameo, une agence web qui vend elle-même des audits et des accompagnements GEO : nos prix figurent plus bas, à côté de ceux du marché. Chaque chiffre extérieur est daté et sourcé en fin d'article. Informations vérifiées le 19 novembre 2026.
+> **Qui a fait ce baromètre ?** L'équipe de Kameo, une agence web qui vend elle-même des audits et des accompagnements GEO : nos prix figurent plus bas, à part, et ne comptent pas dans les calculs. Chaque chiffre extérieur est daté et sourcé en fin d'article. Relevé du 9 au 20 novembre 2026, prix des outils vérifiés le 8 décembre 2026. Prochaine édition : novembre 2027.
 
 ## Pourquoi les prix du GEO varient autant
 
@@ -29,21 +29,47 @@ Le [GEO](/glossaire-geo/#geo) consiste à faire citer et recommander une entrepr
 - **Le prestataire.** Freelance, petite structure ou grande agence : les frais ne sont pas les mêmes.
 - **L'engagement.** Un audit se paie une fois ; un accompagnement se signe pour plusieurs mois, le plus souvent 3 au minimum chez les petites structures.
 
-## Les prix du GEO en 2026 : audit, accompagnement, outils
+## Baromètre 2026 des prix du GEO en France
 
-Peu d'agences affichent leurs tarifs : dans le [classement de Koïno](https://www.koino.fr/articles/top-10-des-meilleures-agences-de-referencement-ia-seo-aio-geo-en-france) mis à jour le 17 novembre 2026, seules 2 agences sur 10 publient leurs prix GEO. Voici les fourchettes relevées chez les prestataires qui les affichent, sans les nommer :
+Ce baromètre relève chaque année les prix que les prestataires de GEO affichent publiquement en France : outils de suivi, audits et accompagnements d'agences. Peu d'agences le font : dans le [classement de Koïno](https://www.koino.fr/articles/top-10-des-meilleures-agences-de-referencement-ia-seo-aio-geo-en-france) mis à jour le 17 novembre 2026, seules 2 agences sur 10 publient leurs prix GEO. Voici d'abord les fourchettes par type d'offre, sans nommer les agences :
 
-| Type d'offre | Prix relevé (Kameo, novembre 2026) |
-|---|---|
-| Audit par un freelance ou sur une plateforme | 200 à 600 € |
-| Audit packagé d'une petite structure | 600 à 1 500 € |
-| Audit d'une agence française | 1 000 à 5 000 € HT |
-| Outil de suivi seul | 75 à 450 € par mois |
-| Accompagnement d'agence, entrée de gamme PME | 350 à 1 000 € HT par mois |
-| Accompagnement d'agence, cœur du marché PME | 1 000 à 3 000 € HT par mois |
-| Accompagnement d'une grande agence | à partir d'environ 3 000 € par mois |
+<!-- barometre-geo:synthese -->
 
 Ces fourchettes sont indicatives : un devis dépend toujours du périmètre. Elles ne comptent pas Kameo, dont les prix figurent plus bas.
+
+### Les outils de suivi : prix publics au 8 décembre 2026
+
+Un outil de suivi pose vos questions aux IA chaque jour ou chaque semaine et compte vos apparitions, et celles de vos concurrents. Voici les outils qui affichent leurs prix :
+
+<!-- barometre-geo:outils -->
+
+Attention, l'unité change d'un outil à l'autre : une même question peut être posée à 3 IA ou à plus de 10, chaque jour ou chaque semaine, et certains outils comptent en crédits ou en réponses. Comparez le nombre de réponses analysées par mois, pas seulement le nombre de questions.
+
+### Les audits GEO : ce que l'on obtient selon le prix
+
+<!-- barometre-geo:audits -->
+
+### L'accompagnement mensuel : prix d'entrée et engagement
+
+<!-- barometre-geo:accompagnements -->
+
+L'engagement fait le vrai prix d'entrée : 500 € par mois sur 12 mois fermes engagent 6 000 €, alors qu'une offre sans engagement peut s'arrêter après le premier mois.
+
+### Ce que disent les autres relevés
+
+<!-- barometre-geo:reperes -->
+
+Les chiffres de La Fabrique du Net portent sur le budget total d'un projet, pas sur un prix mensuel : c'est pourquoi ils sont plus élevés que les prix d'entrée de notre relevé.
+
+### Méthode du baromètre
+
+- **Ce qui est relevé.** Les prix affichés publiquement par les prestataires sur leur site (pages tarifs, conditions générales), sans demander de devis. Un seul prix par prestataire : son prix d'entrée pour une offre GEO.
+- **Quand.** Du 9 au 20 novembre 2026 pour les agences et les freelances, le 8 décembre 2026 pour les outils.
+- **Combien.** 13 audits et 16 accompagnements à prix public, proposés en France, et les outils de suivi du tableau ci-dessus.
+- **Qui est nommé.** Les agences et les freelances ne le sont pas : le baromètre décrit le marché, ce n'est pas un classement. Les outils le sont, car leurs prix publics sont les mêmes pour tous.
+- **Kameo.** Exclu des calculs. Nos prix sont présentés à part, plus bas.
+- **Limites.** Un prix affiché n'est pas toujours le prix payé. La plupart des grandes agences vendent sur devis et ne comptent donc pas dans les médianes. Le relevé n'est pas exhaustif.
+- **Prochaine édition.** En novembre 2027, avec la même méthode, pour suivre l'évolution des prix d'une année sur l'autre.
 
 ## Ce que comprend chaque niveau
 
@@ -125,14 +151,21 @@ Vous achetez un travail et une mesure, pas un résultat garanti.
 <details>
 <summary>Quel est le tarif d'un audit GEO ?</summary>
 
-Selon notre relevé de novembre 2026 : de 200 à 600 € chez un freelance ou sur une plateforme, de 600 à 1 500 € dans une petite structure, de 1 000 à 5 000 € HT dans une agence française. <!-- prix-kameo-audit -->Chez Kameo : 650 € HT pour l'Express, 990 € HT pour le Complet.<!-- /prix-kameo-audit -->
+Selon notre baromètre 2026 : de 200 à 600 € chez un freelance ou sur une plateforme, de 600 à 1 500 € dans une petite structure, de 1 000 à 5 000 € HT dans une agence française. Le prix d'entrée médian des audits à prix public est de 1 200 €. <!-- prix-kameo-audit -->Chez Kameo : 650 € HT pour l'Express, 990 € HT pour le Complet.<!-- /prix-kameo-audit -->
 
 </details>
 
 <details>
 <summary>Combien coûte une agence GEO par mois ?</summary>
 
-Pour une PME, de 350 à 3 000 € HT par mois selon le périmètre, et à partir d'environ 3 000 € dans les grandes agences (relevé de Kameo, novembre 2026). <!-- prix-kameo-mois -->Chez Kameo : 500, 700 ou 1 000 € HT par mois, avec 6 mois minimum.<!-- /prix-kameo-mois -->
+Pour une PME, de 350 à 3 000 € HT par mois selon le périmètre, et à partir d'environ 3 000 € dans les grandes agences (baromètre Kameo 2026). Le prix d'entrée médian des accompagnements à prix public est de 990 € par mois. <!-- prix-kameo-mois -->Chez Kameo : 500, 700 ou 1 000 € HT par mois, avec 6 mois minimum.<!-- /prix-kameo-mois -->
+
+</details>
+
+<details>
+<summary>Combien coûte un outil de suivi GEO ?</summary>
+
+<!-- barometre-geo:faq-outils -->
 
 </details>
 
@@ -156,7 +189,8 @@ Avant d'engager un budget mensuel, commencez par un [audit GEO](/audit-geo/) : 
 
 ## Sources
 
-- Kameo, relevé des prix affichés par les prestataires, du 9 au 19 novembre 2026 (prestataires non nommés).
+- Kameo, baromètre des prix du GEO 2026 : prix affichés par les prestataires, relevés du 9 au 20 novembre 2026 (agences et freelances non nommés), prix des outils vérifiés le 8 décembre 2026 sur la page tarifs de chaque éditeur (liens dans le tableau des outils).
+- La Fabrique du Net, [tarifs des agences GEO](https://www.lafabriquedunet.fr/agences/pages/agences-geo/tarifs), calcul du 19 novembre 2026, lu le 20 novembre 2026.
 - Koïno, [Top 10 des agences de référencement IA, SEO et GEO](https://www.koino.fr/articles/top-10-des-meilleures-agences-de-referencement-ia-seo-aio-geo-en-france), mise à jour du 17 novembre 2026.
 - Ahrefs, [les listes « meilleurs X » dans les réponses des IA](https://ahrefs.com/blog/best-lists-research/), décembre 2025.
 - Arcom et Médiamétrie, [Baromètre de l'audience des services d'IA](https://www.arcom.fr/en/find-out-more/studies-and-data/studies-reviews-and-reports/artificial-intelligence-services-audience-barometer-1st-edition), juin 2026.

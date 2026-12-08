@@ -228,7 +228,7 @@ export const GEO_RESOURCES: GeoResource[] = [
   { href: '/blog/referencement-chatgpt/', tag: 'Guide', title: 'ChatGPT SEO: getting cited in 8 steps (in French)', text: 'How ChatGPT chooses the businesses it cites, and what you can do about it today.' },
   { href: '/blog/chatgpt-ne-cite-pas-mon-entreprise/', tag: 'Guide', title: 'Why ChatGPT doesn’t cite my business (in French)', text: 'The causes to check one by one, and how to fix them.' },
   { href: '/blog/mesurer-visibilite-ia/', tag: 'Guide', title: 'Measuring your visibility in AI search (in French)', text: 'The method, the metrics and the free tools to track your progress.' },
-  { href: '/blog/prix-geo/', tag: 'Guide', title: 'GEO pricing: audits and monthly plans (in French)', text: 'What GEO costs, what each level includes, and how to compare two offers.' },
+  { href: '/blog/prix-geo/', tag: 'Barometer', title: 'GEO pricing in 2026: the barometer (in French)', text: 'Published prices of tracking tools, audits and agencies in France, and how to compare two offers.' },
   { href: '/blog/geo-vs-seo/', tag: 'Guide', title: 'GEO vs SEO: the differences (in French)', text: 'What changes, what stays the same, and how to do GEO without neglecting SEO.' },
   { href: '/blog/geo-wordpress/', tag: 'Guide', title: 'Making a WordPress site readable by AI (in French)', text: 'The checklist so that ChatGPT and other AI tools can read and cite your website.' },
   { href: '/blog/chatgpt-entreprise-locale/', tag: 'Guide', title: 'Getting recommended by ChatGPT as a local business (in French)', text: 'Google listing, directories, reviews, location pages: the actions that matter locally.' },

@@ -1279,7 +1279,7 @@ export default function HomePage() {
                     {euros(auditsGeo()[0].price)} HT, <Link href="/accompagnement-geo/">accompagnement</Link> dès{' '}
                     {euros(prixDuJour(plansGeo()[0]))} HT par mois, avec 6 mois d'engagement, puis sans engagement (prix
                     en vigueur depuis le {GEO_PRIX_DEPUIS}). Pour situer ces prix, lisez notre{' '}
-                    <Link href="/blog/prix-geo/">guide des prix du GEO</Link>. Aucune agence ne peut garantir une citation : nous nous
+                    <Link href="/blog/prix-geo/">baromètre 2026 des prix du GEO</Link>. Aucune agence ne peut garantir une citation : nous nous
                     engageons sur le travail et sur une mesure transparente, chaque mois.
                   </p>
                 </div>
