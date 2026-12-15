@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { langOf } from '@/lib/i18n';
 import { onConsent, readConsent, type Consent } from '@/lib/consent';
+import { UTM_KEYS, utmRendezVous, type Utm } from '@/lib/origine-visite';
 import { CONTACT } from '@/lib/site';
 import css from './CalendlyModal.styles';
 
@@ -22,8 +23,9 @@ import css from './CalendlyModal.styles';
  *   la fenêtre s'ouvre aussitôt avec la silhouette du calendrier le temps qu'il s'affiche (2 à 3 s).
  *   Il reste ensuite en place : rouvrir est instantané.
  * - Intégration sans widget.js, avec la même adresse que l'intégration officielle (embed_domain,
- *   embed_type, paramètres utm_* de la page, à défaut ceux reçus en props : ils figurent dans le
- *   détail de la réservation). À 480 px de large au plus, Calendly affiche sa mise en page compacte,
+ *   embed_type, paramètres utm_* : page du rendez-vous et origine de la visite, src/lib/origine-visite.ts,
+ *   complétés par ceux reçus en props ; ils figurent dans le détail de la réservation). À 480 px de
+ *   large au plus, Calendly affiche sa mise en page compacte,
  *   sans cadre ni marge, sur fond transparent : la fenêtre a exactement la taille du module, et sa
  *   hauteur suit le message calendly.page_height.
  * - Après la réservation (message calendly.event_scheduled), la page part vers /rdv-confirme/, qui
@@ -41,7 +43,6 @@ import css from './CalendlyModal.styles';
 const CALENDLY_ORIGIN = 'https://calendly.com';
 const CALENDLY_LINK = 'a[href^="https://calendly.com/"]';
 const CONFIRM_PATH = '/rdv-confirme/';
-const UTM_KEYS = ['utm_campaign', 'utm_source', 'utm_medium', 'utm_content', 'utm_term'] as const;
 const INTENT_EVENTS = ['pointerover', 'focusin', 'touchstart'] as const;
 const CALENDAR_HEIGHT = 602; // hauteur du calendrier compact (calendly.page_height)
 const SLOW_MS = 9000;
@@ -54,7 +55,6 @@ const AUTO_HOLD_MS = 450;
 /** Événement dans Microsoft Clarity, s'il est chargé (accord « Mesure d'audience ») ; sinon rien. */
 const clarityEvent = (name: string) => window.clarity?.('event', name);
 
-type Utm = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
 type Props = {
   /** Nom de la fenêtre pour les lecteurs d'écran. */
@@ -64,7 +64,7 @@ type Props = {
   /** Landing sur téléphone : préchargement quand le haut de cet élément (sélecteur CSS) monte dans les 40 % du haut de
    *  l'écran, plutôt que dès que la page est prête. À défaut : autoOpenAfter. */
   preloadAfter?: string;
-  /** Paramètres utm_* par défaut ; ceux de l'adresse de la page priment. */
+  /** Paramètres utm_* par défaut de la page ; l'origine de la visite prime (src/lib/origine-visite.ts). */
   utm?: Utm;
   /** Message affiché en haut de la fenêtre. */
   notice?: ReactNode;
@@ -94,11 +94,9 @@ function embedUrl(utm: Utm = {}) {
   const q = url.searchParams;
   q.set('embed_domain', location.host);
   q.set('embed_type', 'Inline');
-  const page = new URLSearchParams(location.search);
-  for (const k of UTM_KEYS) {
-    const v = page.get(k) || utm[k];
-    if (v) q.set(k, v);
-  }
+  // page du rendez-vous et origine de la visite (src/lib/origine-visite.ts) ; `utm` : valeurs par défaut de la page
+  const suivi = utmRendezVous(utm);
+  for (const k of UTM_KEYS) if (suivi[k]) q.set(k, suivi[k]!);
   q.set('hide_event_type_details', '1');
   q.set('hide_gdpr_banner', '1');
   q.set('primary_color', 'ED6E63');

@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { onConsent, readConsent, type Consent } from '@/lib/consent';
+import { UTM_KEYS, utmRendezVous, type Utm } from '@/lib/origine-visite';
 import { CONTACT } from '@/lib/site';
 
 /*
  * Calendly intégré à la page, dans la dernière section de la landing /visibilite-ia/ (demande de Benjamin du 28/11/2026 :
  * « un formulaire Calendly intégré directement à la page »). Même intégration que CalendlyModal (sans widget.js :
- * embed_domain, embed_type, paramètres utm_* de la page, à défaut ceux reçus en props).
+ * embed_domain, embed_type, paramètres utm_* : page du rendez-vous et origine de la visite,
+ * src/lib/origine-visite.ts, complétés par ceux reçus en props).
  * Calendly pèse environ 4 Mo et dépose ses propres traceurs : il ne se charge de lui-même qu'avec l'accord « Mesure
  * d'audience » ET « Publicité » de notre bandeau (affiché alors sans attente, comme demandé par Benjamin le 28/11/2026 :
  * « qu'on voie directement le calendrier »). Sans cet accord, la section montre la silhouette du calendrier et le bouton
@@ -35,12 +37,10 @@ import { CONTACT } from '@/lib/site';
  */
 const CALENDLY_ORIGIN = 'https://calendly.com';
 const CONFIRM_PATH = '/rdv-confirme/';
-const UTM_KEYS = ['utm_campaign', 'utm_source', 'utm_medium', 'utm_content', 'utm_term'] as const;
 const START_HEIGHT = 700;
 /** Téléphone : décalage après la fenêtre CalendlyModal, préchargée au même moment. */
 const PHONE_DELAY_MS = 2000;
 
-type Utm = Partial<Record<(typeof UTM_KEYS)[number], string>>;
 
 const consented = (c: Consent | null) => !!c?.audience && !!c.marketing;
 
@@ -50,11 +50,9 @@ function embedUrl(utm: Utm) {
   const q = url.searchParams;
   q.set('embed_domain', location.host);
   q.set('embed_type', 'Inline');
-  const page = new URLSearchParams(location.search);
-  for (const k of UTM_KEYS) {
-    const v = page.get(k) || utm[k];
-    if (v) q.set(k, v);
-  }
+  // page du rendez-vous et origine de la visite (src/lib/origine-visite.ts) ; `utm` : valeurs par défaut de la page
+  const suivi = utmRendezVous(utm);
+  for (const k of UTM_KEYS) if (suivi[k]) q.set(k, suivi[k]!);
   q.set('hide_event_type_details', '1');
   q.set('hide_gdpr_banner', '1');
   q.set('primary_color', 'ED6E63');

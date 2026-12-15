@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { langOf } from '@/lib/i18n';
 import { onConsent, readConsent, type Consent } from '@/lib/consent';
 import { loadCalendlyScript, loadCalendlyStyles } from '@/lib/calendly';
+import { avecOrigine } from '@/lib/origine-visite';
 import css from './CalendlyPopup.styles';
 
 /*
@@ -19,6 +20,8 @@ import css from './CalendlyPopup.styles';
  */
 
 const URL_PARAMS = 'https://calendly.com/contact-agence-kameo/30min?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=ED6E63';
+/** Adresse du calendrier avec la page du rendez-vous et l'origine de la visite (src/lib/origine-visite.ts). */
+const calendlyUrl = () => avecOrigine(URL_PARAMS);
 const DELAY_MS = 2500;
 const consentGiven = (c: Consent | null) => !!(c?.audience && c.marketing);
 
@@ -41,7 +44,7 @@ export default function CalendlyPopup() {
       loadCalendlyStyles();
       loadCalendlyScript(() => {
         if (cancelled) return;
-        window.Calendly?.initBadgeWidget?.({ url: URL_PARAMS, text: en ? 'Book a call' : 'Prendre RDV', color: '#ED6E63', textColor: '#ffffff', branding: false });
+        window.Calendly?.initBadgeWidget?.({ url: calendlyUrl(), text: en ? 'Book a call' : 'Prendre RDV', color: '#ED6E63', textColor: '#ffffff', branding: false });
       });
     };
 
@@ -86,7 +89,7 @@ export default function CalendlyPopup() {
     loadCalendlyScript(() => {
       const widget = widgetRef.current;
       if (cancelled || !widget) return;
-      if (!widget.querySelector('iframe')) window.Calendly?.initInlineWidget?.({ url: URL_PARAMS, parentElement: widget });
+      if (!widget.querySelector('iframe')) window.Calendly?.initInlineWidget?.({ url: calendlyUrl(), parentElement: widget });
       let attempts = 0;
       poll = window.setInterval(() => {
         attempts++;

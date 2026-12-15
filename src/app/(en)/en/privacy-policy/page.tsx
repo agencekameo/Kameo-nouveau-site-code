@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
               <svg className="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
                 <use href="/icons.svg#i-solid-shield-halved" />
               </svg>
-              Last updated: December 4, 2026{' '}
+              Last updated: December 15, 2026{' '}
             </span>
             <h1 className="legal-hero__title">Privacy Policy</h1>
             <p className="legal-hero__desc">
@@ -850,6 +850,13 @@ export default function PrivacyPolicyPage() {
                 <p className="legal__p">
                   The free visibility test and the counting of journey steps on the “Visibilité IA” pages (see 3.4) set
                   no cookies and use no identifiers: they work the same way whether you accept or refuse cookies.
+                </p>
+                <p className="legal__p">
+                  When you book an appointment, we attach to your booking in Calendly the page you book from, the page
+                  where you arrived on the site and the origin of your visit: the site you came from (for example
+                  “google” or “chatgpt.com”), or the parameters of the campaign that brought you. This origin is noted
+                  when you arrive in your browser’s session storage (“kameo_origine”), without cookies or identifiers,
+                  and is erased when you close the tab. It is used only to know how you found us.
                 </p>
                 <h3 className="legal__h3">9.3 Managing cookies</h3>
                 <p className="legal__p">

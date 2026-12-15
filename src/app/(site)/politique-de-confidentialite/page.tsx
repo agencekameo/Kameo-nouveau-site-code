@@ -22,7 +22,7 @@ export default function PolitiqueDeConfidentialitePage() {
               <svg className="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
                 <use href="/icons.svg#i-solid-shield-halved" />
               </svg>
-              Dernière mise à jour&nbsp;: 4 décembre 2026{' '}
+              Dernière mise à jour&nbsp;: 15 décembre 2026{' '}
             </span>
             <h1 className="legal-hero__title">Politique de confidentialité</h1>
             <p className="legal-hero__desc">
@@ -850,6 +850,14 @@ export default function PolitiqueDeConfidentialitePage() {
                   Le test gratuit de visibilité et le comptage des étapes du parcours des pages «&nbsp;Visibilité IA&nbsp;»
                   (voir 3.4) ne déposent aucun cookie et n’utilisent aucun identifiant&nbsp;: ils fonctionnent de la même
                   façon, que vous acceptiez ou refusiez les cookies.
+                </p>
+                <p className="legal__p">
+                  Quand vous prenez rendez-vous, nous joignons à votre réservation dans Calendly la page d’où vous
+                  réservez, votre page d’arrivée sur le site et l’origine de votre visite&nbsp;: le site d’où vous venez
+                  (par exemple «&nbsp;google&nbsp;» ou «&nbsp;chatgpt.com&nbsp;»), ou les paramètres de la campagne qui vous a
+                  amené. Cette origine est notée à votre arrivée dans le stockage de session de votre navigateur
+                  («&nbsp;kameo_origine&nbsp;»), sans cookie ni identifiant, et s’efface à la fermeture de l’onglet. Elle
+                  sert seulement à savoir comment vous nous avez trouvés.
                 </p>
                 <h3 className="legal__h3">9.3 Gestion des cookies</h3>
                 <p className="legal__p">

@@ -6,6 +6,7 @@ import '@/styles/consent.css';
 import AudienceTracker from '@/components/consent/AudienceTracker';
 import GoogleAnalytics from '@/components/consent/GoogleAnalytics';
 import CookieBanner from '@/components/consent/CookieBanner';
+import OrigineVisite from '@/components/OrigineVisite';
 import { BING_SITE_VERIFICATION, GEO, SITE_ICON, SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -52,6 +53,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AudienceTracker />
         <GoogleAnalytics />
         <CookieBanner />
+        {/* origine de la visite et page du rendez-vous, transmises à Calendly (sans cookie) */}
+        <OrigineVisite />
       </body>
     </html>
   );
