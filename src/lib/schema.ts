@@ -534,6 +534,8 @@ export const blogPosting = (p: PostingInput): Json => ({
 export function faqFromHtml(html: string, path: string): Json | null {
   const strip = (s: string) =>
     s
+      // Balises de mise en forme dans la phrase : retirées sans espace (« l'<strong>Audit</strong>, » → « l'Audit, »).
+      .replace(/<\/?(?:a|abbr|b|code|em|i|mark|small|span|strong|sub|sup)\b[^>]*>/gi, '')
       .replace(/<[^>]*>/g, ' ')
       .replace(/&nbsp;/g, ' ')
       .replace(/&#8217;|&rsquo;/g, '’')

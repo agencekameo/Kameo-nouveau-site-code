@@ -507,6 +507,10 @@ const prixPlans = () => {
 };
 /** La phrase de l'offre, précédée d'une espace ; rien hors offre. */
 const suitePromo = () => (promoGeoActive() ? ` ${phrasePromoGeo()}` : '');
+/** Les prix publics de Kameo (grille de décembre) : FAQ de /agence-geo/ ; le détail seul remplace le repère <!-- prix-kameo-geo --> du guide des prix. */
+const detailPrixKameo = () =>
+  `Audits ponctuels : ${prixAudits()}, en paiement unique. Accompagnements mensuels : ${prixPlans()}, avec 6 mois d'engagement, puis sans engagement, et l'audit offert au démarrage. Prix en vigueur depuis le ${GEO_PRIX_DEPUIS}.`;
+const phrasePrixKameo = () => `Chez Kameo, les prix sont publics. ${detailPrixKameo()}`;
 
 /** Paragraphe de l'offre en cours pour un article (repère <!-- offre-geo -->), sous un tableau des prix normaux ; vide hors offre. */
 export const offreGeoHtml = () => {
@@ -576,7 +580,8 @@ const mesureKameoHtml = () => {
  * Repères des articles du blog, remplacés à l'affichage (pas dans le cache des articles) :
  * <!-- offre-geo --> devient l'offre en cours (rien hors offre) ; à partir du 01/12/2026, les blocs
  * <!-- grille-kameo -->…<!-- /grille-kameo -->, <!-- prix-kameo-mois -->…<!-- /prix-kameo-mois -->,
- * <!-- prix-kameo-audit -->…<!-- /prix-kameo-audit --> et <!-- mesure-kameo -->…<!-- /mesure-kameo --> sont
+ * <!-- prix-kameo-audit -->…<!-- /prix-kameo-audit -->, <!-- prix-kameo-geo -->…<!-- /prix-kameo-geo --> (ajouté le 22/12/2026)
+ * et <!-- mesure-kameo -->…<!-- /mesure-kameo --> sont
  * remplacés par la grille de décembre ; avant, leur texte (grille de novembre) reste tel quel.
  */
 export const reperesGeo = (html: string): string => {
@@ -586,6 +591,7 @@ export const reperesGeo = (html: string): string => {
       .replace(/<!-- grille-kameo -->[\s\S]*?<!-- \/grille-kameo -->/, grilleKameoHtml())
       .replace(/<!-- prix-kameo-mois -->[\s\S]*?<!-- \/prix-kameo-mois -->/, insecables(prixKameoMois()))
       .replace(/<!-- prix-kameo-audit -->[\s\S]*?<!-- \/prix-kameo-audit -->/, insecables(prixKameoAudit()))
+      .replace(/<!-- prix-kameo-geo -->[\s\S]*?<!-- \/prix-kameo-geo -->/, insecables(detailPrixKameo()))
       .replace(/<!-- mesure-kameo -->[\s\S]*?<!-- \/mesure-kameo -->/, mesureKameoHtml());
   }
   return out;
@@ -621,7 +627,7 @@ export const faqAgence = (): FaqItem[] => {
     {
       q: 'Combien coûte une agence GEO ?',
       a: dec
-        ? `Chez Kameo, les prix sont publics. Audits ponctuels : ${prixAudits()}, en paiement unique. Accompagnements mensuels : ${prixPlans()}, avec 6 mois d'engagement, puis sans engagement, et l'audit offert au démarrage. Prix en vigueur depuis le ${GEO_PRIX_DEPUIS}.${suitePromo()}`
+        ? `${phrasePrixKameo()}${suitePromo()}`
         : `Chez Kameo, les prix sont publics. Audits ponctuels : ${prixAudits()}, en paiement unique. Accompagnements mensuels : ${prixPlans()}, avec un engagement de ${GEO_MIN_MONTHS} mois minimum et l'Audit GEO Express offert au démarrage.${suitePromo()}`,
     },
     {
